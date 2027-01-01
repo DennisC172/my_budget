@@ -256,7 +256,7 @@ button:disabled{opacity:.45;cursor:default}
 <style>
 /* The boxes at the top of each page (boxes.js): no outlines, round corners, an icon and a bar in each. Two stand in a row on a phone and four on a wide screen, where a wide box
    takes two places and a full one the whole row. The widths go by the window, in which the menu takes 292px from 900px on, and not by container queries: see budget.css. */
-.b-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:850px) and (max-width:899px),(min-width:1155px){.b-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}.b-stack .b-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.b-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:850px) and (max-width:899px),(min-width:1155px){.b-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}.b-stack .b-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.b-boxes .b-pair{grid-column:span 2}}
 .b-boxes .b-wide{grid-column:span 2}.b-boxes .b-full{grid-column:1/-1}.band .b-boxes{margin-top:20px}
 .b-over-boxes.b-over-boxes{margin:4px 4px -8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .b-box.b-box{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:20px;border:0;border-radius:var(--round);background:var(--card);text-align:start;font-weight:400}button.b-box.b-box:hover{box-shadow:0 0 0 1px var(--blue)}
@@ -266,13 +266,13 @@ button.b-box::after{content:"";position:absolute;top:26px;right:22px;width:8px;h
 .b-name{font-size:14px;color:var(--soft)}.b-say{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;margin:4px 0 12px;font-variant-numeric:tabular-nums}.b-say strong{font:600 24px/1.25 var(--head);overflow-wrap:anywhere}.b-say b{font-size:16px;font-weight:600}.b-wide .b-say strong{font-size:28px}.b-wide .b-say b{font-size:18px}.b-box.over .b-say{color:var(--overbar)}
 .b-fill,.b-grown{display:flex;margin-top:auto}.b-fill{gap:3px;height:8px}.b-fill :is(i,s){border-radius:4px}.b-fill i{max-width:100%;background:var(--blue)}.b-fill i[style="width:0%"]{display:none}.b-fill s{flex:1;background:var(--line)}:is(.b-box,.b-used).over .b-fill i{background:var(--overbar)}:is(.b-fill .next,.b-grown i){background:color-mix(in srgb,var(--blue) 38%,var(--card))}
 .b-grown{align-items:flex-end;gap:4px;height:34px}.b-grown i{position:relative;flex:1;min-height:2px;border-radius:4px}.b-grown .on{background:var(--blue)}
-.b-box small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.b-box small span:first-child{color:var(--ink)}.b-say+small{margin-top:auto}
+.b-box small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.b-box small>span:first-child{color:var(--ink)}.b-say+small{margin-top:auto}
 /* A bar under a name in a list. */
 .b-used{max-width:220px;margin-top:7px}.b-used .b-fill{height:6px}
 /* A box of one line. */
 .b-box.b-line{flex-direction:row;align-items:center;gap:10px;padding:16px 44px 16px 24px}.b-line strong{font-size:17px;font-weight:600}button.b-line.b-line::after{top:calc(50% - 5px)}
 @media(max-width:760px){.b-boxes{gap:12px}.b-box.b-box{padding:16px}button.b-box::after{top:20px;right:18px}.b-top{min-height:26px;margin-bottom:2px}.b-icon{width:26px;height:26px}.b-say{margin-bottom:8px}.b-box.b-line{padding:16px 44px 16px 18px}}
-@media(max-width:480px){.b-say strong{font-size:min(24px,5.9vw)}.b-wide .b-say strong{font-size:min(28px,8vw)}}
+@media(max-width:480px){.b-pair .b-name{font-size:min(14px,3.5vw);letter-spacing:-.02em}.b-say strong{font-size:min(24px,5.9vw)}.b-wide .b-say strong{font-size:min(28px,8vw)}}
 </style>
 <style>
 /* Statement import dialog. */
@@ -3051,13 +3051,13 @@ window.Budget = (() => {
      say    the words after the amount                          a, z   the words under the bar, left and right
      bar    [part, whole, next]: how far it is; next is what will surely follow, in a lighter color. Or a drawing of its own, or nothing
      chip   words beside the icon                               to     what a press opens: a page, or a key of guide.js, which has a |
-     wide   it takes two places, "full" the whole row           over   it went past its limit */
+     wide   it takes two places, "full" the whole row, "pair" half of it           over   it went past its limit */
 window.Boxes = (() => {
   const {money, cent, total} = App, {MON} = App.year, ICONS = {"spending": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5z\"/><path d=\"M20 12h-4a1.5 1.5 0 0 0 0 3h4\"/>", "payments": "<path d=\"M5 3.5l2 1.3 2-1.3 2 1.3 2-1.3 2 1.3 2-1.3 2 1.3v15.7l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z\"/><path d=\"M8.5 9h7M8.5 12h7M8.5 15h4\"/>", "stipend": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.8.7-2.8 2 0 2.9 5.8 1.3 5.8 4.2 0 1.3-1.3 2-3 2-1.5 0-2.6-.5-3.1-1.5M12 6.3v11.4\"/>", "bank": "<path d=\"M4 9.5L12 4l8 5.5zM5 19.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7\"/>", "savings": "<path d=\"M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5\"/>", "april": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7\"/>", "health": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>", "added": "<path d=\"M4 9h16v4H4zM5.5 13h13v7h-13zM12 9v11M12 9S10.8 4 8.3 4.6 8.5 9 12 9zM12 9s1.2-5 3.7-4.4S15.5 9 12 9z\"/>", "matches": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.3l2.8 2.8L16 9.6\"/>", "overview": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "budget": "<path d=\"M4 5h16v15H4zM4 10h16M9 10v10\"/>", "cards": "<path d=\"M3 6h18v13H3zM3 10h18M6.5 15h4\"/>", "first": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M7.5 14h4\"/>", "second": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M12.5 16.5h4\"/>", "in": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5v8.5M8.5 12.7l3.5 3.5 3.5-3.5\"/>", "out": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 16.5V8M8.5 11.3L12 7.8l3.5 3.5\"/>", "refund": "<path d=\"M8.5 5.5L4.5 9.5l4 4M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-4\"/>", "interest": "<path d=\"M6.5 17.5l11-11\"/><circle cx=\"8\" cy=\"8\" r=\"2.6\"/><circle cx=\"16\" cy=\"16\" r=\"2.6\"/>", "reserved": "<path d=\"M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14.5v2\"/>", "predictions": "<path d=\"M4 19.5h16M6.5 16v-4M12 16V6M17.5 16V9\"/>", "years": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01\"/>", "start": "<path d=\"M6 21V4M6 5h11l-2.5 3.5L17 12H6\"/>", "categories": "<path d=\"M4 4.5h7.5l8 8-7 7-8.5-8zM8 8.5h.01\"/>", "mode": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "changes": "<path d=\"M4.5 12a7.5 7.5 0 1 1 2.3 5.4M4.5 18v-3.5H8M12 8v4.3l3 1.8\"/>", "copy": "<path d=\"M4 5h16v11H4zM9 20h6M12 16v4\"/>"};
   const icon = id => `<svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
   const fill = ([part, whole, next = 0]) => { const p = x => whole > 0 ? Math.min(100, Math.max(0, x / whole * 100)) : 0, done = p(part), rest = Math.min(100 - done, p(next)); return `<span class="b-fill"><i style="width:${done}%"></i>${rest ? `<i class="next" style="width:${rest}%"></i>` : ""}${done + rest < 100 ? "<s></s>" : ""}</span>`; };
   const opens = to => to.includes("|") ? Guide.act("open", to) : `data-go="${to}"`;
-  const box = ({id, name, n, say = "", bar = "", a = "", z = "", chip = "", to, icon: own = id, wide, over}) => `<${to ? `button type="button" ${opens(to)}` : "div"} id="b-box-${id}" class="b-box${wide ? " b-wide" : ""}${wide === "full" ? " b-full" : ""}${over ? " over" : ""}"><span class="b-top">${icon(own)}${chip && `<em>${chip}</em>`}</span><span class="b-name">${name}</span><span class="b-say"><strong>${typeof n === "string" ? n : money(n)}</strong>${say && ` <b>${say}</b>`}</span>${Array.isArray(bar) ? fill(bar) : bar}<small><span>${a}</span>${z && ` <span>${z}</span>`}</small></${to ? "button" : "div"}>`;
+  const box = ({id, name, n, say = "", bar = "", a = "", z = "", chip = "", to, icon: own = id, wide, over}) => `<${to ? `button type="button" ${opens(to)}` : "div"} id="b-box-${id}" class="b-box${wide && wide !== "pair" ? " b-wide" : ""}${wide === "full" ? " b-full" : wide === "pair" ? " b-pair" : ""}${over ? " over" : ""}"><span class="b-top">${icon(own)}${chip && `<em>${chip}</em>`}</span><span class="b-name">${name}</span><span class="b-say"><strong>${typeof n === "string" ? n : money(n)}</strong>${say && ` <b>${say}</b>`}</span>${Array.isArray(bar) ? fill(bar) : bar}<small><span>${a}</span>${z && ` <span>${z}</span>`}</small></${to ? "button" : "div"}>`;
   const of = (...list) => `<div class="b-boxes">${list.filter(Boolean).map(box).join("")}</div>`;
   /* Amounts that follow each other, as columns with one of them marked: the one at, or the last. Those below zero go down from the line. */
   function columns(list, at = -1) {
@@ -3065,18 +3065,20 @@ window.Boxes = (() => {
     return `<span class="b-grown" aria-hidden="true">${list.map((n, k) => `<i${k === (at < 0 ? list.length - 1 : at) ? ' class="on"' : ""} style="height:${pc(Math.abs(n))}%;bottom:${pc(Math.min(n, 0) - low)}%"></i>`).join("")}</span>`;
   }
   /* What is left of a limit, or how far past it. */
-  const limit = (left, x) => ({...x, n: Math.abs(left), say: left < 0 ? "over" : x.say, over: left < 0, bar: left < 0 ? [1, 1] : x.bar});
+  const limit = (left, x) => ({...x, n: Math.abs(left), say: left < 0 ? x.past ?? "over" : x.say, over: left < 0, bar: left < 0 ? [1, 1] : x.bar});
   const over = (list, f, a, b) => total(list.flatMap(l => l.h[f].slice(a, b + 1)));
 
   /* The boxes that more than one page has, for the halves a to b of c, which is Budget.of(App.data). more changes or adds to a box. */
   const spending = (c, a, b, more) => { const s = Dues.toSpend(c, a, b), due = total(s.soon.map(x => x.n)); return limit(s.left, {id: "spending", name: "Spending", say: "left to spend", bar: [s.spent, s.ideal, due], a: `${money(s.spent)} spent${due ? `, ${money(due)} still due` : ""}`, z: `${money(s.ideal)} ideal`, to: `left|${a}|${b}`, ...more}); };
+  // A half against its paycheck.
+  const paycheck = (c, h, more) => { const x = Dues.ofPay(c, h); return limit(x.left, {id: ["first", "second"][h % 2], name: ["First half", "Second half"][h % 2], say: "left of paycheck", past: "over paycheck", bar: [x.spent, x.net, cent(x.costs - x.spent)], a: `${money(x.costs)} costs`, z: `${App.about(x.net, Budget.draw.how.rows(x.pay, h))} paycheck`, to: "paycheck|" + h, wide: "pair", ...more}); };
   // Money that comes in: what is still to come, or what came once that is all.
   const income = (c, extra, a, b, more) => { const list = c.income.filter(l => !!l.extra === extra), all = over(list, "expect", a, b), got = over(list, "actual", a, b), soon = Math.max(0, cent(all - got)); return {id: extra ? "added" : "stipend", name: extra ? "Added Funding" : "Stipend", n: soon || got, say: soon ? "to come" : "received", bar: [got, all], a: soon ? `${money(got)} received` : "Nothing more to come", to: `income|${+extra}|${a}|${b}`, ...more}; };
   const payments = (c, i, more) => { const x = Dues.month(c, i), left = cent(x.left + x.old); return {id: "payments", name: "Payments", n: left, say: "left to pay", bar: [x.paid, cent(x.paid + left)], a: `${money(x.paid)} paid`, to: "dues", ...more}; };
   const bank = (c, h, more) => { const x = c.bank.halves[h], m = h >> 1; return {id: "bank", name: "Available Bank Money", n: x.free, bar: [x.free, x.total], a: "After bills and reserves", z: `of ${money(x.total)} in the bank`, chip: `End of ${MON[m]}${c.state[m] === "done" ? "" : ", predicted"}`, to: "free|" + h, wide: true, ...more}; };
   const april = (c, more) => { const t = c.tax, held = cent(t.withheld + t.before); return {id: "april", name: "April taxes", n: Math.max(0, t.due), say: "due", bar: [held, t.amount], a: t.amount ? `${money(held)} withheld` : "No April amount yet", to: "income/taxes", ...more}; };
   const health = (c, a, b, more) => { const list = c.spend.filter(r => r.id === "healthcare"), spent = over(list, "actual", a, b), ideal = over(list, "budget", a, b); return limit(cent(ideal - spent), {id: "health", name: "Healthcare", say: "left", bar: [spent, ideal], a: `${money(spent)} spent`, to: "healthcare", ...more}); };
-  return {of, icon, fill, columns, limit, spending, income, payments, bank, april, health};
+  return {of, icon, fill, columns, limit, spending, paycheck, income, payments, bank, april, health};
 })();
 </script>
 <script>
@@ -3254,7 +3256,12 @@ window.Dues = (() => {
   /* For Settings: the rows that can be on the page, and whether each is; and putting one on or off. */
   const rows = c => c.spend.filter(r => r.id && r.id !== "one-time").map(r => ({row: r, on: isDue(r)}));
   const keep = (id, on) => Budget.saveSettings({dueRows: {...setting("main").dueRows, [id]: on}}, `${App.data.budget_lines.find(l => l.id === id).name} is ${on ? "on" : "off"} the Payments due page.`);
-  return {month, view, toSpend, nextCard, rows, keep};
+  /* A half against its own paycheck. net: the stipend after taxes and deductions; costs: what is recorded in that half and its payments that are still to come. Added Funding is not in it. */
+  function ofPay(c, h) {
+    const {spent, soon} = toSpend(c, h, h), pay = [...c.income.filter(l => !l.extra), ...c.deduct], net = total(pay.map(l => (l.kind === "income" ? 1 : -1) * l.h.expect[h])), costs = cent(spent + total(soon.map(x => x.n)));
+    return {pay, net: cent(net), spent, soon, costs, left: cent(net - costs)};
+  }
+  return {month, view, toSpend, ofPay, nextCard, rows, keep};
 })();
 </script>
 <script>
@@ -5207,6 +5214,7 @@ window.Guide = (() => {
     },
     costs: (c, a, b) => ({title: "Costs", when: when(a, b), how: how.rows(c.spend, a, b), n: over(c.tot.spend.h.expect, a, b), note: "Paid and unpaid. A card purchase counts when its bill is due.", parts: big(c.spend.map(r => rowPart(r, a, b)))}),
     left(c, a, b) { const x = Dues.toSpend(c, a, b); return {title: "Left to spend", when: when(a, b), n: x.left, note: "Your ideal costs, minus what is recorded and the fixed payments still to come.", parts: some([{name: "Ideal costs", n: x.ideal, act: ["ideal"]}, {name: "Recorded", n: -x.spent, act: ["open", `spent|${a}|${b}`]}, ...x.soon.map(s => ({name: s.name, small: "Still to come", n: -s.n, act: ["go", "dues"]}))])}; },
+    paycheck(c, h) { const x = Dues.ofPay(c, h); return {title: x.left < 0 ? "Over paycheck" : "Left of paycheck", when: when(h, h), n: Math.abs(x.left), note: "Your stipend after taxes and deductions, minus the costs of this half.", parts: some([...x.pay.map(r => rowPart(r, h, h, r.kind === "income" ? 1 : -1)), {name: "Recorded costs", n: -x.spent, act: ["open", `spent|${h}|${h}`]}, ...x.soon.map(s => ({name: s.name, small: "Still to come", n: -s.n, act: ["go", "dues"]}))])}; },
     spent: (c, a, b) => ({title: "Recorded costs", when: when(a, b), n: over(c.tot.spend.h.actual, a, b), note: "Paid and unpaid. A card purchase counts when its bill is due.", parts: big(c.spend.map(r => ({name: r.name, n: over(r.h.actual, a, b), act: ["open", `done|${r.id}|${a}|${b}`]})))}),
     done(c, id, a, b) {
       const r = c.rows.find(x => x.id === id); if (!r) return null;
@@ -5478,12 +5486,13 @@ window.Settings = (() => {
     const P = c.pending, paid = cents(add(c.tot.spend.expect) - P.fresh + add(P.months.map(x => Math.min(0, add(x.others)))));
     const grown = c.bank.halves.filter((h, k) => k % 2 && k <= last).map(h => cents(h.free - c.bank.begin.free)), short = k => MON[k].slice(0, 3);
     return head(periodName(), yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '') + Guide.card(c)
-      + Boxes.of(Boxes.spending(c, a, last, { wide: true }), Boxes.payments(c, i, yr && { n: P.total, say: 'left to pay, with predictions', bar: [paid, cents(paid + P.total)], a: `${money(paid)} paid` }), Boxes.income(c, false, a, last))
       + '<h2 class="b-over-boxes">Bank and savings</h2>'
       + Boxes.of(Boxes.bank(c, last),
         st.settings.savStart == null ? { id: 'savings', name: 'Year Savings', n: 'Not known', a: `Type your ${MON[0]} 1 savings first`, to: 'savings/totals' } : { id: 'savings', name: 'Year Savings', n: grown.at(-1), bar: Boxes.columns(grown), a: short(0), z: m ? short(m) : '', to: 'grown|' + last },
         Boxes.april(c))
-      + `<div class="b-cols"><div class="b-stack">${Dues.nextCard(c)}${yr ? pendingYear(c) : ''}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}</div>
+      + Dues.nextCard(c)
+      + Boxes.of(Boxes.spending(c, a, last, { wide: true }), Boxes.payments(c, i, yr && { n: P.total, say: 'left to pay, with predictions', bar: [paid, cents(paid + P.total)], a: `${money(paid)} paid` }), Boxes.income(c, false, a, last))
+      + `<div class="b-cols"><div class="b-stack">${yr ? pendingYear(c) : ''}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}</div>
       <div class="b-stack">${BankMonths.row(c)}${Boxes.of(Boxes.health(c, a, last), Boxes.income(c, true, a, last, { to: 'income' }))}</div></div>`;
   }
 
@@ -5584,7 +5593,7 @@ window.Settings = (() => {
     const fold = none ? `<tr class="b-more"><th colspan="6"><button type="button" class="b-link" id="b-empty" data-empties aria-expanded="${empties}">${empties ? 'Hide' : 'Show'} ${none} empty ${none === 1 ? 'row' : 'rows'}</button></th></tr>` : '';
     return head('Budget', picker(), periods(fixes(c)))
       + `<div class="b-lead"><p>${fin ? '' : s === 'partial' ? `Partly recorded: ${money(real)} so far. The rest is predicted.` : 'Nothing is recorded for this month. These are predictions.'} Card purchases count in the half when their bill is due.</p><label class="tick"><input type="checkbox" id="b-closed" ${fin ? 'checked' : ''}> This month is finished</label>${fin ? '' : `<button type="button" class="b-link" id="b-check" ${Guide.act('open', 'month|' + i)}>See what is left to do</button>`}</div>`
-      + Boxes.of(...[0, 1].map(k => { const h = 2 * i + k, s = Dues.toSpend(c, h, h); return Boxes.spending(c, h, h, { id: ['first', 'second'][k], name: ['First half', 'Second half'][k], a: `${money(s.spent)} spent` }); }), Boxes.payments(c, i), Boxes.bank(c, 2 * i + 1, { wide: false, chip: '', say: `end of ${MON[i]}`, a: `of ${money(hv[2 * i + 1].total)} in bank`, z: '' }))
+      + Boxes.of(Boxes.bank(c, 2 * i + 1, { wide: 'full' }), Boxes.payments(c, i, { wide: 'pair' }), Boxes.spending(c, 2 * i, 2 * i + 1, { name: 'Spending versus Ideal', wide: 'pair' }), ...[0, 1].map(k => Boxes.paycheck(c, 2 * i + k)))
       + pie(c, i)
       + seg('Part of the month', 'part', ui.part, [['both', 'Whole month'], ['0', 'Edit first half'], ['1', 'Edit second half']])
       + (both ? folded('costs', 'Costs', `<div class="b-scroll"><table class="b-table b-halves b-fold"><thead><tr><th>Attributes</th><th>First half</th><th>Second half</th><th>Month</th><th>Ideal</th><th>Against ideal</th></tr></thead><tbody>${(none && !empties ? filled : c.spend).map(row).join('')}${fold}</tbody>
@@ -6419,7 +6428,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-300af0";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-7f3005";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
