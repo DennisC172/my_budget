@@ -413,6 +413,9 @@ button:disabled{opacity:.45;cursor:default}
 #connect form{display:grid;gap:12px;width:100%;max-width:420px;text-align:start}#connect textarea{width:100%}
 #waiting{margin:16px 16px 0;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;background:var(--card)}#waiting p{margin:0;overflow-wrap:anywhere}#waiting button{margin-top:10px}
 #aboutApp p{margin:0 0 10px;overflow-wrap:anywhere}#aboutApp .acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+/* the same green in the light and the dark */
+#synced{position:fixed;inset:var(--top,12px) 0 auto;margin:0 auto;border:0;border-radius:99px;padding:9px 18px 9px 14px;background:#e3f6e6;color:#1f7a3a;font-weight:600;white-space:nowrap;box-shadow:0 6px 24px #0b0d1f2e;pointer-events:none}
+#synced:popover-open{display:flex;align-items:center;gap:8px}#synced svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head><body>
 <header class="side" id="side">
@@ -493,7 +496,8 @@ button:disabled{opacity:.45;cursor:default}
              seen: {file id: stamp}, computer: when the computer's file was saved, checked: when Google Drive last answered}
      items  "year|path" -> {year, path, versions, sent: the versions that Google Drive has from here, mine: changed here and not sent yet}
    Transport.load, write and pdfReader are for bridge.js and pdf-loader.js. Transport.share is for connect.js:
-     info() {connected, waiting: changes not sent yet, problem, code, checked, sending}, on(f), connect(text), sync() */
+     info() {connected, waiting: changes not sent yet, problem, code, checked, sending}, connect(text), sync(),
+     on(f): f(synced) is called when any of that changed. synced: Google Drive and this iPhone have just become the same, and it is worth saying */
 window.Transport = (() => {
   const Rules = (() => {
     var DEVICE = "";
@@ -796,15 +800,16 @@ function applyOps(records, ops) {
     return take(answer, [], link);
   }
 
-  let running = null, wanted = false, tries = 0, again = 0, problem = null;
+  /* worth: the next time all is in step is worth saying, because something was sent or arrived, or the app was opened. The check each minute isn't. */
+  let running = null, wanted = false, tries = 0, again = 0, problem = null, worth = true;
   /* Sends what is waiting and takes in what is new. While it can't, it tries again by itself, less and less often. */
   function sync() {
     if (!about.link) return Promise.resolve(); wanted = true; clearTimeout(again);
     return running ??= (async () => {
       let news = false;
-      try { while (wanted) { wanted = false; news = await exchange() || news; if (waiting()) wanted = true; problem = null; tries = 0; } }
+      try { while (wanted) { wanted = false; if (await exchange()) news = worth = true; if (waiting()) wanted = true; problem = null; tries = 0; } }
       catch (e) { problem = e; wanted = false; if (e.code !== "key") again = setTimeout(sync, Math.min(60000, 5000 * 2 ** tries++)); }
-      running = null; tell(); if (news) Bridge.refresh();
+      running = null; const synced = worth && !problem; if (synced) worth = false; tell(synced); if (news) Bridge.refresh();
     })();
   }
   async function exchange() {
@@ -819,7 +824,7 @@ function applyOps(records, ops) {
     const answer = await ask(link, {device: about.device, count: about.count, seen: about.seen, changes});
     const before = y => Object.values(years.get(y)?.marks ?? {}).some(m => m.sent);
     const lost = answer.years.filter(y => !answer.own[y] && before(y)); if (lost.length) return startAgain(link, lost);
-    return take(answer, sent);
+    const news = await take(answer, sent); if (sent.length) worth = true; return news;
   }
 
   /* text holds the program's address and the key, with anything around them. */
@@ -833,7 +838,7 @@ function applyOps(records, ops) {
     problem = null; begin(); tell(); Bridge.refresh(); sync();
   }
 
-  const listeners = [], tell = () => listeners.forEach(f => f());
+  const listeners = [], tell = (synced = false) => listeners.forEach(f => f(synced));
   const info = () => ({connected: !!about.link, waiting: waiting(), problem: problem?.code === "closed" ? "Google can't be reached right now." : problem?.message ?? "", code: problem?.code ?? "", checked: about.checked, sending: !!running});
   /* Reads what is on the iPhone. True when it has a budget, false when it has to be connected first. */
   async function start() {
@@ -842,11 +847,12 @@ function applyOps(records, ops) {
     if (!about.link) return false;
     begin(); sync(); return true;
   }
+  const syncAndSay = () => { worth = true; return sync(); };
   addEventListener("online", sync);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncAndSay(); });
   setInterval(() => { if (!document.hidden && !problem) sync(); }, 60000);
 
-  return {load, write, pdfReader: async () => (await fetch("pdftext.js")).text(), share: {start, info, on: f => listeners.push(f), connect, sync}};
+  return {load, write, pdfReader: async () => (await fetch("pdftext.js")).text(), share: {start, info, on: f => listeners.push(f), connect, sync: syncAndSay}};
 })();
 </script>
 <script>
@@ -6296,9 +6302,9 @@ window.Names = (() => {
 </script>
 <script>
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
-   and its part in Settings. Loads last. */
+   a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2026-12-31-188d0b";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-ee1ca7";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
@@ -6339,6 +6345,15 @@ window.Names = (() => {
   }
   line.onclick = e => { if (e.target.dataset.again !== undefined) connect(true); };
 
+  /* ---------- Google Drive and this iPhone have just become the same ---------- */
+  const bubble = Object.assign(document.createElement("p"), {id: "synced", popover: "manual"}); bubble.setAttribute("role", "status"); document.body.append(bubble);
+  let leave = 0;
+  function saySynced() {
+    clearTimeout(leave); bubble.hidePopover(); bubble.showPopover(); // shown anew, so that it is above a window that opened meanwhile
+    bubble.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Synced with Google Drive';
+    leave = setTimeout(() => bubble.hidePopover(), 3000);
+  }
+
   /* ---------- Settings ---------- */
   const part = Object.assign(document.createElement("section"), {id: "aboutApp", className: "b-card"});
   function drawPart() {
@@ -6355,7 +6370,7 @@ window.Names = (() => {
     if (!fromIcon) return addIt(); // Safari and the Home Screen don't share what they keep
     try { if (!await share.start()) connect(false); }
     catch { first.innerHTML = `${icon}<h1>My budget</h1><p class="err">This iPhone does not let the app keep anything, so it can't open. Restart the iPhone and try again.</p>`; first.hidden = false; return; }
-    share.on(tell); tell(); addEventListener("offline", tell);
+    share.on(synced => { tell(); if (synced) saySynced(); }); tell(); addEventListener("offline", tell);
     navigator.storage?.persist?.().catch(() => {}); // asks Safari not to clean it up
     navigator.serviceWorker?.register("sw.js").catch(e => console.error(e));
   }
