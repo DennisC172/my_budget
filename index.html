@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e8edf5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10151f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My budget">
@@ -29,7 +29,7 @@ window.Mode = (() => {
 </script>
 <style>
 /* Dashboard design. --bg is the page, --card a panel on it. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#10151f);--card:light-dark(#fff,#182030);--ink:light-dark(#16202e,#e6ebf4);--soft:light-dark(#56637a,#9ba8bf);--line:light-dark(#dde3ec,#2a3446);--edge:light-dark(#b9c4d6,#46536b);--wash:light-dark(#edf1f6,#253046);--track:var(--wash);--pick:light-dark(#e4ebfb,#22335c);--blue:light-dark(#2456c9,#8fb0ff);--pred:light-dark(#6d3fc0,#c3a8ff);--predbar:light-dark(#cbb6f0,#5d4796);--band:light-dark(#2456c9,#2f55b5);--onblue:light-dark(#fff,#0e1626);--bad:light-dark(#a8480a,#ffad75);--over:var(--bad);--dup:light-dark(#c0182b,#ff939c);--head:"Space Grotesk",Inter,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#e8edf5,#10151f);--card:light-dark(#fff,#182030);--ink:light-dark(#16202e,#e6ebf4);--soft:light-dark(#56637a,#9ba8bf);--line:light-dark(#d5dde9,#2a3446);--edge:light-dark(#b9c4d6,#46536b);--wash:light-dark(#edf1f6,#253046);--track:var(--wash);--pick:light-dark(#d6e1fb,#22335c);--blue:light-dark(#2456c9,#8fb0ff);--pred:light-dark(#6d3fc0,#c3a8ff);--predbar:light-dark(#cbb6f0,#5d4796);--band:light-dark(#2456c9,#2f55b5);--onblue:light-dark(#fff,#0e1626);--bad:light-dark(#a8480a,#ffad75);--over:var(--bad);--overbar:light-dark(#e06c10,#ffad75);--dup:light-dark(#c0182b,#ff939c);--head:"Space Grotesk",Inter,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -168,11 +168,11 @@ button:disabled{opacity:.45;cursor:default}
 .b-lead{color:var(--soft)}div.b-lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
 .b-card{background:var(--b-card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .b-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}.b-tiles .b-card{padding:20px;gap:6px}
-.b-tiles.b-six{grid-template-columns:repeat(auto-fit,minmax(max(200px,30%),1fr))}.b-tiles strong{font-variant-numeric:tabular-nums}.b-tiles span{font-size:14px;color:var(--soft)}.b-tiles strong{font:600 28px/1.2 var(--b-font)}.b-tiles small{font-size:13px;color:var(--soft)}
+.b-tiles strong{font-variant-numeric:tabular-nums}.b-tiles span{font-size:14px;color:var(--soft)}.b-tiles strong{font:600 28px/1.2 var(--b-font)}.b-tiles small{font-size:13px;color:var(--soft)}
 .b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}.b-stack{display:flex;flex-direction:column;gap:16px}
 .b-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.b-row>div{flex:1 1 200px}.b-row p{font-size:14px;color:var(--soft);margin-top:4px}
 .b-bars{display:grid;gap:14px}.b-bars>div{display:grid;gap:6px}.b-bars>div>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.b-bar{position:relative;height:8px;background:var(--b-track);border-radius:4px}.b-bar i{display:block;height:8px;border-radius:4px;background:var(--blue)}.b-bar.over i{background:var(--b-over)}.b-bar b{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink)}
+.b-bar{position:relative;height:8px;background:var(--b-track);border-radius:4px}.b-bar i{display:block;height:8px;border-radius:4px;background:var(--blue)}.b-bar.over i{background:var(--overbar)}.b-bar b{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink)}
 .b-over{color:var(--b-over)}.b-dim{color:var(--soft)}
 .b-year{display:flex;gap:2px;position:relative}.b-page .b-col{flex:1 1 0;display:flex;flex-direction:column;gap:8px;align-items:center;border:0;background:none;padding:0;font-size:12px;font-weight:400;color:var(--soft)}
 .b-plot{position:relative;width:100%;height:190px}.b-col:hover .b-plot{background:var(--b-track);border-radius:4px}.b-plot{display:flex;gap:1px}.b-half{position:relative;flex:1;height:100%}.b-plot i{position:absolute;left:10%;right:10%;bottom:0;border-radius:4px 4px 0 0}.b-act{background:var(--blue)}.b-est{background:var(--predbar)}
@@ -192,7 +192,7 @@ button:disabled{opacity:.45;cursor:default}
 .b-toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:10px;min-height:52px;z-index:30}.b-toast button{background:none;color:inherit;border-color:currentColor}
 .b-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){
-.b-card{padding:18px}.b-tiles,.b-tiles.b-six{grid-template-columns:1fr 1fr;gap:10px}.b-tiles .b-card{padding:14px}.b-tiles strong{font-size:20px}
+.b-card{padding:18px}.b-tiles{grid-template-columns:1fr 1fr;gap:10px}.b-tiles .b-card{padding:14px}.b-tiles strong{font-size:20px}
 .b-cats .b-barcell{display:none}
 }
 .b-table .b-over{font-weight:600}
@@ -259,6 +259,21 @@ button:disabled{opacity:.45;cursor:default}
 /* The year's two charts, as tall as each other: side by side, half of the page each, where both fit. The ring stands beside its list, or above it while there is less room. */
 .b-two{display:grid;gap:20px}.b-two .b-year{flex:1}.b-two .b-plot{flex:1;height:auto;min-height:190px}
 @media(min-width:740px) and (max-width:899px),(min-width:1050px){.b-two{grid-template-columns:repeat(2,minmax(0,1fr))}.b-two .b-pie{column-gap:16px}.b-two .b-ring{flex:3 1 100px;max-width:240px;margin-inline:auto}.b-two ul{flex-basis:264px}}
+/* The Overview's boxes: no outlines, rounder corners, an icon and a bar in each. The boxes above Next payments stand four to a row, two of them as one wide box; the others two. */
+#view-overview .b-card{border-radius:20px}#view-overview .b-card:not(.b-alert){border-color:transparent}
+.b-over-boxes.b-over-boxes{margin:4px 4px -8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.b-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:850px) and (max-width:899px),(min-width:1155px){.b-page>.b-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}}.b-boxes .wide{grid-column:span 2}
+.b-page button.b-box{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:20px;border:0;border-radius:20px;text-align:start;font-weight:400}.b-page button.b-box:hover{box-shadow:0 0 0 1px var(--blue)}
+.b-box::after{content:"";position:absolute;top:26px;right:22px;width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.b-icon{flex:none;width:28px;height:28px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.b-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px;margin-bottom:6px;padding-right:22px}.b-top em{padding:7px 12px;border-radius:16px;background:var(--wash);font:500 13px/1.2 Inter,system-ui,sans-serif}
+.b-name{font-size:14px;color:var(--soft)}.b-say{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;margin:4px 0 12px;font-variant-numeric:tabular-nums}.b-say strong{font:600 24px/1.25 var(--b-font);overflow-wrap:anywhere}.b-say b{font-size:16px;font-weight:600}.wide .b-say strong{font-size:28px}.wide .b-say b{font-size:18px}.b-box.over .b-say{color:var(--overbar)}
+.b-fill,.b-grown{display:flex;margin-top:auto}.b-fill{gap:3px;height:8px}.b-fill :is(i,s){border-radius:4px}.b-fill i{flex:none;max-width:100%;background:var(--blue)}.b-fill i[style="width:0%"]{display:none}.b-fill s{flex:1;background:var(--line)}.b-box.over .b-fill i{background:var(--overbar)}:is(.b-fill .next,.b-grown i){background:color-mix(in srgb,var(--blue) 38%,var(--b-card))}
+.b-grown{align-items:flex-end;gap:4px;height:34px}.b-grown i{position:relative;flex:1;min-height:2px;border-radius:4px}.b-page .b-grown i:last-child{background:var(--blue)}
+.b-box small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.b-box small span:first-child{color:var(--ink)}
+.b-page button.b-line{flex-direction:row;align-items:center;gap:10px;padding:16px 44px 16px 24px}.b-line strong{font-size:17px;font-weight:600}button.b-line.b-line::after{top:calc(50% - 5px)}
+@media(max-width:760px){.b-boxes{gap:12px}.b-page button.b-box{padding:16px}.b-box::after{top:20px;right:18px}.b-top{min-height:26px;margin-bottom:2px}.b-icon{width:26px;height:26px}.b-say{margin-bottom:8px}.b-page button.b-line{padding-left:18px}}
+@media(max-width:480px){.b-say strong{font-size:min(24px,5.9vw)}.wide .b-say strong{font-size:min(28px,8vw)}}
 </style>
 <style>
 /* Statement import dialog. */
@@ -2869,11 +2884,21 @@ window.Budget = (() => {
     upTo: (c, h) => how.rows([...c.spend, ...c.income, ...c.deduct], 0, h) && 'part'
   };
   const nice = App.written({ month: 'long', day: 'numeric', year: 'numeric' });
-  // The fourth part of a tile is a page to open, or a key of guide.js, which has a |.
+  // What a press on a box opens: a page, or a key of guide.js, which has a |.
+  const opens = to => to.includes('|') ? Guide.act('open', to) : `data-go="${to}"`;
   const card = (title, html, cls = '') => `<section class="b-card ${cls}"><h2>${title}</h2>${html}</section>`;
   // A card that shows only its title until it is pressed, see App.folded.
   const folded = (id, title, html, cls = 'b-card', n) => App.folded(page, id, title, html, cls, n);
-  const tiles = (list, cls = '') => `<div class="b-tiles ${cls}">${list.map(([k, v, s, to], i) => to ? `<button type="button" class="b-card b-tile" id="b-tile-${i}" ${to.includes('|') ? Guide.act('open', to) : `data-go="${to}"`}><span>${k}</span><strong>${v}</strong><small>${s}</small></button>` : `<div class="b-card"><span>${k}</span><strong>${v}</strong><small>${s}</small></div>`).join('')}</div>`;
+  const tiles = (list, cls = '') => `<div class="b-tiles ${cls}">${list.map(([k, v, s, to], i) => to ? `<button type="button" class="b-card b-tile" id="b-tile-${i}" ${opens(to)}><span>${k}</span><strong>${v}</strong><small>${s}</small></button>` : `<div class="b-card"><span>${k}</span><strong>${v}</strong><small>${s}</small></div>`).join('')}</div>`;
+  /* A box of the Overview: an icon (data/icons.json), its name, an amount with the words that say what it is, and a bar. id names the box and its icon.
+       n      the amount, or words in its place          say    the words after it
+       bar    [part, whole, next]: how far it is; next is what will surely follow, in a lighter color. Or a drawing of its own
+       a, z   the words under the bar, left and right    chip   words beside the icon
+       to     what it opens       wide   it takes two places       over   it went past its limit */
+  const ICONS = {"spending": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5z\"/><path d=\"M20 12h-4a1.5 1.5 0 0 0 0 3h4\"/>", "payments": "<path d=\"M5 3.5l2 1.3 2-1.3 2 1.3 2-1.3 2 1.3 2-1.3 2 1.3v15.7l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z\"/><path d=\"M8.5 9h7M8.5 12h7M8.5 15h4\"/>", "stipend": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.8.7-2.8 2 0 2.9 5.8 1.3 5.8 4.2 0 1.3-1.3 2-3 2-1.5 0-2.6-.5-3.1-1.5M12 6.3v11.4\"/>", "bank": "<path d=\"M4 9.5L12 4l8 5.5zM5 19.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7\"/>", "savings": "<path d=\"M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5\"/>", "april": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7\"/>", "health": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>", "added": "<path d=\"M4 9h16v4H4zM5.5 13h13v7h-13zM12 9v11M12 9S10.8 4 8.3 4.6 8.5 9 12 9zM12 9s1.2-5 3.7-4.4S15.5 9 12 9z\"/>", "matches": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.3l2.8 2.8L16 9.6\"/>"}, icon = id => `<svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
+  const fill = ([part, whole, next = 0]) => { const p = x => whole > 0 ? Math.min(100, Math.max(0, x / whole * 100)) : 0, done = p(part), rest = Math.min(100 - done, p(next)); return `<span class="b-fill"><i style="width:${done}%"></i>${rest ? `<i class="next" style="width:${rest}%"></i>` : ''}${done + rest < 100 ? '<s></s>' : ''}</span>`; };
+  const box = ({ id, name, n, say = '', bar, a = '', z = '', chip = '', to, wide, over }) => `<button type="button" id="b-box-${id}" class="b-box${wide ? ' wide' : ''}${over ? ' over' : ''}" ${opens(to)}><span class="b-top">${icon(id)}${chip && `<em>${chip}</em>`}</span><span class="b-name">${name}</span><span class="b-say"><strong>${typeof n === 'string' ? n : money(n)}</strong>${say && ` <b>${say}</b>`}</span>${Array.isArray(bar) ? fill(bar) : bar}<small><span>${a}</span>${z && ` <span>${z}</span>`}</small></button>`;
+  const boxes = (...list) => `<div class="b-boxes">${list.map(box).join('')}</div>`;
   const span = () => `${MON[0]} ${calYear(0)} to ${MON[11]} ${calYear(11)}`;
   const seg = (label, key, now, list) => `<div class="b-seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" id="b-${key}-${v}" data-${key}="${v}" aria-pressed="${now === v}">${t}</button>`).join('')}</div>`;
   const periods = (...more) => seg('Period', 'view', ui.view === 'fixes' && !more.length ? 'month' : ui.view, [...more, ['month', 'Month'], ['year', 'Year']]);
@@ -3029,7 +3054,7 @@ window.Budget = (() => {
   const MONTH = { spot: () => ui.view === 'year' ? [2] : [1, ui.month], get: () => ({ view: ui.view, chosen: ui.chosen, part: ui.part }), set: p => { ({ view: ui.view, chosen: ui.chosen = null, part: ui.part } = p); } };
   function register(name, label, how) { PAGES[name] = how; wire(document.getElementById('view-' + name)); App.view(name, label, () => show(name), how.enter ?? (part => { if (part) unfolded.add(`${name}-${part}`); }), { when: how.when, ...(how.place ?? MONTH) }); }
   return { ...BudgetSums, page: register, close, edit, editOnce, predict, openPage, reveal, focusOn, render, amountHelp, saveLine, saveSettings, toast, st, ui, calYear, STATE,
-    MONTH, draw: { gap, how, nice, card, folded, tiles, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, chart, pie, bars, catRows, aprilTile, freeTile } };
+    MONTH, draw: { gap, how, nice, card, folded, tiles, icon, boxes, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, chart, pie, bars, catRows, aprilTile, freeTile } };
 })();
 </script>
 <script>
@@ -3135,6 +3160,15 @@ window.Dues = (() => {
         <p class="b-dim b-small">Card bills have the purchases recorded so far.</p><button type="button" class="b-link" id="du-rows" data-go="settings/dues">Choose the rows on this page</button>`};
   }
 
+  /* What is left to spend in the months of the halves a to b: the ideal costs, less what is recorded, less the payments of this page that are still to come,
+     such as rent (soon: [{name, n}]). A card bill or any other cost that is recorded and not paid yet is in the recorded ones already. */
+  function toSpend(c, a, b) {
+    const over = f => total(c.tot.spend.h[f].slice(a, b + 1)), soon = new Map();
+    for (let m = a >> 1; m <= b >> 1; m++) for (const d of month(c, m).list) if (d.guess && d.left > 0) soon.set(d.key, {name: d.name, n: cent(d.left + (soon.get(d.key)?.n ?? 0))});
+    const x = {ideal: over("budget"), spent: over("actual"), soon: [...soon.values()]};
+    return {...x, left: cent(x.ideal - x.spent - total(x.soon.map(s => s.n)))};
+  }
+
   /* For the Overview: the next three payments by date, from today on, whatever month is open there. Those with an earlier day that are not paid are only counted. */
   function nextCard(c) {
     const now = App.today(), m = Math.min(11, Math.max(0, App.year.index(now))), here = month(c, m), past = [...here.earlier, ...here.list.filter(d => d.left && d.due && d.due < now)].length, list = [];
@@ -3199,7 +3233,7 @@ window.Dues = (() => {
   /* For Settings: the rows that can be on the page, and whether each is; and putting one on or off. */
   const rows = c => c.spend.filter(r => r.id && r.id !== "one-time").map(r => ({row: r, on: isDue(r)}));
   const keep = (id, on) => Budget.saveSettings({dueRows: {...setting("main").dueRows, [id]: on}}, `${App.data.budget_lines.find(l => l.id === id).name} is ${on ? "on" : "off"} the Payments due page.`);
-  return {month, view, tile, nextCard, rows, keep};
+  return {month, view, tile, toSpend, nextCard, rows, keep};
 })();
 </script>
 <script>
@@ -4737,11 +4771,12 @@ window.BankMonths = (() => {
     change([had.id ? {path, update: {held: heldWith(changes), ...more}} : {path, set: {accounts: [], checks: {}, held: heldWith(changes), ...more}}], () => [{path, update: {held: heldWith(back), ...moreBack}}], text);
   }
 
-  /* For the Overview: whether the months that have a bank balance match. */
+  /* For the Overview: whether the months that have a bank balance match. One line while they do. */
   function row(c) {
     if (setting("main").savStart == null) return "";
     const list = calc(c).months.filter(y => y.diff !== undefined), first = list.find(y => y.fresh), x = list.at(-1); if (!x) return "";
-    return `<section class="b-card b-row ${first ? "b-alert" : ""}"><div><h2>${first ? `Your bank money does not match in ${MON[first.m]}` : `Your bank money matches up to ${MON[x.m]}`}</h2><p>${first ? `Your bank held ${money(first.real.value)} on ${lastDay(first.m)}, but ${money(first.end)} was expected. The difference is ${money(Math.abs(first.diff))}.` : `Your accounts held ${money(x.real.value)} on ${lastDay(x.m)}, as expected${carried(x.real)}.`}</p></div><button type="button" id="b-gobanks" data-go="banks/months">Open the month-end check</button></section>`;
+    if (!first) return `<button type="button" class="b-box b-line" id="b-gobanks" data-go="banks/months">${Budget.draw.icon("matches")}<strong>Bank matches up to ${MON[x.m]}</strong></button>`;
+    return `<section class="b-card b-row b-alert"><div><h2>Your bank money does not match in ${MON[first.m]}</h2><p>Your bank held ${money(first.real.value)} on ${lastDay(first.m)}, but ${money(first.end)} was expected. The difference is ${money(Math.abs(first.diff))}.</p></div><button type="button" id="b-gobanks" data-go="banks/months">Open the month-end check</button></section>`;
   }
   /* Opens the page at one month, with the balances of its accounts to compare. */
   function open(m) { App.turn(() => { chosen = see = m; unfold("balances"); App.go("banks", "months"); }); }
@@ -5100,7 +5135,7 @@ window.Ledger = (() => {
    Nothing is saved here and nothing is counted again: every part is read from Budget.of, and the parts of a total always add
    up to it. A part is changed where it belongs (its purchase, entry or box), so the correction counts everywhere.
      Guide.amount(n, key, about, place, how, text)  an amount that opens; place keeps ids apart when a page shows the same key twice
-     Guide.open(key)                     keys: "row|id|a|b", "costs|a|b", "income|0 or 1|a|b" (1: additional income), "deduct|a|b",
+     Guide.open(key)                     keys: "row|id|a|b", "costs|a|b", "left|a|b" (left to spend), "spent|a|b" and "done|id|a|b" (only what is recorded), ""income|0 or 1|a|b" (1: additional income), "deduct|a|b",
                                          "unpaid|a|b", "card|id|a|b", "fund|h", "total|h", "free|h", "aside|h", "grown|h" (free since the year began), "begin|0", "month|m", "finish|m"
                                          a, b, h are halves 0 to 23; a to b includes both; m is a month 0 to 11
      Guide.card(c)                       the checklist of the oldest month that is over and not finished, for the top of the Overview; a section that opens and closes
@@ -5146,6 +5181,13 @@ window.Guide = (() => {
       return {...out, note: r.kind === "spend" ? "Card purchases count when their bill is due." : "", parts: a === b ? lists[0][1] : lists.flatMap(([h, list]) => list.length ? [{group: h % 2 ? "Second half" : "First half", how: how.row(r, h), n: r.h.expect[h]}, ...list] : [])};
     },
     costs: (c, a, b) => ({title: "Costs", when: when(a, b), how: how.rows(c.spend, a, b), n: over(c.tot.spend.h.expect, a, b), note: "Paid and unpaid. A card purchase counts when its bill is due.", parts: big(c.spend.map(r => rowPart(r, a, b)))}),
+    left(c, a, b) { const x = Dues.toSpend(c, a, b); return {title: "Left to spend", when: when(a, b), n: x.left, note: "Your ideal costs, minus what is recorded and the fixed payments still to come.", parts: some([{name: "Ideal costs", n: x.ideal, act: ["ideal"]}, {name: "Recorded", n: -x.spent, act: ["open", `spent|${a}|${b}`]}, ...x.soon.map(s => ({name: s.name, small: "Still to come", n: -s.n, act: ["go", "dues"]}))])}; },
+    spent: (c, a, b) => ({title: "Recorded costs", when: when(a, b), n: over(c.tot.spend.h.actual, a, b), note: "Paid and unpaid. A card purchase counts when its bill is due.", parts: big(c.spend.map(r => ({name: r.name, n: over(r.h.actual, a, b), act: ["open", `done|${r.id}|${a}|${b}`]})))}),
+    done(c, id, a, b) {
+      const r = c.rows.find(x => x.id === id); if (!r) return null;
+      const many = a >> 1 !== b >> 1, parts = many ? range(a >> 1, b >> 1).map(m => ({name: MON[m], n: over(r.h.actual, 2 * m, 2 * m + 1), act: ["open", `done|${id}|${2 * m}|${2 * m + 1}`]})) : range(a, b).flatMap(h => half(c, r, h).filter(p => !p.how));
+      return {title: r.name, when: when(a, b), n: over(r.h.actual, a, b), note: "Only what is recorded.", parts: many ? some(parts) : parts};
+    },
     income(c, extra, a, b) { const rows = c.income.filter(r => !!r.extra === (extra === 1)); return rows.length === 1 ? PARTS.row(c, rows[0].id, a, b) : {title: extra ? "Additional income" : "Stipend", when: when(a, b), how: how.rows(rows, a, b), n: total(rows.map(r => over(r.h.expect, a, b))), parts: some(rows.map(r => rowPart(r, a, b)))}; },
     deduct: (c, a, b) => ({title: "Deductions and taxes", when: when(a, b), how: how.rows(c.deduct, a, b), n: over(c.tot.deduct.h.expect, a, b), parts: some(c.deduct.map(r => rowPart(r, a, b)))}),
     unpaid(c, a, b) {
@@ -5171,7 +5213,7 @@ window.Guide = (() => {
   };
   const moves = (c, h) => [["Stipend", 1, "stipend", "income|0", c.income.filter(r => !r.extra)], ["Added Funding", 1, "added", "income|1", c.income.filter(r => r.extra)], ["Costs", -1, "pay", "costs", c.spend], ["Deductions and taxes", -1, "deduct", "deduct", c.deduct], ["Unpaid bills", 1, "notPaid", "unpaid", []]]
     .map(([name, sign, f, key, rows]) => ({name, how: how.rows(rows, 0, h), small: f === "notPaid" ? "In the costs, but still in your bank" : "", n: sign * over(c.bank.halves.map(x => x[f]), 0, h), act: ["open", `${key}|0|${h}`]})).filter(p => cent(p.n));
-  function parts(c, key) { const [k, ...rest] = key.split("|"), named = k === "row" || k === "card", f = Object.hasOwn(PARTS, k) && PARTS[k]; return f ? f(c, ...rest.map((v, i) => named && !i ? v : +v)) : null; }
+  function parts(c, key) { const [k, ...rest] = key.split("|"), named = ["row", "card", "done"].includes(k), f = Object.hasOwn(PARTS, k) && PARTS[k]; return f ? f(c, ...rest.map((v, i) => named && !i ? v : +v)) : null; }
 
   /* ---- the checklist of a month ---- */
   /* What finishing a month takes away: each prediction that nothing recorded has replaced yet. */
@@ -5394,7 +5436,7 @@ window.Settings = (() => {
 /* Overview: a month or the whole year at a glance. */
 {
   const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui } = Budget;
-  const { folded, tiles, head, picker, periods, periodName, bars, catRows, aprilTile, freeTile } = Budget.draw;
+  const { folded, boxes, head, picker, periods, periodName, bars, catRows } = Budget.draw;
 
   const see = (section, text) => `<button type="button" class="b-link" data-see="${section}">${text}</button>`; // a section of the Budget
 
@@ -5404,21 +5446,31 @@ window.Settings = (() => {
       <tfoot><tr><th scope="row">Year<small>Each amount counted once</small></th><td>${money(P.start)}</td><td>${some(P.fresh, P.months)}</td><td>${some(P.total, P.months)}</td></tr></tfoot></table></div><p class="b-dim b-small">Recorded amounts you have not paid move to the next month. Predictions stay in their own month.</p>`);
   }
 
+  // Year Savings at the end of each month, as columns. Below the starting amount they go down from the line.
+  function columns(list) {
+    const top = Math.max(0, ...list), low = Math.min(0, ...list), pc = n => n / (top - low || 1) * 100;
+    return `<span class="b-grown" aria-hidden="true">${list.map(n => `<i style="height:${pc(Math.abs(n))}%;bottom:${pc(Math.min(n, 0) - low)}%"></i>`).join('')}</span>`;
+  }
+
   function draw(c) {
-    const yr = ui.view === 'year', i = ui.month, s = c.state[i];
-    const done = !yr && s === 'done', last = yr ? 23 : 2 * i + 1, end = c.bank.halves[last], span24 = yr ? '0|23' : `${2 * i}|${last}`;
+    const yr = ui.view === 'year', i = ui.month, a = yr ? 0 : 2 * i, last = yr ? 23 : 2 * i + 1, m = last >> 1, end = c.bank.halves[last], over = (list, f) => add(list.flatMap(l => l.h[f].slice(a, last + 1)));
     const rows = catRows(c, yr ? null : i).sort((p, q) => q.e - p.e || q.b - p.b), show = rows.filter(x => x.e > 0).slice(0, 8);
-    const h = c.spend.find(r => r.id === 'healthcare'), hs = h ? (yr ? add(h.actual) : h.actual[i] || 0) : 0, hb = h ? (yr ? add(h.budget) : h.budget[i] || 0) : 0;
-    const src = extra => c.income.filter(l => !!l.extra === extra), inc = extra => add(src(extra).map(l => yr ? add(l.expect) : l.expect[i])), half = (extra, p) => add(src(extra).map(l => l.h.expect[2 * i + p]));
-    const est = done ? '' : ', predicted';
-    return head(periodName(), yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '')
-      + Guide.card(c) + tiles([freeTile(c, last, `End of ${yr ? MON[11] : MON[i]}${est}`), ['Total Bank Money', money(end.total), `end of ${yr ? MON[11] : MON[i]}${est}`, 'total|' + last],
-        st.settings.savStart == null ? ['Year Savings', 'Not known', `Type your ${MON[0]} 1 savings first`, 'savings/totals'] : ['Year Savings', money(cents(end.free - c.bank.begin.free)), `Since ${MON[0]} 1: ${money(end.free)} - ${money(c.bank.begin.free)}`, 'grown|' + last], ['Stipend received', money(inc(false)), yr ? `this budget year${est}` : `${money(half(false, 0))} first half, ${money(half(false, 1))} second half`, `income|0|${span24}`],
-        [...(yr ? ['Left to pay, with predictions', money(c.pending.total), `by the end of ${MON[11]}`] : Dues.tile(Dues.month(c, i), i)), 'dues'], [...aprilTile(c), 'income/taxes']], 'b-six')
+    const spend = Dues.toSpend(c, a, last), due = add(spend.soon.map(x => x.n)), P = c.pending, t = c.tax, held = cents(t.withheld + t.before);
+    const pay = yr ? { left: P.total, paid: cents(add(c.tot.spend.expect) - P.fresh + add(P.months.map(x => Math.min(0, add(x.others))))) } : (x => ({ left: cents(x.left + x.old), paid: x.paid }))(Dues.month(c, i));
+    // Money that comes in: what is still to come, or what came once that is all.
+    const comes = (id, name, extra, to) => { const list = c.income.filter(l => !!l.extra === extra), all = over(list, 'expect'), got = over(list, 'actual'), soon = Math.max(0, cents(all - got)); return { id, name, n: soon || got, say: soon ? 'to come' : 'received', bar: [got, all], a: soon ? `${money(got)} received` : 'Nothing more to come', to }; };
+    const limit = (left, x) => ({ ...x, n: Math.abs(left), say: left < 0 ? 'over' : x.say, over: left < 0, bar: left < 0 ? [1, 1] : x.bar });
+    const health = c.spend.filter(r => r.id === 'healthcare'), hs = over(health, 'actual'), hb = over(health, 'budget');
+    const grown = c.bank.halves.filter((h, k) => k % 2 && k <= last).map(h => cents(h.free - c.bank.begin.free)), short = k => MON[k].slice(0, 3);
+    return head(periodName(), yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '') + Guide.card(c)
+      + boxes(limit(spend.left, { id: 'spending', name: 'Spending', say: 'left to spend', bar: [spend.spent, spend.ideal, due], a: `${money(spend.spent)} spent${due ? `, ${money(due)} still due` : ''}`, z: `${money(spend.ideal)} ideal`, to: `left|${a}|${last}`, wide: true }),
+        { id: 'payments', name: 'Payments', n: pay.left, say: `left to pay${yr ? ', with predictions' : ''}`, bar: [pay.paid, cents(pay.paid + pay.left)], a: `${money(pay.paid)} paid`, to: 'dues' }, comes('stipend', 'Stipend', false, `income|0|${a}|${last}`))
+      + '<h2 class="b-over-boxes">Bank and savings</h2>'
+      + boxes({ id: 'bank', name: 'Available Bank Money', n: end.free, bar: [end.free, end.total], a: 'After bills and reserves', z: `of ${money(end.total)} in the bank`, chip: `End of ${MON[m]}${c.state[m] === 'done' ? '' : ', predicted'}`, to: 'free|' + last, wide: true },
+        st.settings.savStart == null ? { id: 'savings', name: 'Year Savings', n: 'Not known', bar: '', a: `Type your ${MON[0]} 1 savings first`, to: 'savings/totals' } : { id: 'savings', name: 'Year Savings', n: grown.at(-1), bar: columns(grown), a: short(0), z: m ? short(m) : '', to: 'grown|' + last },
+        { id: 'april', name: 'April taxes', n: Math.max(0, t.due), say: 'due', bar: [held, t.amount], a: t.amount ? `${money(held)} withheld` : 'No April amount yet', to: 'income/taxes' })
       + `<div class="b-cols"><div class="b-stack">${Dues.nextCard(c)}${yr ? pendingYear(c) : ''}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}</div>
-      <div class="b-stack">${BankMonths.row(c)}
-      <section class="b-card b-row"><div><h2>Healthcare</h2><p>${money(hs)} spent ${yr ? 'this budget year' : 'this month'}, ideal ${money(hb)}.</p></div><button type="button" id="b-gohealth" data-go="healthcare">Open healthcare</button></section>
-      <section class="b-card b-row"><div><h2>Added Funding</h2><p>${money(inc(true))} of interest, gifts and similar ${yr ? 'this budget year' : 'this month'}${est}.</p></div><button type="button" id="b-goincome" data-go="income">Open income</button></section></div></div>`;
+      <div class="b-stack">${BankMonths.row(c)}${boxes(limit(cents(hb - hs), { id: 'health', name: 'Healthcare', say: 'left', bar: [hs, hb], a: `${money(hs)} spent`, to: 'healthcare' }), comes('added', 'Added Funding', true, 'income'))}</div></div>`;
   }
 
   Budget.page('overview', 'Overview', {
@@ -6351,7 +6403,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-d19683";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-6872b0";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
