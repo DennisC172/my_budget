@@ -27,16 +27,16 @@ button.link{border:0;background:none;color:var(--blue);padding:8px}button.link:h
 button.danger{color:var(--bad)}
 /* sidebar */
 .side{background:var(--card);border-right:1px solid var(--line);padding:24px 16px}
-.brand{display:flex;align-items:center;gap:8px}.brand b{font:600 20px var(--head);white-space:nowrap}.brand img{flex:none;border-radius:22%}
+.brand{display:flex;align-items:center;gap:8px}.brand b{font:600 20px var(--head);white-space:nowrap}.brand img{flex:none;border-radius:22%}.where{display:none}
 #steps{display:flex;flex:none;gap:4px;margin-left:auto}#steps button{display:grid;place-items:center;width:44px;padding:0;border-color:transparent;background:var(--wash)}#steps svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .side nav{display:grid;gap:4px}
 .side nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;text-align:start;font-weight:400}
 .side nav button:not([aria-current]):hover{background:var(--wash)}.side nav [aria-current]{background:var(--pick);color:var(--blue);font-weight:600}
-.subs nav{gap:0}.subs nav button{font-size:14px;gap:8px}.subs nav span+span{white-space:nowrap;flex:none}.subs nav small{display:block;font-size:12px;color:var(--soft);font-weight:400}.subs nav button:not([aria-current]) span+span{color:var(--soft)}.subs nav span+span{font-variant-numeric:tabular-nums}
+.side nav .fold .b-n{color:var(--soft);font-size:14px;font-weight:400}.subs nav{gap:0}.subs nav button{font-size:14px;gap:8px}.subs nav span+span{white-space:nowrap;flex:none}.subs nav small{display:block;font-size:12px;color:var(--soft);font-weight:400}.subs nav button:not([aria-current]) span+span{color:var(--soft)}.subs nav span+span{font-variant-numeric:tabular-nums}
 .fold{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px}.fold .fold-t{padding:0;justify-content:center}.fold-t::before{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg)}.fold-t[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
 .subs{margin-left:14px;padding-left:6px;border-left:2px solid var(--line)}.subs nav button{padding-inline:10px}.subs p{font-size:13px;color:var(--soft);margin:0;padding:4px 10px 2px;text-align:end}.side .subs>button{width:100%;padding-inline:10px;color:var(--blue);font-size:14px;font-weight:500}
 @media(min-width:900px){body{display:grid;grid-template-columns:292px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;padding-top:0}.brand{position:sticky;top:0;z-index:1;margin-bottom:8px;padding:18px 0 8px 14px;background:var(--card)}#steps button{width:40px}#steps button:hover:enabled{border-color:var(--blue)}#bar,.tabs{display:none!important}.side nav button{min-height:40px;padding-block:6px}}
-#quick{width:100%;margin-bottom:14px}.grp{font-size:13px;color:var(--soft);margin:10px 0 0;padding:10px 14px 2px;border-top:1px solid var(--line)}
+#quick{width:100%;margin-bottom:14px}
 #jobs,#accs{padding:18px}:is(#jobList,#accList){display:grid;gap:8px;margin-top:14px}:is(#jobList,#accList) button{display:grid;gap:2px;text-align:start;padding:12px 16px}#jobList b{font-weight:600}#jobList small{font-size:14px;font-weight:400;color:var(--soft)}
 @media(max-width:899px){/* --gap keeps the toolbar off the iPhone's lower edge, --bar is all the room it takes. .in-browser (phone/gap.js): Safari's own bar is below. */
 :root{--gap:21px;--bar:calc(74px + var(--gap));--top:72px;scroll-padding-top:var(--top)}:root.in-browser{--gap:4px}body{padding-bottom:var(--bar)}
@@ -44,6 +44,8 @@ button.danger{color:var(--bad)}
 .brand,#bar{border:1px solid color-mix(in srgb,var(--edge) 60%,transparent);border-radius:31px;background:color-mix(in srgb,var(--card) 45%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:0 6px 24px #0b0d1f2e}
 .side{position:sticky;top:0;z-index:4;border:0;background:none;padding:8px 12px 0;pointer-events:none}.side>*{pointer-events:auto}
 .brand{position:sticky;top:0;z-index:1;height:56px;padding:0 6px;justify-content:center}#steps{display:contents}#steps button{background:none;border-radius:22px}#back{order:-1;margin-right:auto}#forward{margin-left:auto}
+/* further down a page: its name and what is open in it */
+.brand.down>:is(img,b){display:none}.brand.down .where{display:grid;flex:0 1 auto;text-align:center;line-height:1.2}.where :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.where b{font-size:17px}.where small{font-size:13px;color:var(--soft)}.where small:empty{display:none}
 #quick,#menuBody{display:none}.side.open{position:fixed;inset:0;z-index:6;overflow-y:auto;padding-bottom:var(--bar);background:var(--card);pointer-events:auto}.side.open #menuBody{display:block;padding:8px 0}
 #bar{position:fixed;inset:auto 12px var(--gap);z-index:7;height:62px;padding:4px 8px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 #bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;padding:0;font-size:12px;color:var(--ink)}#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -81,8 +83,10 @@ td small{display:block;color:var(--soft);font-size:13px}.ref{color:var(--blue)}.
 #more{margin-top:16px}
 /* Sections that open and close (App.folded). The arrow points right while the content is hidden and down while it is shown, as in the menu. */
 details.b-shut{display:block;scroll-margin-top:12px}.b-shut summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:-11px 0;padding:7px 0;cursor:pointer;list-style:none}.b-shut summary::-webkit-details-marker{display:none}
-.b-shut summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg)}.b-shut[open] summary::after{transform:translateY(-3px) rotate(45deg)}
+.b-shut summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg)}.b-shut[open]>summary::after{transform:translateY(-3px) rotate(45deg)}
 :is(.b-page,main) .b-shut>*+*{margin-top:14px}:is(.b-page,main) .b-shut>:nth-child(2){margin-top:25px}
+/* An amount beside a title or a name of the menu. */
+.b-n{flex:none;font-variant-numeric:tabular-nums}.b-shut h2:has(>.b-n){flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
 /* Select and Clear filters stand in the title's line while the list of purchases, or of an account, is open. */
 .wrap.b-shut{position:relative;--in:clamp(16px,2.4vw,24px)}.wrap.b-shut>.acts{position:absolute;top:calc(var(--in) + 11px);right:calc(var(--in) + 32px);margin:0;align-items:center;transform:translateY(-50%)}
 /* As high as the title beside it; the finger still has 44px. */
@@ -106,11 +110,19 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:600px){
 .filters :is(input,select){font-size:16px}.filters{display:flex;flex-wrap:wrap;align-items:end}.f-more{display:block;flex:none}.filters>label{flex:1 1 calc(50% - 5px)}.filters>label:first-child{flex:1 1 0;min-width:0}.f-more[aria-expanded=false]~label{display:none}.f-more[aria-expanded=true]{background:var(--pick);color:var(--blue);border-color:var(--pick)}
 .bulking #toast{bottom:calc(172px + var(--gap))!important}#bulk .acts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}#bulk button{grid-column:span 2;padding:6px 4px;font-size:14px}#bulk #bAll{order:-2;grid-column:span 3}#bulk #bDone{order:-1;grid-column:span 3}.stmts td,.stmts th{padding-right:5px;font-size:13px}.stmts small{white-space:normal}.stmts .link{padding:8px 2px}
-:is(#list,#lg-list).picking tr{grid-template-columns:36px minmax(0,1fr) auto;column-gap:8px}:is(#list,#lg-list).picking td{height:auto;grid-column:2}:is(#list,#lg-list).picking .c-sel{grid-area:1/1/5/2;align-self:center}:is(#list,#lg-list).picking .c-amt{grid-area:1/3/2/4}:is(#list,#lg-list).picking .c-paid{grid-area:2/3/4/4;text-align:end}
-.lg-add{order:-1;flex:1 0 100%}.wide{display:none}.slim{display:inline}.c-acts{gap:8px 4px}.c-acts button{flex:1 0 auto;padding-inline:2px;font-size:clamp(13px,3.8vw,15px);white-space:nowrap}.c-acts #addPurchase{flex-basis:100%;font-size:15px}.band .acts{width:100%}:is(#list,#lg-list) .chip{background:none;padding:0}
+.lg-add{order:-1;flex:1 0 100%}.wide{display:none}.slim{display:inline}.c-acts{gap:8px 4px}.c-acts button{flex:1 0 auto;padding-inline:2px;font-size:clamp(13px,3.8vw,15px);white-space:nowrap}.c-acts #addPurchase{flex-basis:100%;font-size:15px}.band .acts{width:100%}#lg-list .chip{background:none;padding:0}
 .band dl{grid-template-columns:1fr 1fr;gap:10px}.band dl>div{padding:14px}.band dd{font-size:24px}.band dl>div:last-child:nth-child(odd){grid-column:1/-1}
-:is(#list,#lg-list) thead{display:none}:is(#list,#lg-list) tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;border-top:1px solid var(--line);padding-block:8px}
-:is(#list,#lg-list) td{border:0;padding:1px 0;grid-column:1;color:var(--soft)}:is(#list,#lg-list) .c-item{grid-row:1;color:var(--ink)}:is(#list,#lg-list) .c-amt{grid-area:1/2/2/4;color:var(--ink);font-weight:600}:is(#list,#lg-list) .c-date{grid-row:2}:is(#list,#lg-list) .c-cat{grid-row:3}:is(#list,#lg-list) .c-card{grid-row:4}:is(#list,#lg-list) .c-paid{grid-area:2/2/5/3}:is(#list,#lg-list) .c-edit{grid-area:2/3/5/4}
+#lg-list thead{display:none}#lg-list tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;border-top:1px solid var(--line);padding-block:8px}
+#lg-list td{border:0;padding:1px 0;grid-column:1;color:var(--soft)}#lg-list .c-item{grid-row:1;color:var(--ink)}#lg-list .c-amt{grid-area:1/2/2/4;color:var(--ink);font-weight:600}#lg-list .c-date{grid-row:2}#lg-list .c-cat{grid-row:3}#lg-list .c-card{grid-row:4}#lg-list .c-paid{grid-area:2/2/5/3}#lg-list .c-edit{grid-area:2/3/5/4}
+/* A purchase takes two lines, under its day (purchases.js): the store and the amount, then the category, the card and whether it is paid. Edit lies unseen over all of it, so
+   a press anywhere opens it. Sorted by amount or store there are no days, and the second line begins with the date. */
+#list,#list tbody{display:block}#list thead,#list small{display:none}#list tr{position:relative;display:grid;grid-template-columns:auto fit-content(55%) minmax(0,1fr) auto;align-items:center;min-height:52px;padding-block:7px;border-top:1px solid var(--line)}
+#list td{height:auto;border:0;padding:0;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list .c-item{grid-area:1/1/2/4;font-size:15px;color:var(--ink);padding-right:12px}#list .c-amt{grid-area:1/4;font-size:15px;font-weight:600;color:var(--ink)}
+#list .c-date{grid-area:2/1}#list .c-cat{grid-area:2/2}#list .c-card{grid-area:2/3}#list :is(.c-date,.c-cat:has(+.c-card))::after{content:",\a0"}#list .c-paid{grid-area:2/4;text-align:end}#list .chip{display:inline;background:none;padding:0;font-size:inherit}
+#list .c-edit{position:absolute;inset:0;overflow:visible}#list .c-edit button{width:100%;height:100%;opacity:0}#list .c-edit button:focus-visible{opacity:1;color:transparent}#list .c-day+tr{border-top:0}
+#list .c-day{display:block;min-height:0;padding:14px 0 2px}#list .c-day th{display:block;border:0;padding:0;font-size:13px;font-weight:600}#list .c-day:first-child{border-top:0;padding-top:4px}
+#list.picking tr:not(.c-day){padding-left:36px}#list .c-sel{position:absolute;left:0;top:0;bottom:0;width:28px;display:grid;place-items:center;overflow:visible}
+.carried tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:6px;border-top:1px solid var(--line)}.carried td{border:0;padding:0}
 }
 /* Screens that slide, see slide.js. The menu of a phone has its color on what moves, so that the screen that leaves is seen beside it. */
 .slide{position:fixed;top:0;bottom:0;overflow:hidden;pointer-events:none}.slide>main{position:absolute;margin:0;max-width:none}.slide .brand,.slide .part,.to-menu .page>main{visibility:hidden}.slide .part .moves{visibility:visible}
@@ -188,27 +200,28 @@ button:disabled{opacity:.45;cursor:default}
 
 .b-group th{padding-top:14px;font-weight:600;border-bottom:0}
 
-/* tiles that open a page, bills on the Overview, Mark paid */
+/* tiles that open a page, and the next payments on the Overview */
 .b-page button.b-tile{padding:20px;text-align:start;font-weight:400;align-items:stretch;justify-content:flex-start;border-radius:12px;border-color:var(--line)}.b-tile span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border:solid var(--blue);border-width:2px 2px 0 0;transform:translateY(-1px) rotate(45deg)}
-.b-bills{list-style:none;margin:0;padding:0}.b-bills li{display:grid;grid-template-columns:minmax(0,1fr) auto 104px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.b-bills li:first-child{border-top:0}
-.b-bills b{font-weight:500}.b-bills small{display:block;font-size:13px;color:var(--soft)}.b-bills strong{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}.b-bills button{padding:0 10px}.b-bills .b-billsum{border-top:2px solid var(--ink)}.b-billsum :is(b,strong){font-weight:600}
-.b-page button.b-pay{display:block;margin-top:6px;min-height:34px;padding:0 12px;font-size:13px}@media(pointer:coarse){.b-page button.b-pay{min-height:44px}}
-@media(max-width:760px){.b-page button.b-tile{padding:14px}.b-bills li{gap:10px;grid-template-columns:minmax(0,1fr) auto 92px}.b-page #b-buy{display:none}}
+.b-bills{list-style:none;margin:0;padding:0}.b-bills li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.b-bills li:first-child{border-top:0}
+.b-bills b{font-weight:500}.b-bills small{display:block;font-size:13px;color:var(--soft)}.b-bills strong{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.b-page button.b-tile{padding:14px}.b-page #b-buy{display:none}}
 @media(max-width:480px){.b-seg:has(>:nth-child(3)){display:grid;grid-template-columns:repeat(3,auto);width:100%;gap:6px}.b-head>div:has(>.b-seg>:nth-child(3)){width:100%}.b-page .b-seg:has(>:nth-child(3)) button{padding:0 6px;font-size:14px}}
 /* Phones: a wide table folds, so that no amount is cut off. First line: the name, the total and what it is compared with. Second line: the difference. The halves are left out. */
 @media(max-width:760px){:is(.b-fold,.b-cats) thead{display:none}:is(.b-fold,.b-cats) tr:not(.b-group){display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-block:9px;border-top:1px solid var(--line)}
 .b-page :is(.b-fold,.b-cats) tr:not(.b-group) :is(th,td){border:0;padding:0;position:static}.b-page :is(.b-fold,.b-cats) tr:not(.b-group) th{flex:1}.b-page :is(.b-fold,.b-cats) tfoot tr{border-top:2px solid var(--ink)}
 .b-fold td:is(:nth-child(2),:nth-child(3)){display:none}.b-fold td:nth-child(4){font-weight:600}.b-fold td:nth-child(5){color:var(--soft)}.b-fold td:nth-child(5)::before,.b-cats td:nth-child(3)::before{content:"of "}
 .b-fold td:nth-child(6){flex-basis:100%;font-size:13px}.b-fold .b-amt{min-height:28px}
-.b-page .b-fold .b-more th{padding-block:0}.b-page .b-more button{padding-left:0}.b-page .b-fold .b-pay{display:inline-block}.b-fold .b-pay+.b-link{margin-left:10px}
+.b-page .b-fold .b-more th{padding-block:0}.b-page .b-more button{padding-left:0}
 .b-cats td:nth-child(3){order:1;color:var(--soft)}.b-cats td:nth-child(5){order:2;flex-basis:100%;font-size:13px}
 .b-page .b-byhalf :is(td,th){font-size:12px;padding-inline:0 3px}.b-byhalf .b-link{font-size:12px}.b-page .b-byhalf :is(thead,tfoot) :is(td,th){font-size:11px}.b-page .b-byhalf thead th:nth-child(-n+2){font-size:0}.bm-more summary{font-size:15px}}
 @media(max-width:370px){.b-page .b-byhalf :is(td,th){padding-right:1px}}
-@media(max-width:480px){.b-bills li:not(.b-billsum){grid-template-columns:minmax(0,1fr) auto}.b-bills li>div{grid-row:1/3}.b-bills li>strong{text-align:end;align-self:end}.b-bills li>button{align-self:start}.b-bills li>span:empty{display:none}.b-bills .b-billsum{grid-template-columns:1fr auto}#b-addone select{padding-inline:8px 4px;font-size:14px}}
+@media(max-width:480px){#b-addone select{padding-inline:8px 4px;font-size:14px}}
+/* A cost or an income of Predictions as one line that opens, where a table does not fit. */
+#b-costs{display:grid}.b-cost{border-top:1px solid var(--line)}#b-costs>.b-cost:first-child{border-top:0}.b-page .b-cost summary{margin:0;padding:0}.b-page .b-cost h2{font-size:15px;font-weight:500}.b-page .b-cost>*+*{margin:0 0 12px}.b-page .b-cost>:nth-child(2){margin-top:2px}.b-cost>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.b-cost label:first-child:has(select){grid-column:1/-1}.b-cost input{text-align:end}.b-cost>small{display:block;font-size:13px;color:var(--soft)}
+.b-page #b-zeros{justify-self:start}.b-usual{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:2px solid var(--ink)}.b-usual :is(b,strong){font-weight:600;font-variant-numeric:tabular-nums}.b-usual small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 /* The amounts to edit take fewer lines: the result stands beside the name. */
 @media(max-width:1080px){.b-costs tr th{grid-column:1/2}.b-costs tr td:last-child{grid-area:1/2;text-align:end!important}.b-costs tr td:last-child::before{display:none}
 .b-try tr{grid-template-columns:minmax(0,1fr) 130px;gap:0 16px;align-items:center;padding-block:9px}.b-try tr th{grid-area:1/1;align-self:end}.b-try td:nth-child(2){grid-area:2/1;font-size:13px;color:var(--soft);align-self:start}.b-try td:nth-child(2)::after{content:" a month"}.b-try td:nth-child(3){grid-area:1/2/3/3}.b-try td:is(:nth-child(2),:nth-child(3))::before{display:none}.b-try td:nth-child(4){grid-column:1/-1;font-size:13px}.b-try td:nth-child(4):has(.b-dim){display:none}.b-try td:nth-child(4)::before{display:inline;margin-right:6px}.b-page .b-try input{text-align:end}
-.b-typ tr{grid-template-columns:repeat(6,1fr);gap:8px}.b-typ tr td{grid-column:span 2}.b-typ td:last-child{text-align:end!important}.b-often tbody tr th{grid-column:1/4;align-self:center}.b-often tbody tr td:nth-child(2){grid-column:4/7}.b-often tr td:nth-child(2)::before,.b-often tfoot td:nth-child(2){display:none}
 .b-ones tr{grid-template-columns:minmax(0,1fr) 56px 44px;gap:8px}.b-ones tbody tr th{grid-area:1/1/2/3}.b-ones tbody td:nth-child(2){grid-area:2/1}.b-ones tbody td:nth-child(3){grid-area:2/2/3/4}.b-ones tbody td:nth-child(4):not(:last-child){grid-column:1/-1}.b-ones tbody td:last-child{grid-area:1/3;justify-self:end}.b-ones tbody td::before{display:none}.b-ones .tick{justify-content:flex-start}
 .b-ones .b-again th{display:none}.b-ones .b-again td:nth-child(2){grid-row:1}.b-ones .b-again td:nth-child(3){grid-area:1/2/2/4}.b-ones .b-again td:last-child{grid-row:2}}
 .b-wide2{grid-template-columns:minmax(0,1fr)}@media(min-width:1180px){.b-wide2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
@@ -216,7 +229,7 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:600px){#view-overview .b-head h1{flex:1 1 0;font-size:min(28px,calc((100vw - 197px)/8.1));text-wrap:balance}}
 /* The ring of expenses and its list. Its seven colors can be told apart in any order, also by people who are color blind. */
 .b-p0{--f:light-dark(#ee5548,#fe5e69)}.b-p1{--f:light-dark(#3d7be0,#6f93f0)}.b-p2{--f:light-dark(#7d3ebb,#9951d3)}.b-p3{--f:light-dark(#53cc67,#4cdb6b)}.b-p4{--f:light-dark(#0dc7f5,#50e0fe)}.b-p5{--f:light-dark(#1e9985,#02a787)}.b-p6{--f:light-dark(#f296c9,#d99dc7)}.b-px{--f:light-dark(#a9b3c3,#66738b)}
-.b-pie{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center}.b-ring{position:relative;flex:0 1 240px}.b-named{flex:1 1 480px}.b-ring svg{display:block;width:100%;margin-inline:auto}.b-ring g{cursor:pointer}.b-ring path{fill:var(--f);fill-rule:evenodd;stroke:var(--b-card);stroke-width:2;stroke-linejoin:round}.b-ring text{fill:var(--ink);text-anchor:middle}.b-strong{font-weight:600}
+.b-pie{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:center}.b-ring{position:relative;flex:0 1 240px}.b-named{flex:1 1 480px}.b-ring svg{display:block;width:100%;margin-inline:auto}.b-ring g{cursor:pointer}.b-ring path{fill:var(--f);fill-rule:evenodd;stroke:var(--b-card);stroke-width:2;stroke-linejoin:round}.b-ring text{fill:var(--ink);text-anchor:middle}.b-strong{font-weight:600}
 /* The galaxy in the middle, in the icon's colors. On a dark page they become lighter toward the center instead of darker. */
 .b-g0{fill:light-dark(#14213d,#fff)}.b-g1{fill:light-dark(#2454c7,#bfd0f7)}.b-g2{fill:#6e95f2}
 /* The label of the part under the cursor. Its point stays on the part when the label moves aside (--by, see Ring.point). */
@@ -226,8 +239,8 @@ button:disabled{opacity:.45;cursor:default}
 .b-page .b-pie button{min-height:32px;margin:0}.b-pie .b-whole{border-top:2px solid var(--ink);margin-top:6px;padding-top:6px}.b-pie .b-whole :is(span,b){font-weight:600}
 @media(max-width:600px){.b-named{flex-basis:100%;margin-inline:-8px}.b-shut:not([open])+.b-pie ul{display:none}}
 /* The next two go by the width of the window, in which the menu takes 292px from 900px on. Not by container queries: with them Safari moves the page up each time it is drawn again.
-   The Overview in one column: the sections that open and the chart come first, Healthcare and Added Funding last. */
-@media(max-width:849px),(min-width:900px) and (max-width:1154px){#view-overview .b-cols{grid-template-columns:minmax(0,1fr)}.b-stack{display:contents}.b-last{order:1}}
+   The Overview in one column. */
+@media(max-width:849px),(min-width:900px) and (max-width:1154px){#view-overview .b-cols{grid-template-columns:minmax(0,1fr)}.b-stack{display:contents}}
 /* The year's two charts, as tall as each other: side by side, half of the page each, where both fit. The ring stands beside its list, or above it while there is less room. */
 .b-two{display:grid;gap:20px}.b-two .b-year{flex:1}.b-two .b-plot{flex:1;height:auto;min-height:190px}
 @media(min-width:740px) and (max-width:899px),(min-width:1050px){.b-two{grid-template-columns:repeat(2,minmax(0,1fr))}.b-two .b-pie{column-gap:16px}.b-two .b-ring{flex:3 1 100px;max-width:240px;margin-inline:auto}.b-two ul{flex-basis:264px}}
@@ -279,8 +292,6 @@ button:disabled{opacity:.45;cursor:default}
 .bm-acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.bm-year td small{display:block;color:var(--soft);font-size:13px}
 .b-table .bm-carried{color:var(--soft);font-style:italic}.b-acct td small{display:block;font-size:13px;color:var(--soft)}
 .mn-say{margin:0;padding:12px 14px 12px 30px;background:var(--wash);border-radius:10px;font-size:14px;display:grid;gap:6px}.mn-say:empty{display:none}#mn-tell{display:grid;gap:10px}#money h2:focus{outline:0}
-/* The amount beside a title. */
-#b-months .b-shut h2:has(span){flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}#b-months h2 span{flex:none;font-variant-numeric:tabular-nums}
 @media(min-width:1081px) and (max-width:1240px){.b-page .bm-year :is(td,th){font-size:13px;padding-right:5px}.b-page .bm-year input{width:104px;font-size:14px;padding-inline:6px}.bm-year td:last-child{min-width:70px}}
 .bm-year td small{white-space:normal;overflow-wrap:anywhere}
 </style>
@@ -340,14 +351,17 @@ button:disabled{opacity:.45;cursor:default}
 .du-paid{--card:light-dark(#eef6f0,#17261d)}.du-paid .du-s{color:light-dark(#1c6b3c,#7fd6a2)}.du-list .du-paid :is(th,.du-n){font-weight:500}
 .du-box{width:28px;height:28px;border:2px solid var(--soft);border-radius:8px;display:grid;place-items:center}.du-some{border-color:var(--blue);background:var(--blue);}.du-yes{border-color:#1c6b3c;background:#1c6b3c}
 .du-box::after{content:"";box-sizing:border-box}.du-yes::after{width:8px;height:14px;margin-top:-4px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}.du-some::after{width:12px;height:3px;background:#fff}
+/* In a section that opens, its card is around them, so a line parts one from the next. */
+.b-card .du-list{border-spacing:0}.b-card .du-list tbody :is(td,th){background:none;border-width:1px 0 0;border-radius:0}.b-card .du-list tbody :is(td,th):first-child{padding-inline-start:0}.b-card .du-list tbody td:last-child{padding-inline-end:0}
 .du-was{margin:0 0 12px;padding-inline-start:20px}
 @media(max-width:760px){.du-list,.du-list tbody{display:grid;gap:10px}.du-list thead{display:none}.du-list tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.du-list tbody tr :is(td,th):is(:first-child,:nth-child(n)){padding:0;border:0;border-radius:0;background:none;width:auto}.du-c{grid-row:1/4}.du-list tbody th{grid-area:1/2}.du-list tbody .du-n{grid-area:1/3}.du-d{grid-area:2/2}.du-d .b-link{display:inline-block;margin-inline-start:10px}.du-s{grid-area:3/2}.du-p{grid-area:2/3/4/4}}
+.du-list tbody tr :is(td,th):is(:first-child,:nth-child(n)){padding:0;border:0;border-radius:0;background:none;width:auto}.du-c{grid-row:1/4}.du-list tbody th{grid-area:1/2}.du-list tbody .du-n{grid-area:1/3}.du-d{grid-area:2/2}.du-d .b-link{display:inline-block;margin-inline-start:10px}.du-s{grid-area:3/2}.du-p{grid-area:2/3/4/4}
+.b-card .du-list,.b-card .du-list tbody{gap:0}.b-card .du-list tbody tr{padding:12px 0;border-width:1px 0 0;border-radius:0;background:none}}
 
 .mt-list{list-style:none;margin:0;padding:0}.mt-list li{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.mt-list li:first-child{border-top:0;padding-top:4px}.mt-list b{font-weight:600}.mt-list small{display:block;font-size:13px;color:var(--soft)}
 #mt-done thead th:nth-child(2){text-align:start!important}
 .b-page .b-ones th select,.b-typ td select{max-width:170px}.b-ones th select{display:block;margin-top:6px}.b-ones .b-again :is(th,td){border-top-color:transparent}.b-ones .b-do{text-align:start}.b-do .b-link{margin-left:12px}
-@media(max-width:1080px){.b-page :is(.b-typ,.b-ones) td select{max-width:100%;width:100%}.b-page .b-ones .b-again{border-top:0;padding-top:0}}
+@media(max-width:1080px){.b-page .b-ones td select{max-width:100%;width:100%}.b-page .b-ones .b-again{border-top:0;padding-top:0}}
 :is(.b-often,.b-ones) :is(thead th,tbody td):nth-child(2){text-align:start!important}
 </style>
 <style>
@@ -419,11 +433,11 @@ button:disabled{opacity:.45;cursor:default}
 </style>
 </head><body>
 <header class="side" id="side">
-  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMjQ1NEM3Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc3IC02OS41KSBzY2FsZSgxLjI2KSI+PHJlY3QgeD0iMTE2IiB5PSIxNTAiIHdpZHRoPSIyODAiIGhlaWdodD0iMjIyIiByeD0iMzgiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTE2IDIxNmgyODAiIHN0cm9rZT0iI0JGRDBGNyIgc3Ryb2tlLXdpZHRoPSIxNiIvPjxjaXJjbGUgY3g9IjIyNy44IiBjeT0iMjg3LjgiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzNS44IiBjeT0iMjk4LjgiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzNC4zIiBjeT0iMzEyLjIiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIyNy41IiBjeT0iMzI0LjIiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIxOC4wIiBjeT0iMzM0LjAiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIwNy4xIiBjeT0iMzQyLjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE5NC45IiBjeT0iMzQ4LjUiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE4Mi4yIiBjeT0iMzUzLjQiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIyMi40IiBjeT0iMzA2LjQiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIxNC42IiBjeT0iMzE3LjYiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIwMy40IiBjeT0iMzI1LjciIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE5MC43IiBjeT0iMzMxLjEiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3Ny4wIiBjeT0iMzMzLjkiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE2My4wIiBjeT0iMzM0LjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE0OS40IiBjeT0iMzMxLjIiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjEzNy4xIiBjeT0iMzI1LjIiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE5OS42IiBjeT0iMzE2LjUiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE4Ni4yIiBjeT0iMzE5LjUiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3Mi41IiBjeT0iMzE3LjgiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE2MC42IiBjeT0iMzEwLjgiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE1My43IiBjeT0iMjk5LjEiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE1Mi42IiBjeT0iMjg1LjYiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE1Ni4yIiBjeT0iMjcyLjAiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE4Mi4yIiBjeT0iMzA4LjIiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3NC4yIiBjeT0iMjk3LjIiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3NS43IiBjeT0iMjgzLjgiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE4Mi41IiBjeT0iMjcxLjgiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE5Mi4wIiBjeT0iMjYyLjAiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIwMi45IiBjeT0iMjU0LjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIxNS4xIiBjeT0iMjQ3LjUiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIyNy44IiBjeT0iMjQyLjYiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE4Ny42IiBjeT0iMjg5LjYiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE5NS40IiBjeT0iMjc4LjQiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIwNi42IiBjeT0iMjcwLjMiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIxOS4zIiBjeT0iMjY0LjkiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzMy4wIiBjeT0iMjYyLjEiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI0Ny4wIiBjeT0iMjYyLjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI2MC42IiBjeT0iMjY0LjgiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI3Mi45IiBjeT0iMjcwLjgiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIxMC40IiBjeT0iMjc5LjUiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIyMy44IiBjeT0iMjc2LjUiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzNy41IiBjeT0iMjc4LjIiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjI0OS40IiBjeT0iMjg1LjIiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjI1Ni4zIiBjeT0iMjk2LjkiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI1Ny40IiBjeT0iMzEwLjQiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI1My44IiBjeT0iMzI0LjAiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIwNSIgY3k9IjI5OCIgcj0iMTAiIGZpbGw9IiMxNDIxM0QiLz48cmVjdCB4PSIyOTIiIHk9IjI0NCIgd2lkdGg9IjEyNiIgaGVpZ2h0PSI3NiIgcng9IjM4IiBmaWxsPSIjMTQyMTNEIi8+PGNpcmNsZSBjeD0iMzMyIiBjeT0iMjgyIiByPSIxNSIgZmlsbD0iI2ZmZiIvPjwvZz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVHBqT1dJM05EVmhaQzFtWVdabExUUTROV1V0T1RjNVpDMHlNMk0zWWpsbVpHVXhaalFBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YU5Ga2FkMVVqOHVoQVVkbU95eko2L29BQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG96T1RVME1USTFPUzFtTURrNUxUUmpabVl0T1RFNE5pMWhaVFZoT0RWallqVm1ORFZzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9vMk9pd0hXaldwK0ZreEdKMTZ4T0dBQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnWWRWQnQzelJ1ZVY3cHhvR0ZMZ05Md3RHYjMvRVh4YmQ5Ykk5UkNGZlJUMmtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU56MnNxcU5yc29LbzlMbXN2YzRDWjhBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJQTBGa2VPV041RWo2WjN1dGRxZEhkalVFQ1k3V05TeDYyRGt2ckxPTGc5R1pHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUXU0Wm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPbU01WWpjME5XRmtMV1poWm1VdE5EZzFaUzA1Tnpsa0xUSXpZemRpT1daa1pURm1OQzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPbVF5TVRVeVpHVm1MVEF4TXpBdE5HSmhPUzA1TnpjeUxXWTRabVF5TVdFell6QmhZbkpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQmgxVUczZk5HNTVYdW5HZ1lVdUEwdkMwWnZmOFJmRnQzMXNqMUVJVjlGUGFKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ3JRTGkrb0lEaC9GNEdjQUdWd3E1ZjgxOEZMZkthNEozc0pxVU0zVE13a2lpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdncjRmZU1tQ3FOckRUSmhiWmU3eEI5bC9nQzFEZ2JDVTl4NG1rS1BEeGc2MTBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUU1OcXJObStLbFRSMUxTeW1LYTRJOU45RWZwSUJkSFNqbmFUU2Rzem1wcUlRZ053b0RxOUVQNGNpTUtjT2VJNTg2b2twNHA4eWJyYlFsSWlwYm5UZnFZPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==" alt="" width="36" height="36"><b>My budget</b>
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMjQ1NEM3Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc3IC02OS41KSBzY2FsZSgxLjI2KSI+PHJlY3QgeD0iMTE2IiB5PSIxNTAiIHdpZHRoPSIyODAiIGhlaWdodD0iMjIyIiByeD0iMzgiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTE2IDIxNmgyODAiIHN0cm9rZT0iI0JGRDBGNyIgc3Ryb2tlLXdpZHRoPSIxNiIvPjxjaXJjbGUgY3g9IjIyNy44IiBjeT0iMjg3LjgiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzNS44IiBjeT0iMjk4LjgiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzNC4zIiBjeT0iMzEyLjIiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIyNy41IiBjeT0iMzI0LjIiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIxOC4wIiBjeT0iMzM0LjAiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIwNy4xIiBjeT0iMzQyLjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE5NC45IiBjeT0iMzQ4LjUiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE4Mi4yIiBjeT0iMzUzLjQiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIyMi40IiBjeT0iMzA2LjQiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIxNC42IiBjeT0iMzE3LjYiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIwMy40IiBjeT0iMzI1LjciIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE5MC43IiBjeT0iMzMxLjEiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3Ny4wIiBjeT0iMzMzLjkiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE2My4wIiBjeT0iMzM0LjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE0OS40IiBjeT0iMzMxLjIiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjEzNy4xIiBjeT0iMzI1LjIiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE5OS42IiBjeT0iMzE2LjUiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE4Ni4yIiBjeT0iMzE5LjUiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3Mi41IiBjeT0iMzE3LjgiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE2MC42IiBjeT0iMzEwLjgiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE1My43IiBjeT0iMjk5LjEiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE1Mi42IiBjeT0iMjg1LjYiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE1Ni4yIiBjeT0iMjcyLjAiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE4Mi4yIiBjeT0iMzA4LjIiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3NC4yIiBjeT0iMjk3LjIiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE3NS43IiBjeT0iMjgzLjgiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE4Mi41IiBjeT0iMjcxLjgiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE5Mi4wIiBjeT0iMjYyLjAiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIwMi45IiBjeT0iMjU0LjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIxNS4xIiBjeT0iMjQ3LjUiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIyNy44IiBjeT0iMjQyLjYiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjE4Ny42IiBjeT0iMjg5LjYiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjE5NS40IiBjeT0iMjc4LjQiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIwNi42IiBjeT0iMjcwLjMiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIxOS4zIiBjeT0iMjY0LjkiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzMy4wIiBjeT0iMjYyLjEiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI0Ny4wIiBjeT0iMjYyLjAiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI2MC42IiBjeT0iMjY0LjgiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI3Mi45IiBjeT0iMjcwLjgiIHI9IjMuMiIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIxMC40IiBjeT0iMjc5LjUiIHI9IjQuOSIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIyMy44IiBjeT0iMjc2LjUiIHI9IjQuNyIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjIzNy41IiBjeT0iMjc4LjIiIHI9IjQuNCIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjI0OS40IiBjeT0iMjg1LjIiIHI9IjQuMiIgZmlsbD0iIzI0NTRDNyIvPjxjaXJjbGUgY3g9IjI1Ni4zIiBjeT0iMjk2LjkiIHI9IjMuOSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI1Ny40IiBjeT0iMzEwLjQiIHI9IjMuNyIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjI1My44IiBjeT0iMzI0LjAiIHI9IjMuNSIgZmlsbD0iIzZFOTVGMiIvPjxjaXJjbGUgY3g9IjIwNSIgY3k9IjI5OCIgcj0iMTAiIGZpbGw9IiMxNDIxM0QiLz48cmVjdCB4PSIyOTIiIHk9IjI0NCIgd2lkdGg9IjEyNiIgaGVpZ2h0PSI3NiIgcng9IjM4IiBmaWxsPSIjMTQyMTNEIi8+PGNpcmNsZSBjeD0iMzMyIiBjeT0iMjgyIiByPSIxNSIgZmlsbD0iI2ZmZiIvPjwvZz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVHBqT1dJM05EVmhaQzFtWVdabExUUTROV1V0T1RjNVpDMHlNMk0zWWpsbVpHVXhaalFBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YU5Ga2FkMVVqOHVoQVVkbU95eko2L29BQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG96T1RVME1USTFPUzFtTURrNUxUUmpabVl0T1RFNE5pMWhaVFZoT0RWallqVm1ORFZzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9vMk9pd0hXaldwK0ZreEdKMTZ4T0dBQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnWWRWQnQzelJ1ZVY3cHhvR0ZMZ05Md3RHYjMvRVh4YmQ5Ykk5UkNGZlJUMmtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU56MnNxcU5yc29LbzlMbXN2YzRDWjhBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJQTBGa2VPV041RWo2WjN1dGRxZEhkalVFQ1k3V05TeDYyRGt2ckxPTGc5R1pHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUXU0Wm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPbU01WWpjME5XRmtMV1poWm1VdE5EZzFaUzA1Tnpsa0xUSXpZemRpT1daa1pURm1OQzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPbVF5TVRVeVpHVm1MVEF4TXpBdE5HSmhPUzA1TnpjeUxXWTRabVF5TVdFell6QmhZbkpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQmgxVUczZk5HNTVYdW5HZ1lVdUEwdkMwWnZmOFJmRnQzMXNqMUVJVjlGUGFKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ3JRTGkrb0lEaC9GNEdjQUdWd3E1ZjgxOEZMZkthNEozc0pxVU0zVE13a2lpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdncjRmZU1tQ3FOckRUSmhiWmU3eEI5bC9nQzFEZ2JDVTl4NG1rS1BEeGc2MTBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUU1OcXJObStLbFRSMUxTeW1LYTRJOU45RWZwSUJkSFNqbmFUU2Rzem1wcUlRZ053b0RxOUVQNGNpTUtjT2VJNTg2b2twNHA4eWJyYlFsSWlwYm5UZnFZPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==" alt="" width="36" height="36"><b>My budget</b><div class="where"><b></b><small></small></div>
     <div id="steps" role="group" aria-label="Pages you opened">
       <button id="back" aria-label="Back" title="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button id="forward" aria-label="Forward" title="Forward" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-  <button id="quick" class="main" aria-haspopup="dialog">Add or update</button>
+  <button id="quick" class="main" aria-haspopup="dialog">Add</button>
   <div id="menuBody">
     <!-- years.js adds the open budget year at the left -->
     <div id="yearRow"><button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>Settings</button></div>
@@ -479,11 +493,11 @@ button:disabled{opacity:.45;cursor:default}
 <nav id="bar" aria-label="Main">
   <button data-bar="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Overview</button>
   <button data-bar="budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 10v10"/></svg>Budget</button>
-  <button id="barAdd" aria-haspopup="dialog" aria-label="Add or update"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+  <button id="barAdd" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
   <button data-bar="purchases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18"/></svg>Cards</button>
   <button id="menu" aria-expanded="false" aria-controls="menuBody"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button>
 </nav>
-<dialog id="jobs" aria-labelledby="jobsTitle"><div class="head"><h2 id="jobsTitle">What do you want to do?</h2><button id="jobsClose">Close</button></div><div id="jobList"></div></dialog>
+<dialog id="jobs" aria-labelledby="jobsTitle"><div class="head"><h2 id="jobsTitle">What do you want to add?</h2><button id="jobsClose">Close</button></div><div id="jobList"></div></dialog>
 <dialog id="dlg"><form id="form" novalidate></form></dialog>
 <dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div class="acts"><button id="askNo">Keep them</button><button id="askYes" class="danger"></button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo" hidden>Undo</button></div>
@@ -1072,6 +1086,7 @@ window.Bridge = (() => {
    Back and Forward return to the same part of a page. A section with parts gives App.view a last argument place = {get, set, spot}: get() is what
    is open in it (a card, a month), as plain data, and set(what) opens that again. spot() is where that stands among the pages of the
    section, as numbers: App.turn(change) runs a change that opens another one, and the screen slides by them. Opening another part by hand is then a step of its own.
+   when() is the same in words, for the top bar of a phone.
    A budget year is the 12 months from budget_settings/main startYear and startMonth (1 to 12, September when missing).
    App.year has its months: MON (names in order, always the same array), base, first ("2026-09-01"), of(i) the calendar year of
    month i, index(date) the month a day falls in. App.base(settings) and App.firstDay(base) do the same for any settings.
@@ -1114,7 +1129,7 @@ window.App = (() => {
   /* A part of a page that shows only its title until it is pressed. id is its name on the page. unfolded has the ones that are open, as page-id: they stay
      open while the person moves in the page and with Back, and the menu opens a page with all of them hidden (see anew). */
   const unfolded = new Set();
-  const folded = (page, id, title, html, cls) => `<details class="${cls} b-shut" id="b-shut-${id}" data-shut="${page}-${id}"${unfolded.has(`${page}-${id}`) ? " open" : ""}><summary><h2>${title}</h2></summary>${html}</details>`;
+  const folded = (page, id, title, html, cls, n = "") => `<details class="${cls} b-shut" id="b-shut-${id}" data-shut="${page}-${id}"${unfolded.has(`${page}-${id}`) ? " open" : ""}><summary><h2>${title}${n && ` <span class="b-n">${n}</span>`}</h2></summary>${html}</details>`;
   document.addEventListener("click", e => { const s = e.target.closest?.("[data-shut]>summary")?.parentNode; if (s) unfolded[s.open ? "delete" : "add"](s.dataset.shut); }); // the browser opens or closes it right after this
   const part = r => sum(r.pays ?? []);
   const left = r => { const n = r.paid ? 0 : (Math.round(r.amount * 100) - Math.round(part(r) * 100)) / 100; return r.amount < 0 ? Math.min(0, n) : Math.max(0, n); };
@@ -1178,36 +1193,44 @@ window.App = (() => {
     $("undo").onclick = () => { $("toast").hidden = true; undo(); };
     toastTimer = setTimeout(() => $("toast").hidden = true, ms ?? (undo ? 20000 : 4000));
   }
-  /* The menu lists registered sections in this order; the first one is the start page. PLAN starts the second group.
-     Settings has a button of its own instead. */
-  const ORDER = ["overview", "budget", "dues", "banks", "purchases", "terms", "predictions", "savings", "income", "healthcare"], PLAN = "predictions";
+  /* The menu lists registered sections in this order; the first one is the start page. Settings has a button of its own instead. */
+  const ORDER = ["overview", "budget", "dues", "banks", "purchases", "terms", "predictions", "savings", "income", "healthcare"];
   const names = () => Object.keys(views).filter(k => k !== "settings").sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
   const isReady = () => ready.size === watched.size;
   /* once(f) runs f, which may ask for the page to be drawn many times, and draws it once after it. */
   let holding = false, asked = false;
   function once(f) { if (holding) return f(); holding = true; asked = false; try { f(); } finally { holding = false; } if (asked) render(); }
-  function render() { if (holding) { asked = true; return; } if (isReady()) { always.forEach(f => f()); views[current]?.render(); if (!acting && trail[at]) trail[at] = {...here(), y: trail[at].y}; } }
-  function menu(open) { $("side").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); $("menu").lastElementChild.textContent = open ? "Close" : "More"; mark(); }
+  function render() { if (holding) { asked = true; return; } if (isReady()) { always.forEach(f => f()); views[current]?.render(); title(); if (!acting && trail[at]) trail[at] = {...here(), y: trail[at].y}; } }
+  function menu(open) { $("side").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); $("menu").lastElementChild.textContent = open ? "Close" : "More"; mark(); title(); }
   function mark() {
     const open = menuOpen();
     for (const b of $("bar").querySelectorAll("[data-bar]")) !open && b.dataset.bar === current ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
     current === "settings" ? $("gear").setAttribute("aria-current", "page") : $("gear").removeAttribute("aria-current");
     $("menu").classList.toggle("on", open || !$("bar").querySelector(`[data-bar="${current}"]`));
   }
-  /* The accounts and the cards are subtabs of their menu items. An arrow folds them, and this device remembers it. */
-  const SUBS = {banks: {el: $("bankGroup"), saved: "banksFolded", about: "the bank accounts"}, purchases: {el: $("cardGroup"), saved: "cardsFolded", about: "the cards"}};
-  for (const s of Object.values(SUBS)) { s.open = true; try { s.open = localStorage.getItem(s.saved) !== "yes"; } catch {} }
+  /* The top bar of a phone. At the top of a page it has the name of the app; further down, where the page's own title is out of sight, the name of
+     the page and what is open in it (place.when), such as the month. */
+  const TITLE = 70, brand = $("side").firstElementChild, where = brand.querySelector(".where");
+  function title() {
+    const v = views[current], down = !!v && isReady() && scrollY > TITLE && !menuOpen(); brand.classList.toggle("down", down); if (!down) return;
+    const text = [v.label, v.place?.when?.() ?? ""]; [...where.children].forEach((x, i) => { if (x.textContent !== text[i]) x.textContent = text[i]; });
+  }
+  addEventListener("scroll", title, {passive: true});
+  /* The accounts and the cards are subtabs of their menu items, which have their total. They are hidden until the arrow is pressed, and this device remembers it. */
+  const SUBS = {banks: {el: $("bankGroup"), saved: "banksOpen", about: "the bank accounts"}, purchases: {el: $("cardGroup"), saved: "cardsOpen", about: "the cards"}};
+  for (const s of Object.values(SUBS)) { s.open = false; try { s.open = localStorage.getItem(s.saved) === "yes"; } catch {} }
   function fold(name, open) {
     const s = SUBS[name]; s.open = open; s.el.hidden = !open;
     $("views").querySelector(`[data-fold="${name}"]`)?.setAttribute("aria-expanded", open);
-    try { localStorage.setItem(s.saved, open ? "no" : "yes"); } catch {}
+    try { localStorage.setItem(s.saved, open ? "yes" : "no"); } catch {}
   }
+  const subtotal = (name, n) => { const s = $("views").querySelector(`[data-v="${name}"] .b-n`); if (s) s.textContent = n; };
   function show(name) {
     if (!views[name]) name = names()[0];
     current = name;
     const focus = $("views").contains(document.activeElement) ? document.activeElement.dataset.v : null;
-    const item = k => `<button data-v="${k}"${k === name ? ' aria-current="page"' : ""}>${esc(views[k].label)}</button>`;
-    $("views").innerHTML = names().map(k => (k === PLAN ? '<p class="grp">Planning</p>' : "") + (SUBS[k] ? `<div class="fold">${item(k)}<button class="fold-t" data-fold="${k}" aria-label="Show or hide ${SUBS[k].about}" aria-controls="${SUBS[k].el.id}" aria-expanded="${SUBS[k].open}"></button></div>` : item(k))).join("");
+    const item = k => `<button data-v="${k}"${k === name ? ' aria-current="page"' : ""}>${esc(views[k].label)}${SUBS[k] ? ' <span class="b-n"></span>' : ""}</button>`;
+    $("views").innerHTML = names().map(k => SUBS[k] ? `<div class="fold">${item(k)}<button class="fold-t" data-fold="${k}" aria-label="Show or hide ${SUBS[k].about}" aria-controls="${SUBS[k].el.id}" aria-expanded="${SUBS[k].open}"></button></div>` : item(k)).join("");
     for (const b of $("views").querySelectorAll("[data-fold]")) { const s = SUBS[b.dataset.fold]; b.parentNode.after(s.el); s.el.hidden = !s.open; }
     if (focus) $("views").querySelector(`[data-v="${focus}"]`)?.focus({preventScroll: true});
     mark();
@@ -1286,23 +1309,17 @@ window.App = (() => {
       keep() { note(); acting = false; },
       undo() { if (current !== was) { unfolded.clear(); for (const k of opened) unfolded.add(k); reopen(at, true); } menu(a.id === "menu"); acting = false; }};
   }
-  $("views").onclick = e => { const k = e.target.dataset.fold; if (k) return fold(k, !SUBS[k].open); const v = e.target.closest("button")?.dataset.v; if (v) { if (SUBS[v]) fold(v, true); anew(v); } };
+  $("views").onclick = e => { const k = e.target.dataset.fold; if (k) return fold(k, !SUBS[k].open); const v = e.target.closest("button")?.dataset.v; if (v) anew(v); };
   $("bar").onclick = e => { const v = e.target.closest("[data-bar]")?.dataset.bar; if (v) anew(v); };
   $("menu").onclick = () => { const open = !menuOpen(); turn(() => menu(open), open ? 1 : -1); };
   $("side").addEventListener("keydown", e => { if (e.key === "Escape" && menuOpen()) { turn(() => menu(false), -1); $("menu").focus(); } });
 
-  /* "Add or update": the common jobs in one list, whichever section is open. A job shows once its script is loaded. */
+  /* "Add": what is added most, whichever section is open. A job shows once its script is loaded. */
   const JOBS = [
     ["Add a purchase", "Type one in", () => App.addPurchase, f => f()],
-    ["Import statements", "CSV or PDF files of your cards and banks, several at once", () => window.Files, F => F.open()],
+    ["Add a card payment", "In full, or only part of a statement", () => App.addPayment, f => f()],
     ["Add money in or out", "Interest, a gift, a paycheck, a transfer or a payment from your bank", () => views.banks && App.addMoney, f => f()],
-    ["Add an interest-bearing account", "Savings or a certificate: its interest is predicted for you", () => App.addTerm, f => f("fund")],
-    ["Add a loan", "Its payments and what is left are worked out until the end", () => App.addTerm, f => f("loan")],
-    ["See what is due this month", "Bills, rent, loans, insurance and one-time payments", () => views.dues, () => go("dues")],
-    ["Change what you plan to spend", "Predictions: every month, or only in certain months", () => views.predictions, () => go("predictions", "plan")],
-    ["Change your ideal costs", "What you would like to spend", () => views.predictions, () => go("predictions", "budget")],
-    ["Mark bills paid", "In full, or only part of a statement", () => views.banks, () => go("banks", "bills")],
-    ["Check your bank balances", "Calculated for you. Compare them with your bank if you like", () => views.banks && window.BankMonths, () => go("banks", "months")]
+    ["Import statements", "CSV or PDF files of your cards and banks, several at once", () => window.Files, F => F.open()]
   ];
   function jobs() {
     if (!isReady() || dead) return toast("Your saved data can't be reached yet.");
@@ -1355,7 +1372,7 @@ window.App = (() => {
       if (ready.size === watched.size) { clearTimeout(slow); status(""); $("view-" + current).hidden = false; render(); }
     }, () => { dead = true; clearTimeout(slow); status("The connection to your saved data was lost. Reload the page to keep editing."); });
   }
-  return {get db() { return db; }, get state() { return dead ? "lost" : ready.size === watched.size ? "ready" : "loading"; }, statement, $, data, esc, money, short, cent, same, total, guess, about, sum, found, filters, folded, unfolded, strip, setting, openMonth, cards, cardName, accounts, accountName, daysApart, addDays, written, kept, pullAway, once, change, part, left, unpay, today, day, month, local, toast, render, show: go, save, patch, remove, newId, start, year, base, firstDay, monthKey, NAMES, own, says, past: () => past("stores"), pastLines: () => past("lines"),
+  return {get db() { return db; }, get state() { return dead ? "lost" : ready.size === watched.size ? "ready" : "loading"; }, statement, $, data, esc, money, short, cent, same, total, guess, about, sum, found, filters, folded, unfolded, strip, setting, openMonth, cards, cardName, accounts, accountName, subtotal, daysApart, addDays, written, kept, pullAway, once, change, part, left, unpay, today, day, month, local, toast, render, show: go, save, patch, remove, newId, start, year, base, firstDay, monthKey, NAMES, own, says, past: () => past("stores"), pastLines: () => past("lines"),
     watch: c => { watched.add(c); data[c] ??= []; },
     get section() { return current; }, go, turn, always: fn => always.push(fn),
     /* onReset(f): f runs before another year's data is shown, to forget what was open, typed or could be undone. */
@@ -1852,6 +1869,7 @@ window.Entries = (() => {
   const NONE = "none"; // the filter for purchases whose category is not in the list
   const f = {card: "", text: "", month: "", cat: "", paid: "", stmt: "", sort: "new"}; // cat: the id of a category, see categories.js
   const sel = new Set(); // ids picked in Select mode, always a subset of the listed purchases
+  const phone = matchMedia("(max-width:600px)"); phone.addEventListener("change", App.render);
   let picking = false, lastPick = null, bulkBusy = false;
   let all = false, dialog = null; // dialog = {kind, id} while the form is open
 
@@ -1870,6 +1888,7 @@ window.Entries = (() => {
     $("cardNav").innerHTML = cards().map(c => `<button id="side-${esc(c.id)}" data-card="${esc(c.id)}"${on === c.id ? ' aria-current="page"' : ""}><span>${esc(c.name)}</span><span>${money(App.owed(c.id))}</span></button>`).join("");
     const all = $("views").querySelector('[data-v="purchases"]');
     if (all && App.section === "purchases") f.card ? all.removeAttribute("aria-current") : all.setAttribute("aria-current", "page");
+    App.subtotal("purchases", money(App.owed()));
     if (focus?.startsWith("side-")) $(focus)?.focus({preventScroll: true});
   });
   $("cardNav").onclick = e => { const b = e.target.closest("button"); if (b) App.openCard(b.dataset.card); };
@@ -1952,7 +1971,7 @@ window.Entries = (() => {
     } else if (!card) {
       side = folded("bycard", "By card", `<table><thead><tr><th>Card</th><th class="num">Count</th><th class="num">Left to pay</th></tr></thead><tbody>` + cards().map(c => `<tr><td>${esc(c.name)}</td><td class="num">${mine.filter(p => p.cardId === c.id && !p.paid).length}</td><td class="num">${money(App.owed(c.id))}</td></tr>`).join("") + "</tbody></table>", "wrap");
     }
-    const roll = carried.length || card ? `<div class="wrap"><h2>Carried balances</h2><p class="info">Owed from earlier statements. Not counted as spending.</p>${carried.length ? `<table><tbody>` + carried.map(c => `<tr><td>${day(c.date)}${card ? "" : `<small>${esc(cardName(c.cardId))}</small>`}</td><td class="num">${money(c.amount)}</td><td>${tick("carried", c)}</td><td class="num go">${c.paid ? "" : `<button class="link" id="payc-${esc(c.id)}" data-pay="c|${esc(c.id)}" aria-label="Pay the ${money(c.amount)} balance">Pay</button>`}<button class="link" id="ec-${esc(c.id)}" data-edit="carried" data-id="${esc(c.id)}">Edit</button></td></tr>`).join("") + "</tbody></table>" : ""}${card ? '<button id="addCarried">Add carried balance</button>' : ""}</div>` : "";
+    const roll = carried.length || card ? `<div class="wrap"><h2>Carried balances</h2><p class="info">Owed from earlier statements. Not counted as spending.</p>${carried.length ? `<table class="carried"><tbody>` + carried.map(c => `<tr><td>${day(c.date)}${card ? "" : `<small>${esc(cardName(c.cardId))}</small>`}</td><td class="num">${money(c.amount)}</td><td>${tick("carried", c)}</td><td class="num go">${c.paid ? "" : `<button class="link" id="payc-${esc(c.id)}" data-pay="c|${esc(c.id)}" aria-label="Pay the ${money(c.amount)} balance">Pay</button>`}<button class="link" id="ec-${esc(c.id)}" data-edit="carried" data-id="${esc(c.id)}">Edit</button></td></tr>`).join("") + "</tbody></table>" : ""}${card ? '<button id="addCarried">Add carried balance</button>' : ""}</div>` : "";
     $("insight").innerHTML = `${folded("bycat", "By category", byCat.length ? '<h3>Unpaid purchases</h3><div class="bars">' + byCat.map(([k, v], i) => `<button id="cat-${i}" data-cat="${esc(k)}" aria-pressed="${f.cat === k && f.paid === "no"}"><span>${esc(Categories.name(k))}</span><span class="num">${money(v)}</span><span class="track"><i style="width:${Math.max(0, v / top * 100)}%"></i></span></button>`).join("") + "</div>" : `<p class="info">No unpaid purchases.</p>`, "wrap lg-bars")}<div class="stack2">${side}${roll}</div>`;
 
     const rows = filtered(), listed = new Set(rows.map(p => p.id));
@@ -1964,7 +1983,9 @@ window.Entries = (() => {
     App.filters($("view-purchases"), f.text, f.month, f.stmt, f.cat, f.paid);
     $("listInfo").textContent = rows.length ? `${count(rows.length)}, ${money(sum(rows))}` : mine.length ? "No purchases match. Change the filters or add one." : card ? "No purchases on this card yet." : "No purchases yet. Add your first one.";
     $("list").tHead.innerHTML = rows.length ? `<tr>${picking ? "<th></th>" : ""}<th>Date</th><th>Where</th><th>Category</th>${card ? "" : "<th>Card</th>"}<th class="num">Amount</th><th>Paid</th>${picking ? "" : "<th></th>"}</tr>` : "";
-    $("list").tBodies[0].innerHTML = listedNow.map(p => `<tr class="${picking && sel.has(p.id) ? "on" : ""}${repeats.has(p.id) ? " rep" : ""}"${picking ? ` data-row="${esc(p.id)}"` : ""}>${picking ? `<td class="c-sel"><input type="checkbox" id="s-${esc(p.id)}" data-sel="${esc(p.id)}" aria-label="Select ${esc(p.item)}, ${day(p.date)}, ${money(p.amount)}"${sel.has(p.id) ? " checked" : ""}></td>` : ""}<td class="c-date">${brief(p.date)}</td><td class="c-item">${esc(p.item)}${repeats.has(p.id) ? ' <span class="tag"><b aria-hidden="true">!</b>Repeat</span>' : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</td><td class="c-cat"><span class="chip">${esc(Categories.name(p.category))}</span></td>${card ? "" : `<td class="c-card">${esc(cardName(p.cardId))}</td>`}<td class="num c-amt${p.amount < 0 ? " ref" : ""}">${money(p.amount)}${p.amount < 0 ? "<small>refund</small>" : ""}</td><td class="c-paid">${picking ? state(p) : tick("purchases", p)}</td>${picking ? "" : `<td class="num c-edit"><button class="link" id="e-${esc(p.id)}" data-edit="purchases" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.item)}, ${day(p.date)}">Edit</button></td>`}</tr>`).join("");
+    /* On a phone the lines stand under their day, and pressing one opens it, where it can be marked paid: see app.css. */
+    const small = phone.matches, days = small && ["new", "old"].includes(f.sort), dayLine = (p, i) => days && p.date !== listedNow[i - 1]?.date ? `<tr class="c-day"><th scope="rowgroup">${brief(p.date)}</th></tr>` : "";
+    $("list").tBodies[0].innerHTML = listedNow.map((p, i) => `${dayLine(p, i)}<tr class="${picking && sel.has(p.id) ? "on" : ""}${repeats.has(p.id) ? " rep" : ""}"${picking ? ` data-row="${esc(p.id)}"` : ""}>${picking ? `<td class="c-sel"><input type="checkbox" id="s-${esc(p.id)}" data-sel="${esc(p.id)}" aria-label="Select ${esc(p.item)}, ${day(p.date)}, ${money(p.amount)}"${sel.has(p.id) ? " checked" : ""}></td>` : ""}${days ? "" : `<td class="c-date">${brief(p.date)}</td>`}<td class="c-item">${esc(p.item)}${repeats.has(p.id) ? ' <span class="tag"><b aria-hidden="true">!</b>Repeat</span>' : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</td><td class="c-cat"><span class="chip">${esc(Categories.name(p.category))}</span></td>${card ? "" : `<td class="c-card">${esc(cardName(p.cardId))}</td>`}<td class="num c-amt${p.amount < 0 ? " ref" : ""}">${money(p.amount)}${p.amount < 0 ? "<small>refund</small>" : ""}</td><td class="c-paid">${picking || small ? state(p) : tick("purchases", p)}</td>${picking ? "" : `<td class="num c-edit"><button class="link" id="e-${esc(p.id)}" data-edit="purchases" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.item)}, ${day(p.date)}">Edit</button></td>`}</tr>`).join("");
     $("more").hidden = listedNow.length === rows.length; $("more").textContent = `Show all ${rows.length}`;
     if (focus && document.activeElement?.id !== focus) $(focus)?.focus({preventScroll: true});
   }
@@ -2018,8 +2039,8 @@ window.Entries = (() => {
   $("askNo").onclick = () => $("ask").close();
   $("askYes").onclick = () => { $("ask").close(); bulk(picked(), () => ({remove: true}), p => ({set: strip(p)}), "deleted"); };
 
-  const state = r => r.paid ? "Paid" : part(r) ? `${money(left(r))} left` : "Not yet";
-  const tick = (c, r) => `<label class="tick"><input type="checkbox" id="p-${esc(r.id)}" data-tick="${c}" data-id="${esc(r.id)}"${r.paid ? " checked" : ""}>${state(r)}</label>`;
+  const state = r => r.paid ? "Paid" : part(r) ? `${money(left(r))} left` : "Unpaid";
+  const tick = (c, r) => `<label class="tick"><input type="checkbox" id="p-${esc(r.id)}" data-tick="${c}" data-id="${esc(r.id)}"${r.paid ? " checked" : ""}>${r.paid || part(r) ? state(r) : "Not yet"}</label>`;
   const brief = d => d.slice(0, 4) === App.today().slice(0, 4) ? day(d).replace(/, \d+$/, "") : day(d);
 
   /* ---- form ---- */
@@ -2072,7 +2093,7 @@ window.Entries = (() => {
   function lateBalance() {
     const late = $("d-date").value >= App.year.first;
     $("lateNote").hidden = !late;
-    $("lateNote").textContent = late ? `Balances dated ${App.year.MON[0]} 1, ${App.year.of(0)} or later are not counted in Pending costs or Total Bank Money, because they may include purchases already in the app. For money you owe from after that date, add the purchases instead.` : "";
+    $("lateNote").textContent = late ? `Balances dated ${App.year.MON[0]} 1, ${App.year.of(0)} or later are not counted on Payments due or in Total Bank Money, because they may include purchases already in the app. For money you owe from after that date, add the purchases instead.` : "";
   }
   $("form").addEventListener("input", () => { if (dialog?.kind === "purchases") warn(); else if (dialog?.kind === "carried") lateBalance(); });
 
@@ -2193,12 +2214,12 @@ window.Entries = (() => {
   hot?.ready?.(d => { if (d?.f) { Object.assign(f, d.f); kept = d.form; picking = !!d.picking; (d.sel || []).forEach(i => sel.add(i)); $("fText").value = f.text; $("fPaid").value = f.paid; $("fSort").value = f.sort; App.render(); } });
   App.onReset(() => { clear(); f.card = ""; picking = all = false; sel.clear(); lastPick = null; });
   App.view("purchases", "Credit cards", () => { render(); if (kept && !restored) { restored = true; open(kept.kind, kept.id, kept.v); } }, () => pick(""),
-    {spot: () => [cards().findIndex(c => c.id === f.card)], get: () => ({card: f.card}), set: p => { if (p.card !== f.card) pick(p.card); }});
+    {spot: () => [cards().findIndex(c => c.id === f.card)], when: () => f.card ? cardName(f.card) : "All cards", get: () => ({card: f.card}), set: p => { if (p.card !== f.card) pick(p.card); }});
 }
 </script>
 <script>
-/* Paying a card statement or a carried balance, in full or in part. Opened by App.pay(key, {amount, date, part, from}),
-   all optional: part starts the form on a part payment. App.addPayment(cardId) opens it on the oldest bill with something left, and lets
+/* Paying a card statement or a carried balance, in full or in part. Opened by App.pay(key, {amount, date, from}),
+   all optional: with an amount the form starts on a part payment. App.addPayment(cardId) opens it on the oldest bill with something left, and lets
    the person choose the card (no id: the card whose bill is the oldest).
    Nothing new is stored apart from "pays" on a purchase or carried balance:
      pays: [{id, date, amount, from}]   from: the bank account it was paid from, when chosen (see entries.js). amount: the share of each payment that went to this item; one payment has the same id on every
@@ -2267,13 +2288,13 @@ window.Entries = (() => {
     if (!b) return toast(`Nothing is left to pay on ${cardId ? cardName(cardId) : "your cards"}. Add the purchases or import the statement first.`);
     App.pay(b.key, {pick: true});
   };
-  App.pay = (key, {amount, date, part: some, from, pick = false} = {}) => {
+  App.pay = (key, {amount, date, from, pick = false} = {}) => {
     if (App.state !== "ready") return toast("Your saved data is still loading.");
     const cardId = cardOf(key); if (!cardId) return;
-    s = {cardId, key, mode: amount || some ? "part" : "full", amount: amount ? amount.toFixed(2) : "", date: date ?? App.today(), from: from ?? "", pick};
+    s = {cardId, key, mode: amount ? "part" : "full", amount: amount ? amount.toFixed(2) : "", date: date ?? App.today(), from: from ?? "", pick};
     draw(); if (!s) return;
     if (!dlg.open) dlg.showModal();
-    dlg.scrollTop = 0; $(some && $("pay-amount") ? "pay-amount" : "pay-title").focus();
+    dlg.scrollTop = 0; $("pay-title").focus();
   };
   const now = () => bills(s.cardId).find(b => b.key === s.key);
   function payments(b) {
@@ -2473,7 +2494,7 @@ window.Match = (() => {
        often: {plan, budget: "monthly" or "some"} = chosen on Predictions; some: only in certain months
        dueDay: the day of the month it is due, see dues.js
        kind adjust = "Other Not Paid": amounts counted above that have not left the bank.
-     budget_settings/main {startYear, startMonth, closed: [12], taxAmount, taxBefore, notes, savNotes,
+     budget_settings/main {startYear, startMonth, closed: [12], taxAmount, taxBefore,
        savStart, savReserved: savings and reserved funds on September 1, savTry: {lineId: amount per month or null},
        oneTime: [{id, name, line, half, ideal, amount, done}]}   done = it already happened; day: when it is due
      budget_settings/matches {list}: predictions paid in another half, see match.js
@@ -2647,7 +2668,7 @@ window.BudgetSums = (() => {
     const name = esc(App.cardName(hit.cardId));
     return `This is exactly the ${name} payment recorded on ${esc(App.day(hit.date))}. If it left your bank ${diff < 0 ? 'earlier' : 'later'}, open that card, choose Pay and correct its date.`;
   }
-  // Pending costs: what is still to be paid. A month starts with every recorded amount left unpaid before it.
+  // What is left to pay, with predictions. A month starts with every recorded amount left unpaid before it.
   // Predictions count only in their own month. Paid amounts are not in here, nor in the months before they were paid.
   // list: the card bills with something left; owed: what is left of Other Not Paid in each half; left: what is still predicted there.
   function pendingCosts(list, owed, left) {
@@ -2748,7 +2769,8 @@ window.Ring = (() => {
     const same = JSON.stringify([list, room, boxes.map(b => b.w)]); if (drawn.has(same)) return drawn.get(same); // to find the places is most of the work of the page
     let fit = place(boxes, parts, FULL);
     while (boxes.length && fit.w > room && fit.r > LEAST) fit = place(boxes, parts, max(LEAST, fit.r - max(2, (fit.w - room) / 2)));
-    const { put, r, left, top, w, h } = fit;
+    // The ring itself stands in the middle, and not the ring with its names, when there is room for that.
+    const { put, r, top, h } = fit, even = 2 * max(-fit.left, fit.left + fit.w), w = even <= room ? even : fit.w, left = even <= room ? -w / 2 : fit.left;
     const name = q => `<text>${q.lines.map((t, k) => `<tspan x="${q.x.toFixed(1)}" y="${(q.y - q.h / 2 + q.line * k + size * .95).toFixed(1)}">${esc(t)}${k === q.lines.length - 1 ? ` <tspan class="b-strong">${esc(q.p.share)}</tspan>` : ''}</tspan>`).join('')}</text>`;
     const slice = p => `<g class="b-p${p.color}" ${p.act}><path d="${shape(p, r)}"/>${put.filter(q => q.p === p).map(name).join('')}${room && p.say ? `<title>${esc(p.say)}</title>` : ''}</g>`;
     const label = p => { const [x, y] = at(p.mid, r * (1 + HOLE) / 2); return `<div class="b-tag b-p${p.color}" style="left:${(x - left) / w * 100}%;top:${(y - top) / h * 100}%" hidden>${esc(plain(p.name))}<br><b>${p.amount}</b> (${esc(p.share)})</div>`; };
@@ -2776,7 +2798,8 @@ window.Ring = (() => {
      below()              more of it, outside the page's own frame
      after(c)             runs once it is on screen
      change(t, v), click(t), submit(form)   what the page does itself; v is the amount typed in t, undefined when it is not one
-     enter(part), place   as in App.view, see core.js */
+     when()               what is open in it, in words, for the top bar of a phone
+     enter(part), place   as in App.view, see core.js. Without an enter of its own, part is a section of the page that is opened */
 window.Budget = (() => {
   const { MON } = App.year;
   const { esc, money, short, unfolded, cent: cents, total: add } = App, { of, calc, H24 } = BudgetSums;
@@ -2834,7 +2857,7 @@ window.Budget = (() => {
   // The fourth part of a tile is a page to open, or a key of guide.js, which has a |.
   const card = (title, html, cls = '') => `<section class="b-card ${cls}"><h2>${title}</h2>${html}</section>`;
   // A card that shows only its title until it is pressed, see App.folded.
-  const folded = (id, title, html, cls = 'b-card') => App.folded(page, id, title, html, cls);
+  const folded = (id, title, html, cls = 'b-card', n) => App.folded(page, id, title, html, cls, n);
   const tiles = (list, cls = '') => `<div class="b-tiles ${cls}">${list.map(([k, v, s, to], i) => to ? `<button type="button" class="b-card b-tile" id="b-tile-${i}" ${to.includes('|') ? Guide.act('open', to) : `data-go="${to}"`}><span>${k}</span><strong>${v}</strong><small>${s}</small></button>` : `<div class="b-card"><span>${k}</span><strong>${v}</strong><small>${s}</small></div>`).join('')}</div>`;
   const span = () => `${MON[0]} ${calYear(0)} to ${MON[11]} ${calYear(11)}`;
   const seg = (label, key, now, list) => `<div class="b-seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" id="b-${key}-${v}" data-${key}="${v}" aria-pressed="${now === v}">${t}</button>`).join('')}</div>`;
@@ -2842,12 +2865,13 @@ window.Budget = (() => {
   const HALF = ['first half', 'second half'];
   const halfName = h => `${MON[h >> 1]}, ${HALF[h % 2]}`;
   const halfOptions = now => H24.map(h => `<option value="${h}" ${h === now ? 'selected' : ''}>${halfName(h)}</option>`).join('');
-  const picker = () => `<div class="b-pick"><button type="button" id="b-prev" data-act="prev" aria-label="Previous month" ${ui.month ? '' : 'disabled'}>‹</button><div class="b-when"><span aria-hidden="true">${MON[ui.month]} ${calYear(ui.month)}</span><select id="b-month" aria-label="Month">${MON.map((m, k) => `<option value="${k}" ${k === ui.month ? 'selected' : ''}>${m} ${calYear(k)}</option>`).join('')}</select></div><button type="button" id="b-next" data-act="next" aria-label="Next month" ${ui.month < 11 ? '' : 'disabled'}>›</button></div>`;
+  const monthName = () => `${MON[ui.month]} ${calYear(ui.month)}`, periodName = () => ui.view === 'year' ? span() : monthName();
+  const picker = () => `<div class="b-pick"><button type="button" id="b-prev" data-act="prev" aria-label="Previous month" ${ui.month ? '' : 'disabled'}>‹</button><div class="b-when"><span aria-hidden="true">${monthName()}</span><select id="b-month" aria-label="Month">${MON.map((m, k) => `<option value="${k}" ${k === ui.month ? 'selected' : ''}>${m} ${calYear(k)}</option>`).join('')}</select></div><button type="button" id="b-next" data-act="next" aria-label="Next month" ${ui.month < 11 ? '' : 'disabled'}>›</button></div>`;
   const head = (title, ...controls) => `<header class="b-head"><h1>${title}</h1><div>${controls.join('')}</div></header>`;
   const partly = b => b.paidPart > 0 ? `, ${money(b.paidPart)} already paid` : '';
   const go = (name, text) => `<button type="button" class="b-link" data-go="${name}">${text}</button>`;
 
-  // The year's spending, a card that Budget and Overview both show.
+  // The year's spending, half by half.
   function chart(c) {
     const T = c.tot.spend, b = T.h.budget, e = T.h.expect, a = T.h.actual, max = Math.max(1, ...b, ...e) * 1.03, pc = v => Math.max(0, v) / max * 100;
     const bar = (h, i) => `<span class="b-half"><i class="b-est" style="height:${pc(e[h])}%"></i>${c.state[i] === 'estimate' ? '' : `<i class="b-act" style="height:${pc(Math.min(a[h], e[h]))}%"></i>`}<i class="b-mark" style="bottom:${pc(b[h])}%"></i></span>`;
@@ -2900,10 +2924,6 @@ window.Budget = (() => {
   // Bank money left after unpaid bills and what is set aside, for the summary boxes.
   const freeTile = (c, h, when) => { const x = c.bank.halves[h]; return ['Available Bank Money', money(x.free), `${when}: ${[x.total, ...(x.owed ? [x.owed] : []), x.aside].map(money).join(' - ')}`, 'free|' + h]; };
 
-  const pendingText = m => m.before ? `${money(m.before)} from earlier, ${money(m.fresh)} new` : 'nothing left from earlier months';
-
-  const notes = (list = st.settings.notes, title = 'How these totals compare with your spreadsheets') => (list || []).length ? folded('notes', title, `<ul class="b-sum">${list.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`) : '';
-
   let dirty = null;
   function render() {
     if (!root) return;
@@ -2926,26 +2946,15 @@ window.Budget = (() => {
     if (here) ui.chosen = null;
     saveSettings({ closed }, on ? `${MON[m]} marked finished.${here && next >= 0 ? ` Now showing ${MON[next]}.` : ''}` : `${MON[m]} reopened.`);
   }
-  // Opens the box where an amount is typed, and the section it is in.
-  const focusOn = id => { const el = document.getElementById(id), shut = el?.closest('[data-shut]'); if (shut) { shut.open = true; unfolded.add(shut.dataset.shut); } if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } };
+  // Opens the box where an amount is typed, and the sections it is in.
+  const focusOn = id => { const el = document.getElementById(id); for (let s = el?.closest('[data-shut]'); s; s = s.parentElement.closest('[data-shut]')) { s.open = true; unfolded.add(s.dataset.shut); } if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } };
   function edit(id, f, h) { App.turn(() => { Object.assign(ui, { chosen: h >> 1, part: String(h % 2), view: 'month' }); openPage('budget'); }); focusOn(`b-${id}-${f}-${h}`); }
   function predict(which) { openPage('predictions/' + which); }
-  function editOnce(id) { predict('plan'); focusOn('b-oa-' + id); }
+  function editOnce(id) { predict('once'); focusOn('b-oa-' + id); }
 
-  const openPage = to => App.go(...to.split('/')); // 'banks/bills' opens one part of a page
+  const openPage = to => App.go(...to.split('/')); // 'banks/months' opens one part of a page
   // Opens a page at one of its sections, which is then not hidden.
   function reveal(name, id) { unfolded.add(`${name}-${id}`); openPage(name); document.getElementById('b-shut-' + id).scrollIntoView(); }
-  // Marks a whole bill paid. The purchases keep everything else. A part payment, and the rest of a partly paid bill, open the payment form.
-  function payBill(key, some) {
-    const b = of(App.data).bank.bills.find(b => key === (b.key)); if (!b) return;
-    if (some || b.logged || b.old) return App.pay(b.carried ? 'c|' + b.carried : App.payKey(st.purchases.find(p => p.id === b.ids[0])), { part: some }); // an old balance needs its date, see months.js
-    const paths = b.carried ? ['carried/' + b.carried] : b.ids.map(id => 'purchases/' + id), set = paid => App.many(paths.map(path => ({ path, update: { paid } })));
-    later = null; const name = st.cards[b.cardId]?.name || 'Card';
-    set(true).then(done => {
-      undo = () => set(false).then(d => toast(d.length === paths.length ? 'Change undone.' : 'Some purchases could not be changed back.'));
-      toast(done.length === paths.length ? `${name} bill marked paid.` : `Only ${done.length} of ${paths.length} purchases were saved. Try again.`, done.length > 0);
-    });
-  }
   const amountHelp = () => { toast('Enter an amount, such as 250.00.'); render(); };
   function wire(root) {
     const turn = (more, top) => App.turn(() => { Object.assign(ui, more); render(); if (top) scrollTo(0, 0); });
@@ -2963,8 +2972,6 @@ window.Budget = (() => {
       const t = e.target.closest('button,[data-month],[data-rest]'), d = t?.dataset; if (!t) return;
       if (d.go) return openPage(d.go);
       if (d.view) return turn({ view: d.view });
-      if (d.pay) return payBill(d.pay);
-      if (d.paypart) return payBill(d.paypart, true);
       if ('rest' in d) { const list = `${page}-pie`, hidden = phone.matches && !unfolded.has(list); if (hidden) unfolded.add(list); rest = hidden || !rest; render(); if (t.id && !rest) document.getElementById(t.id).scrollIntoView({ block: 'nearest' }); return; } // the list became shorter above its last line
       if (d.month) return goMonth(+d.month);
       if (d.act === 'prev' || d.act === 'next') return turn({ chosen: Math.min(11, Math.max(0, ui.month + (d.act === 'next' ? 1 : -1))) });
@@ -3005,13 +3012,13 @@ window.Budget = (() => {
   phone.addEventListener('change', render);
   // What Back and Forward return to, see core.js. The pages without their own share the open month.
   const MONTH = { spot: () => ui.view === 'year' ? [2] : [1, ui.month], get: () => ({ view: ui.view, chosen: ui.chosen, part: ui.part }), set: p => { ({ view: ui.view, chosen: ui.chosen = null, part: ui.part } = p); } };
-  function register(name, label, how) { PAGES[name] = how; wire(document.getElementById('view-' + name)); App.view(name, label, () => show(name), how.enter, how.place ?? MONTH); }
+  function register(name, label, how) { PAGES[name] = how; wire(document.getElementById('view-' + name)); App.view(name, label, () => show(name), how.enter ?? (part => { if (part) unfolded.add(`${name}-${part}`); }), { when: how.when, ...(how.place ?? MONTH) }); }
   return { ...BudgetSums, page: register, close, edit, editOnce, predict, openPage, reveal, focusOn, render, amountHelp, saveLine, saveSettings, toast, st, ui, calYear, STATE,
-    MONTH, draw: { gap, how, nice, card, folded, tiles, span, seg, periods, HALF, halfName, halfOptions, picker, head, partly, go, chart, pie, bars, catRows, aprilTile, freeTile, pendingText, notes } };
+    MONTH, draw: { gap, how, nice, card, folded, tiles, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, chart, pie, bars, catRows, aprilTile, freeTile } };
 })();
 </script>
 <script>
-/* Payments due: a checklist of what has to be paid in one month. Card bills, the rows that must be paid (rent, loans, insurance,
+/* Payments due: a checklist of what has to be paid in one month, and the one place to pay it. Card bills, the rows that must be paid (rent, loans, insurance,
    utilities, and those the person set to certain months), one-time payments and April taxes, each once and in date order.
    Food, groceries and the like are not here: they reach it as part of a card bill. A cost paid by card has its own row like any
    other, checked from the day of the purchase, but its amount is in that card's bill and is not added again. Everything is read from Budget.of, and a box is checked when nothing is left to pay,
@@ -3089,20 +3096,36 @@ window.Dues = (() => {
     return {list, earlier, due, left, paid: cent(due - left), old: total(earlier.map(x => x.left))};
   }
 
-  const short = App.written({month: "short", day: "numeric"}), data = v => esc(JSON.stringify(v));
+  const short = App.written({month: "short", day: "numeric"}), long = App.written({month: "long", day: "numeric"}), data = v => esc(JSON.stringify(v));
+  const payButton = (d, m, id) => `<button type="button" id="${id}" data-dupay="${data(d.pay)}" data-m="${m}" aria-label="Pay ${esc(d.name)}, ${money(d.left)}">${cent(d.n - d.left) > 0 ? "Pay rest" : "Pay"}</button>`;
+  /* The box of a month x that says what is left to pay, here, on the Overview and in the Budget. */
+  const tile = (x, m) => ["Left to pay", money(x.left + x.old), x.old ? x.left ? `${money(x.left)} in ${MON[m]}, ${money(x.old)} from earlier` : "from earlier months" : `due in ${MON[m]}`];
+
+  /* The page. What is not paid stands first. What is paid, the older bills and the next month wait behind arrows, each with its sum. */
   function view(c, m) {
-    const x = month(c, m), over = x.old > 0 ? `, and ${money(x.old)} from earlier months` : "";
-    const line = (d, where) => {
+    const x = month(c, m), next = m < 11 && month(c, m + 1).list.filter(d => d.left);
+    const line = (d, where, m) => {
       const id = `du-${where}-${esc(d.key)}`, some = d.left && cent(d.n - d.left) > 0, at = d.due ?? d.paidOn;
       const [mark, said] = d.left ? some ? ["some", "Partly paid"] : ["no", "Not paid"] : ["yes", "Paid"], set = d.day && (d.due || !d.paidOn || d.day[0] === "row") ? `<button type="button" class="b-link" id="${id}-day" data-duday="${data([d.day, d.name])}" aria-label="${d.due ? "Change" : "Set"} the due day of ${esc(d.name)}">${d.due ? "Change day" : "Set due day"}</button>` : "";
       return `<tr class="${d.left ? "" : "du-paid"}"><td class="du-c"><span class="du-box du-${mark}" role="img" aria-label="${said}"></span></td>
         <td class="du-d">${at ? short(at) : d.from || "No date"}${set}</td><th scope="row">${esc(d.name)}${d.small ? `<small>${esc(d.small)}</small>` : ""}</th><td class="du-n">${about(d.n, d.guess ? guess(d.n, d.n - d.left) : "")}</td>
-        <td class="du-s">${d.left ? some ? `${money(d.n - d.left)} paid<small>${money(d.left)} left</small>` : "Not paid" : d.paidOn ? `Paid ${short(d.paidOn)}` : "Paid"}</td><td class="du-p">${d.left && d.pay ? `<button type="button" id="${id}-pay" data-dupay="${data(d.pay)}" data-m="${m}" aria-label="Pay ${esc(d.name)}, ${money(d.left)}">${some ? "Pay rest" : "Pay"}</button>` : !d.left && d.undo.length ? `<button type="button" class="b-link" id="${id}-undo" data-dudrop="${data([d.name, d.undo])}" aria-label="Undo the payment of ${esc(d.name)}">Undo</button>` : ""}</td></tr>`;
+        <td class="du-s">${d.left ? some ? `${money(d.n - d.left)} paid<small>${money(d.left)} left</small>` : "Not paid" : d.paidOn ? `Paid ${short(d.paidOn)}` : "Paid"}</td><td class="du-p">${d.left && d.pay ? payButton(d, m, id + "-pay") : !d.left && d.undo.length ? `<button type="button" class="b-link" id="${id}-undo" data-dudrop="${data([d.name, d.undo])}" aria-label="Undo the payment of ${esc(d.name)}">Undo</button>` : ""}</td></tr>`;
     };
-    const table = (title, list, key, note = "") => `<section class="du-part" id="du-${key}"><h2>${title}</h2>${list.length ? `<table class="du-list"><thead><tr><th><span class="b-sr">Paid</span></th><th>Date</th><th>Type</th><th class="du-n">Amount</th><th>Status</th><th><span class="b-sr">Pay</span></th></tr></thead><tbody>${list.map(d => line(d, key)).join("")}</tbody></table>` : '<p class="b-dim">Nothing is due.</p>'}${note}</section>`;
-    return {tiles: [["Still to pay", money(x.left), `due in ${MON[m]}${over}`], ["Already paid", money(x.paid), `of ${money(x.due)} due in ${MON[m]}`], ["Left from earlier months", money(x.old), x.old ? "listed below" : "nothing"]],
-      html: `${table(`Due in ${MON[m]}`, x.list, "now", x.list.some(d => d.card) ? '<p class="b-dim b-small">Costs in a card bill are not added again.</p>' : "")}${x.earlier.length ? table("Left from earlier months", x.earlier, "old") : ""}<p class="b-dim b-small">Card bills have the purchases recorded so far.</p>
-        <button type="button" class="b-link" id="du-rows" data-go="settings/dues">Choose the rows on this page</button>`};
+    const table = (list, key, m) => `<table class="du-list"><thead><tr><th><span class="b-sr">Paid</span></th><th>Date</th><th>Type</th><th class="du-n">Amount</th><th>Status</th><th><span class="b-sr">Pay</span></th></tr></thead><tbody>${list.map(d => line(d, key, m)).join("")}</tbody></table>${list.some(d => d.card) ? '<p class="b-dim b-small">Costs in a card bill are not added again.</p>' : ""}`;
+    const more = (key, title, list, n, m) => list.length ? App.folded("dues", key, title, table(list, key, m), "b-card", money(n)) : "";
+    const open = x.list.filter(d => d.left), paid = x.list.filter(d => !d.left);
+    return {tiles: [tile(x, m), ["Already paid", money(x.paid), `of ${money(x.due)} due in ${MON[m]}`]],
+      html: `<section class="du-part" id="du-now"><h2>Due in ${MON[m]}</h2>${open.length ? table(open, "now", m) : `<p class="b-dim">${paid.length ? `Nothing is left to pay in ${MON[m]}.` : "Nothing is due."}</p>`}</section>
+        ${more("paid", `Paid in ${MON[m]} (${paid.length})`, paid, total(paid.map(d => d.n - (d.card || 0))), m)}${more("old", `Older bills (${x.earlier.length})`, x.earlier, x.old, m)}${next ? more("next", `Next, ${MON[m + 1]}`, next, total(next.map(d => d.left)), m + 1) : ""}
+        <p class="b-dim b-small">Card bills have the purchases recorded so far.</p><button type="button" class="b-link" id="du-rows" data-go="settings/dues">Choose the rows on this page</button>`};
+  }
+
+  /* For the Overview: the next three payments by date, from today on, whatever month is open there. Those with an earlier day that are not paid are only counted. */
+  function nextCard(c) {
+    const now = App.today(), m = Math.min(11, Math.max(0, App.year.index(now))), here = month(c, m), past = [...here.earlier, ...here.list.filter(d => d.left && d.due && d.due < now)].length, list = [];
+    for (let i = m; i < 12 && list.length < 3; i++) list.push(...(i === m ? here : month(c, i)).list.filter(d => d.left && d.due >= now).map(d => [d, i]));
+    return `<section class="b-card" id="b-nextpay"><h2>Next payments</h2>${list.length ? `<ul class="b-bills">${list.slice(0, 3).map(([d, i]) => `<li><div><b>${esc(d.name)}</b><small>${long(d.due)}</small></div><strong>${about(d.left, d.guess ? "all" : "")}</strong>${payButton(d, i, `b-next-${i}-${esc(d.key)}`)}</li>`).join("")}</ul>` : '<p class="b-dim">Nothing with a date is left to pay.</p>'}
+      ${past ? `<p class="b-dim b-small">${past === 1 ? "1 payment from before today is" : `${past} payments from before today are`} not paid yet.</p>` : ""}<button type="button" class="b-link" id="b-nextall" data-go="dues">All payments</button></section>`;
   }
 
   /* ---- paying, taking a payment back, and the day something is due ---- */
@@ -3152,16 +3175,16 @@ window.Dues = (() => {
   });
   Budget.page("dues", "Payments due", {
     draw(c) {
-      const {ui, calYear, draw: {head, picker, tiles}} = Budget, x = view(c, ui.month);
-      return head("Payments due", picker()) + `<p class="b-lead">Everything that has to be paid in ${MON[ui.month]} ${calYear(ui.month)}: card bills, rent, loans, insurance, utilities, one-time payments and taxes.</p>` + tiles(x.tiles) + x.html;
+      const {ui, draw: {head, picker, tiles}} = Budget, x = view(c, ui.month);
+      return head("Payments due", picker()) + tiles(x.tiles) + x.html;
     },
     enter() { Budget.ui.chosen = null; }, // the menu opens it at the first month not finished
-    place: {spot: () => [Budget.ui.month], get: () => ({chosen: Budget.ui.chosen}), set: p => { Budget.ui.chosen = p.chosen ?? null; }} // always a month, also when the Budget shows the year
+    place: {spot: () => [Budget.ui.month], when: () => Budget.draw.monthName(), get: () => ({chosen: Budget.ui.chosen}), set: p => { Budget.ui.chosen = p.chosen ?? null; }} // always a month, also when the Budget shows the year
   });
   /* For Settings: the rows that can be on the page, and whether each is; and putting one on or off. */
   const rows = c => c.spend.filter(r => r.id && r.id !== "one-time").map(r => ({row: r, on: isDue(r)}));
   const keep = (id, on) => Budget.saveSettings({dueRows: {...setting("main").dueRows, [id]: on}}, `${App.data.budget_lines.find(l => l.id === id).name} is ${on ? "on" : "off"} the Payments due page.`);
-  return {month, view, rows, keep};
+  return {month, view, tile, nextCard, rows, keep};
 })();
 </script>
 <script>
@@ -3315,7 +3338,7 @@ window.Terms = (() => {
       const l = App.data.budget_lines.find(l => l.id === t.line); if (l && !s.id) say.push(`These payments replace what is predicted in ${esc(l.name)} from ${App.month(t.first)} on.`);
     } else {
       const r = daily(t.rate), S = now(t), n = t.end ? daysApart(S.date, t.end) : 365; say.push(`About ${money(S.amount * (t.to ? r * n : (1 + r) ** n - 1))} of interest ${t.end ? `by ${day(t.end)}` : "in a year"}.`);
-      if (t.account === "new") say.push("If the money came from another of your accounts, add it as a transfer under Add or update.");
+      if (t.account === "new") say.push("If the money came from another of your accounts, add it as a transfer under Add.");
       const row = App.data.budget_lines.find(l => l.kind === "income" && l.extra); if (row && !s.id) say.push(`It is added to what you predict in ${esc(row.name)}. If that already includes this interest, lower it on Predictions.`);
     }
     $("tm-tell").innerHTML = `<ul class="mn-say">${say.map(x => `<li>${x}</li>`).join("")}</ul>`;
@@ -4576,6 +4599,8 @@ window.BankMonths = (() => {
     }
     return {start, old: c.bank.begin.owed, cards, months};
   }
+  /* Predicted costs up to the end of month m that are not counted here, because they will be on a card. The Overview takes them off as well. */
+  const uncounted = (c, r, m) => total([...c.spend.flatMap(x => x.h.soon.slice(0, 2 * m + 2)), ...r.months.slice(0, m + 1).flatMap(x => x.rows.filter(w => w.group === "out" && w.guess && !w.adjust).map(w => w.amount))]);
 
   /* What is left to spend at the end of a month once everything due by then is paid, whether or not it has been.
      A purchase counts only from the month its bill is due (2026-12-25). Money already paid toward a later bill
@@ -4622,18 +4647,19 @@ window.BankMonths = (() => {
     const bad = list.find(y => y.real.bad); if (bad) return card("b-alert", `${MON[bad.m]} has a box that is not a sum`, ["Type an amount, or a sum such as 1200+50-30."]);
     if (first) return card("b-alert", `The first difference is in ${MON[first.m]}`, [`Your bank held ${money(first.real.value)}. That is ${money(Math.abs(first.diff))} ${first.diff > 0 ? "more" : "less"} than the ${money(first.end)} expected.`,
       unsure(first.real), first.since === null && first.m ? `No month before it was checked, so the difference can come from any month since ${MON[0]}.` : first.since !== null && first.since < first.m - 1 ? `It appeared after ${MON[first.since]}, the last month that matched.` : "", hint(r, first), first.guess ? `Some ${MON[first.m]} amounts are still predictions. Record them first.` : ""]);
-    if (x.diff === undefined) return card("", `${money(x.end)} at the end of ${MON[upto]}`, [`Calculated from everything that came in and went out${x.guess ? ", with predictions for what is not recorded yet" : ""}. ${x.real.have ? `${x.real.have} of ${x.real.need} accounts have a real balance, and the rest are calculated.` : "You don't have to type a balance. If you type or import a real one, it is compared with this."}`, done.length ? `${MON[done.at(-1).m]} matches.` : ""]);
+    const soon = uncounted(comp, r, upto);
+    if (x.diff === undefined) return card("", `${money(x.end)} at the end of ${MON[upto]}`, [`Calculated from everything that came in and went out${x.guess ? ", with predictions for what is not recorded yet" : ""}. ${x.real.have ? `${x.real.have} of ${x.real.need} accounts have a real balance, and the rest are calculated.` : "You don't have to type a balance. If you type or import a real one, it is compared with this."}`, soon > 0 && App.same(x.end - soon, comp.bank.halves[2 * upto + 1].total) ? `The Overview shows ${money(x.end - soon)}. It also takes off ${money(soon)} of predicted costs that are not recorded yet.` : "", done.length ? `${MON[done.at(-1).m]} matches.` : ""]);
     const gaps = list.filter(y => y.diff === undefined).map(y => MON[y.m]);
     return card("ok", `Everything matches up to ${MON[upto]}`, [`Your bank held ${money(x.real.value)} on ${lastDay(upto)}, exactly what your funds and payments add up to.`, unsure(x.real), gaps.length ? `Not checked one by one: ${gaps.join(", ")}.` : "", x.guess ? `Some ${MON[upto]} amounts are still predictions.` : ""]);
   }
-  /* Everything but the answer opens and closes. n is an amount that stands beside the title. */
-  const folded = (id, title, html, n = "") => App.folded("banks", id, `${title}${n && ` <span>${n}</span>`}`, html, "b-card"), unfold = id => App.unfolded.add("banks-" + id);
+  /* Everything but the answer opens and closes. */
+  const folded = (id, title, html, n) => App.folded("banks", id, title, html, "b-card", n), unfold = id => App.unfolded.add("banks-" + id);
   function powerCard(r) {
     const p = power(comp, r, upto), how = p.typed ? "" : howEnd(r, upto), row = (t, n, small = "", cls = "", guess = "") => `<tr${cls}><th scope="row">${t}${small ? `<small>${small}</small>` : ""}</th><td>${about(n, guess)}</td></tr>`, sub = ' class="bm-subtotal"';
     const split = list => list.length > 1 ? list.map(([n, v]) => `${esc(n)} ${money(v)}`).join(", ") : list.map(([n]) => esc(n)).join("");
     return `<p><strong class="bm-big${p.free < 0 ? " b-over" : ""}">${money(p.free)}</strong> left to spend after every payment due by ${lastDay(upto)}, whether you have paid it yet or not.</p>
       <table class="b-table bm-sum"><tbody>${row("Money in your banks", p.bank, p.typed ? `Your bank balance for this month${carried(r.months[upto].real)}` : "Calculated from what came in and went out", "", how)}
-      ${row(`Still to pay by ${lastDay(upto)}`, -total(p.due.map(d => d[1])), split(p.due))}${row("After those payments", p.after, "", sub, how)}${row("Reserved Funds", -p.aside, "Set aside for healthcare, car maintenance and investments")}${row("Purchasing power", p.free, "", sub, how)}</tbody></table><p class="b-dim b-small">Card purchases count from the month their bill is due, so newer ones are in the months that follow.</p>`;
+      ${row(`Unpaid bills by ${lastDay(upto)}`, -total(p.due.map(d => d[1])), split(p.due))}${row("After those payments", p.after, "", sub, how)}${row("Reserved Funds", -p.aside, "Set aside for healthcare, car maintenance and investments")}${row("Purchasing power", p.free, "", sub, how)}</tbody></table><p class="b-dim b-small">Card purchases count from the month their bill is due, so newer ones are in the months that follow.</p>`;
   }
   /* What in a month is predicted, for App.about: a line, a group of lines, and the balance after it. */
   const recorded = (w, m) => (w.record ?? []).some(id => { const r = comp.rows.find(r => r.id === id); return r && [2 * m, 2 * m + 1].some(h => cent(r.h.actual[h] || 0)); });
@@ -4664,17 +4690,17 @@ window.BankMonths = (() => {
   function draw(el, c) {
     slot = el; comp = c; if (!el) return;
     if (!el.dataset.on) { el.dataset.on = 1; el.addEventListener("click", click); el.addEventListener("change", onChange); }
-    if (setting("main").savStart == null) { el.innerHTML = `<section class="b-card"><p>Type your ${MON[0]} 1 savings on the Savings page first. The months are counted from there.</p><button type="button" data-go="savings">Open Savings</button></section>`; return; }
+    if (setting("main").savStart == null) { el.innerHTML = `<section class="b-card"><p>Type your ${MON[0]} 1 savings on the Savings page first. The months are counted from there.</p><button type="button" data-go="savings/totals">Open Savings</button></section>`; return; }
     const was = upto; upto = chosen ?? App.openMonth();
     if (see === null || see > upto || (chosen === null && see === was)) see = upto;
     const r = calc(c);
     const sofar = y => { const L = y.real.value === null && !y.real.bad ? [...Ledger.balances(y.m).values()].filter(n => n !== null) : []; return L.length ? `<small>${money(total(L))} in your accounts${y.m === monthOf(App.today()) ? " today" : ""}, calculated${L.length < y.real.need ? `, ${L.length} of ${y.real.need} accounts` : ""}</small>` : ""; };
     const line = y => `<tr${y.m === see ? ' class="bm-now"' : ""}><th scope="row"><button type="button" class="b-link" id="bm-see-${y.m}" data-bm="see" data-m="${y.m}" aria-pressed="${y.m === see}" aria-label="Show how ${MON[y.m]} adds up">${MON[y.m]}</button></th><td>${about(y.start, howEnd(r, y.m - 1))}</td><td>${about(y.got, howGroup(y, "in"))}</td><td>${money(y.cards)}</td><td>${about(y.other, howGroup(y, "out"))}</td><td><b>${about(y.end, howEnd(r, y.m))}</b></td>
       <td><input id="bm-e-${y.m}" data-bmend="${y.m}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${y.real.sum !== null ? esc(money(y.real.sum)) : "0.00"}" aria-label="In your bank on ${lastDay(y.m)}" value="${esc(y.real.text)}"${y.real.typed && y.real.bad ? ' aria-invalid="true"' : ""}>${y.real.extra ? `<small>${money(y.real.value)} with what you entered later</small>` : y.real.typed || y.real.saved || y.real.sum === null ? "" : `<small>From your accounts${carried(y.real)}</small>`}${sofar(y)}</td><td>${tag(y)}</td></tr>`;
-    el.innerHTML = `<div class="b-stack"><label class="bm-top" for="bm-upto">Check up to the end of<select id="bm-upto">${MON.map((n, m) => `<option value="${m}"${m === upto ? " selected" : ""}>${n} ${year(m)}</option>`).join("")}</select></label>${status(r)}
+    el.innerHTML = `<label class="bm-top" for="bm-upto">Check up to the end of<select id="bm-upto">${MON.map((n, m) => `<option value="${m}"${m === upto ? " selected" : ""}>${n} ${year(m)}</option>`).join("")}</select></label>${status(r)}
       ${folded("months", "Month by month", `<p class="b-dim">All accounts together on the last day of the month. Choose a month to see how it adds up.</p>
       <table class="b-table b-edit bm-year"><thead><tr><th>Month</th><th>At the start</th><th>Received</th><th>Card payments</th><th>Other payments</th><th>Expected at the end</th><th>Real balance (optional)</th><th>Result</th></tr></thead><tbody>${r.months.slice(0, upto + 1).map(line).join("")}</tbody></table>
-      <p class="b-dim b-small">~ is a prediction. Unpaid card bills are not taken out here.</p>`)}${each(r)}${folded("detail", `How ${MON[see]} adds up`, detail(r), money(r.months[see].end))}${folded("bills", `Credit cards in ${MON[see]}`, owed(r))}${folded("power", `Purchasing power, end of ${MON[upto]}`, powerCard(r), money(power(c, r, upto).free))}</div>`;
+      <p class="b-dim b-small">~ is a prediction. Unpaid card bills are not taken out here.</p>`)}${each(r)}${folded("detail", `How ${MON[see]} adds up`, detail(r), money(r.months[see].end))}${folded("bills", `Credit cards in ${MON[see]}`, owed(r))}${folded("power", `Purchasing power, end of ${MON[upto]}`, powerCard(r), money(power(c, r, upto).free))}`;
   }
 
   /* ---- one box for each account, for the month chosen ---- */
@@ -4752,7 +4778,7 @@ window.BankMonths = (() => {
     }
   }
   App.onReset(() => { chosen = upto = see = comp = null; });
-  return {draw, calc, power, at, heldWith, withAccount, payKey, row, open, place: {spot: () => [upto], get: () => ({chosen, see}), set(p) { ({chosen = null, see} = p); }}};
+  return {draw, calc, power, at, heldWith, withAccount, payKey, row, open, place: {spot: () => [upto], when: () => "Month-end check", get: () => ({chosen, see}), set(p) { ({chosen = null, see} = p); }}};
 })();
 </script>
 <script>
@@ -5042,15 +5068,16 @@ window.Ledger = (() => {
 
   /* ---- the menu: accounts that hold money or had some this year ---- */
   App.always(() => {
-    const focus = document.activeElement?.id, on = App.section === "banks" && Budget.ui.banks === "accounts" ? f.account : null, every = lines();
-    $("bankNav").innerHTML = accounts().map(a => ({a, n: today(a.id, every).n})).filter(({a, n}) => n || on === a.id || every.some(x => x.account === a.id)).map(({a, n}) => `<button id="bank-${esc(a.id)}" data-id="${esc(a.id)}"${on === a.id ? ' aria-current="page"' : ""}><span>${esc(a.bank)}<small>${esc(a.kind)}</small></span><span>${n === null ? "" : money(n)}</span></button>`).join("");
+    const focus = document.activeElement?.id, on = App.section === "banks" && Budget.ui.banks === "accounts" ? f.account : null, every = lines(), all = accounts().map(a => ({a, n: today(a.id, every).n}));
+    App.subtotal("banks", all.some(x => x.n !== null) ? money(total(all.map(x => x.n))) : "");
+    $("bankNav").innerHTML = all.filter(({a, n}) => n || on === a.id || every.some(x => x.account === a.id)).map(({a, n}) => `<button id="bank-${esc(a.id)}" data-id="${esc(a.id)}"${on === a.id ? ' aria-current="page"' : ""}><span>${esc(a.bank)}<small>${esc(a.kind)}</small></span><span>${n === null ? "" : money(n)}</span></button>`).join("");
     const top = $("views").querySelector('[data-v="banks"]'); if (top && App.section === "banks") on ? top.removeAttribute("aria-current") : top.setAttribute("aria-current", "page");
     if (focus?.startsWith("bank-")) $(focus)?.focus({preventScroll: true});
   });
   $("bankNav").onclick = e => { const b = e.target.closest("button"); if (b) open(b.dataset.id); };
   $("bankAdd").onclick = () => settings();
   App.onReset(() => { clear(); f.account = ""; all = false; comp = null; });
-  return {draw, lines, months, balances, flags, settings, choose, all: () => { f.account = ""; }, place: {spot: () => [accounts().findIndex(a => a.id === f.account)], get: () => ({account: f.account}), set({account}) { if (account !== f.account) { clear(); f.account = account; } }}};
+  return {draw, lines, months, balances, flags, settings, choose, all: () => { f.account = ""; }, place: {spot: () => [accounts().findIndex(a => a.id === f.account)], when: () => f.account ? accountName(f.account) : "All accounts", get: () => ({account: f.account}), set({account}) { if (account !== f.account) { clear(); f.account = account; } }}};
 })();
 </script>
 <script>
@@ -5109,7 +5136,7 @@ window.Guide = (() => {
     unpaid(c, a, b) {
       const by = new Map(); for (const x of c.items) by.set(x.row.cardId, (by.get(x.row.cardId) || 0) + owes(x, a, b));
       return {title: a ? "Currently Not Paid" : "Unpaid bills", when: a ? when(a, b) : `Up to the end of ${upTo(b)}`, n: over(c.bank.halves.map(h => h.notPaid), a, b), note: a ? "New unpaid bills, minus payments for bills of earlier months." : "Recorded and not paid yet by then, also from earlier months.",
-        parts: [...some([...by].map(([id, n]) => ({name: cardName(id), n, act: ["open", `card|${id}|${a}|${b}`]}))), ...some(c.adjust.map(r => rowPart(r, a, b)))], more: [["Mark bills paid", ["go", "banks/bills"]]]};
+        parts: [...some([...by].map(([id, n]) => ({name: cardName(id), n, act: ["open", `card|${id}|${a}|${b}`]}))), ...some(c.adjust.map(r => rowPart(r, a, b)))], more: [["Open Payments due", ["go", "dues"]]]};
     },
     card(c, id, a, b) {
       const list = c.items.filter(x => x.row.cardId === id).map(x => ({...x, n: owes(x, a, b)})).sort((x, y) => x.row.date.localeCompare(y.row.date)), key = BankMonths.payKey(id, b >> 1);
@@ -5118,12 +5145,12 @@ window.Guide = (() => {
     },
     fund: (c, h) => ({title: "Available Funds", when: when(0, h), how: how.upTo(c, h), n: c.bank.halves[h].fund, note: `New money left since ${MON[0]} 1.`, parts: moves(c, h)}),
     total: (c, h) => ({title: "Total Bank Money", when: `End of ${upTo(h)}`, how: how.upTo(c, h), n: c.bank.halves[h].total, note: "Money you still owe on cards is in here, because it has not left the bank yet.", more: [["Compare with your banks", ["bank", h >> 1]]],
-      parts: [{name: `In the bank on ${MON[0]} 1`, small: "Savings and Reserved Funds", n: c.bank.open, act: ["go", "savings"]}, ...moves(c, h)]}),
+      parts: [{name: `In the bank on ${MON[0]} 1`, small: "Savings and Reserved Funds", n: c.bank.open, act: ["go", "savings/totals"]}, ...moves(c, h)]}),
     free(c, h) { const x = c.bank.halves[h]; return {title: "Available Bank Money", when: `End of ${upTo(h)}`, how: how.upTo(c, h), n: x.free, note: "What is really yours to spend.", parts: some([{name: "Total Bank Money", how: how.upTo(c, h), n: x.total, act: ["open", "total|" + h]}, {name: "Unpaid bills", n: -x.owed, act: ["open", "unpaid|0|" + h]}, {name: "Reserved Funds", n: -x.aside, act: ["open", "aside|" + h]}])}; },
     grown(c, h) { const now = c.bank.halves[h].free, was = c.bank.begin.free; return {title: "Year Savings", when: when(0, h), how: how.upTo(c, h), n: cent(now - was), note: "How much more Available Bank Money there is.", parts: [{name: `Available, end of ${upTo(h)}`, how: how.upTo(c, h), n: now, act: ["open", "free|" + h]}, {name: `Available on ${MON[0]} 1`, n: -was, act: ["open", "begin|0"]}]}; },
-    begin(c) { const x = c.bank.begin; return {title: `Available on ${MON[0]} 1`, when: `Start of ${MON[0]}`, n: x.free, note: `Bills due from ${MON[0]} on count as costs of their month.`, parts: some([{name: "In the bank", n: x.bank, act: ["go", "banks/months"]}, {name: "Card balances owed from before", n: -x.owed, act: ["go", "banks/bills"]}, {name: "Reserved Funds", n: -x.aside, act: ["go", "savings"]}])}; },
+    begin(c) { const x = c.bank.begin; return {title: `Available on ${MON[0]} 1`, when: `Start of ${MON[0]}`, n: x.free, note: `Bills due from ${MON[0]} on count as costs of their month.`, parts: some([{name: "In the bank", n: x.bank, act: ["go", "banks/months"]}, {name: "Card balances owed from before", n: -x.owed, act: ["go", "dues"]}, {name: "Reserved Funds", n: -x.aside, act: ["go", "savings/totals"]}])}; },
     aside(c, h) {
-      const parts = some([{name: `Set aside before ${MON[0]}`, n: Number(setting("main").savReserved) || 0, act: ["go", "savings"]}, ...c.spend.filter(Budget.isReserve).flatMap(r => [{name: `${r.name}, set aside`, small: "Your ideal amounts", n: over(r.h.budget, 0, h), act: ["ideal"]}, {...rowPart(r, 0, h, -1), name: `${r.name}, spent`}])]), n = c.bank.halves[h].aside;
+      const parts = some([{name: `Set aside before ${MON[0]}`, n: Number(setting("main").savReserved) || 0, act: ["go", "savings/totals"]}, ...c.spend.filter(Budget.isReserve).flatMap(r => [{name: `${r.name}, set aside`, small: "Your ideal amounts", n: over(r.h.budget, 0, h), act: ["ideal"]}, {...rowPart(r, 0, h, -1), name: `${r.name}, spent`}])]), n = c.bank.halves[h].aside;
       return {title: "Reserved Funds", when: `End of ${upTo(h)}`, how: how.rows(c.spend.filter(Budget.isReserve), 0, h) && "part", n, note: "Healthcare, car maintenance and investments.", parts: [...parts, ...some([{name: "Spent beyond what was set aside", small: "Reserved Funds never go below zero", n: cent(n - total(parts.map(p => p.n)))}])]};
     }
   };
@@ -5153,7 +5180,7 @@ window.Guide = (() => {
     add("money", "New money recorded", [...(fresh.length ? [`${fresh.length === 1 ? "1 amount" : `${fresh.length} amounts`} from your statements, ${money(sum(fresh))}, ${fresh.length === 1 ? "waits" : "wait"} for your approval.`] : []), ...late.map(h => `No paycheck is recorded in the ${HALF[h % 2]}.`), ...quiet.map(a => `${esc(accountName(a.id))} had interest before, but none is recorded in ${name}.`)], [], "Paychecks and other money are recorded.",
       [...(fresh.length ? [["See what waits", ["account", ""]]] : []), ...late.map(h => [`Add the ${HALF[h % 2]} paycheck`, ["add", {kind: "pay", date: App.monthKey(App.year.base + m) + (h % 2 ? "-28" : "-15")}]]), ...quiet.map(a => [`Add ${accountName(a.id)} interest`, ["add", {kind: "added", account: a.id, date: App.monthKey(App.year.base + m) + "-28"}]])]);
     const P = c.pending.months[m], owed = total([...P.earlier, ...P.bills].map(b => b.amount));
-    add("bills", "Bills paid", [], owed ? [`${money(owed)} due by the end of ${name} is not marked paid. It stays in Pending costs until it is.`] : [], `Every card bill due by the end of ${name} is paid.`, owed ? [["See the bills", ["go", "banks/bills"]]] : []);
+    add("bills", "Bills paid", [], owed ? [`${money(owed)} due by the end of ${name} is not marked paid. It stays in Left to pay until it is.`] : [], `Every card bill due by the end of ${name} is paid.`, owed ? [["Open Payments due", ["go", "dues"]]] : []);
     if (setting("main").savStart != null) {
       const {real, diff, fresh: jump, end, since} = calc, off = diff ? `${money(Math.abs(diff))} ${diff > 0 ? "more" : "less"}` : "";
       add("bank", "Bank balance", real.bad ? ["A balance is not a sum."] : jump ? [`Your banks held ${money(real.value)}, ${off} than the app expects.`] : [], diff && !jump ? [`Still ${off} than expected, as in ${MON[since]}. Nothing new is wrong.`] : [], diff === undefined ? `Calculated: ${money(end)}. A real balance is optional.` : `Your banks held ${money(real.value)}, as expected.`, !diff ? [] : [["Check the balance", ["bank", m]]]);
@@ -5279,6 +5306,7 @@ window.Settings = (() => {
     after() { const p = PARTS[open]; if (p.el) { $("s-part").append(p.el); p.draw(); } },
     change: (t, v) => PARTS[open].change?.(t, v), submit: form => PARTS[open].submit?.(form),
     click(t) { const p = t.dataset.part; if (p === undefined) return PARTS[open].click?.(t); App.turn(() => { asked = p; Budget.render(); scrollTo(0, 0); }); },
+    when: () => PARTS[asked]?.name ?? "",
     enter(id) { asked = id ?? ""; PARTS[asked]?.enter?.(); },
     place: {spot: () => [asked || wide.matches ? all().findIndex(p => p.id === open) : -1], get: () => ({part: asked}), set: p => { asked = p?.part ?? ""; }}
   });
@@ -5343,45 +5371,36 @@ window.Settings = (() => {
 <script>
 /* Overview: a month or the whole year at a glance. */
 {
-  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui, calYear } = Budget;
-  const { folded, tiles, head, picker, periods, span, chart, bars, catRows, aprilTile, freeTile, pendingText, partly, halfName } = Budget.draw;
+  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui } = Budget;
+  const { folded, tiles, head, picker, periods, periodName, bars, catRows, aprilTile, freeTile } = Budget.draw;
 
   const see = (section, text) => `<button type="button" class="b-link" data-see="${section}">${text}</button>`; // a section of the Budget
 
-  // The same pending costs as a short list with one amount a row, for the Overview. The halves are in the Budget.
-  function billsCard(c, i) {
-    const m = c.pending.months[i], some = v => cents(v) !== 0;
-    const row = (name, small, n, key, guess) => `<li><div><b>${esc(name)}</b><small>${small}</small>${key ? `<button type="button" class="b-link" id="b-ov-part-${esc(key.replace('|', '-'))}" data-paypart="${esc(key)}" aria-label="Pay part of ${esc(name)}, ${money(n)}">Pay part</button>` : ''}</div><strong>${about(n, guess)}</strong>${key ? `<button type="button" id="b-ov-pay-${esc(key.replace('|', '-'))}" data-pay="${esc(key)}" aria-label="Mark ${esc(name)} ${money(n)} paid">Mark paid</button>` : '<span></span>'}</li>`;
-    const bill = b => row(st.cards[b.cardId]?.name || 'Card', (b.old ? `Balance from before ${MON[0]}` : b.half >> 1 === i ? `Due in ${halfName(b.half)}` : `Left from ${halfName(b.half)}`) + partly(b), b.amount, b.key);
-    const rows = [...m.earlier.map(bill), ...(some(m.otherBefore) ? [row('Other Not Paid', 'From earlier months', m.otherBefore)] : []), ...m.bills.map(bill),
-      ...(some(add(m.others)) ? [row('Other Not Paid', 'Not paid yet', add(m.others))] : []), ...(some(add(m.predicted)) ? [row('Still predicted', 'Not recorded yet', add(m.predicted), '', 'all')] : [])];
-    return folded('pending', 'Pending costs', (rows.length ? `<ul class="b-bills">${rows.join('')}<li class="b-billsum"><b>Pending costs</b><strong>${about(m.total, App.guess(m.total, m.total - add(m.predicted)))}</strong><span></span></li></ul>` : '<p class="b-dim">Nothing left to pay.</p>') + `<p class="b-dim b-small">Unpaid amounts move to the next month.</p>` + `${see('pending', 'See them in the Budget')}`);
-  }
   function pendingYear(c) {
     const P = c.pending, some = (n, list) => about(n, App.guess(n, n - add(list.flatMap(m => m.predicted)))); // with what is still predicted in those months
-    return folded('pending', 'Pending costs by month', `<div class="b-scroll"><table class="b-table b-halves"><thead><tr><th>Month</th><th>Left from earlier</th><th>New</th><th>Total</th></tr></thead><tbody>${P.months.map((m, i) => `<tr><th scope="row"><button type="button" class="b-link" id="b-pm-${i}" data-month="${i}">${MON[i]}</button></th><td>${money(m.before)}</td><td>${some(m.fresh, [m])}</td><td>${some(m.total, [m])}</td></tr>`).join('')}</tbody>
+    return folded('pending', 'Left to pay by month, with predictions', `<div class="b-scroll"><table class="b-table b-halves"><thead><tr><th>Month</th><th>Left from earlier</th><th>New</th><th>Total</th></tr></thead><tbody>${P.months.map((m, i) => `<tr><th scope="row"><button type="button" class="b-link" id="b-pm-${i}" data-month="${i}">${MON[i]}</button></th><td>${money(m.before)}</td><td>${some(m.fresh, [m])}</td><td>${some(m.total, [m])}</td></tr>`).join('')}</tbody>
       <tfoot><tr><th scope="row">Year<small>Each amount counted once</small></th><td>${money(P.start)}</td><td>${some(P.fresh, P.months)}</td><td>${some(P.total, P.months)}</td></tr></tfoot></table></div><p class="b-dim b-small">Recorded amounts you have not paid move to the next month. Predictions stay in their own month.</p>`);
   }
 
   function draw(c) {
-    const yr = ui.view === 'year', i = ui.month, s = c.state[i], T = c.tot;
+    const yr = ui.view === 'year', i = ui.month, s = c.state[i];
     const done = !yr && s === 'done', last = yr ? 23 : 2 * i + 1, end = c.bank.halves[last], span24 = yr ? '0|23' : `${2 * i}|${last}`;
     const rows = catRows(c, yr ? null : i).sort((p, q) => q.e - p.e || q.b - p.b), show = rows.filter(x => x.e > 0).slice(0, 8);
     const h = c.spend.find(r => r.id === 'healthcare'), hs = h ? (yr ? add(h.actual) : h.actual[i] || 0) : 0, hb = h ? (yr ? add(h.budget) : h.budget[i] || 0) : 0;
     const src = extra => c.income.filter(l => !!l.extra === extra), inc = extra => add(src(extra).map(l => yr ? add(l.expect) : l.expect[i])), half = (extra, p) => add(src(extra).map(l => l.h.expect[2 * i + p]));
     const est = done ? '' : ', predicted';
-    return head(yr ? span() : `${MON[i]} ${calYear(i)}`, yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '')
+    return head(periodName(), yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '')
       + Guide.card(c) + tiles([freeTile(c, last, `End of ${yr ? MON[11] : MON[i]}${est}`), ['Total Bank Money', money(end.total), `end of ${yr ? MON[11] : MON[i]}${est}`, 'total|' + last],
-        st.settings.savStart == null ? ['Year Savings', 'Not known', `Type your ${MON[0]} 1 savings first`, 'savings'] : ['Year Savings', money(cents(end.free - c.bank.begin.free)), `Since ${MON[0]} 1: ${money(end.free)} - ${money(c.bank.begin.free)}`, 'grown|' + last], ['Stipend received', money(inc(false)), yr ? `this budget year${est}` : `${money(half(false, 0))} first half, ${money(half(false, 1))} second half`, `income|0|${span24}`],
-        ['Pending costs', money(yr ? c.pending.total : c.pending.months[i].total), yr ? `still to pay by the end of ${MON[11]}` : pendingText(c.pending.months[i]), 'dues'], [...aprilTile(c), 'income']], 'b-six')
-      + `<div class="b-cols"><div class="b-stack">${yr ? pendingYear(c) : billsCard(c, i)}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}
-      <section class="b-card b-row b-last"><div><h2>Healthcare</h2><p>${money(hs)} spent ${yr ? 'this budget year' : 'this month'}, ideal ${money(hb)}.</p></div><button type="button" id="b-gohealth" data-go="healthcare">Open healthcare</button></section>
-      <section class="b-card b-row b-last"><div><h2>Added Funding</h2><p>${money(inc(true))} of interest, gifts and similar ${yr ? 'this budget year' : 'this month'}${est}.</p></div><button type="button" id="b-goincome" data-go="income">Open income</button></section></div>
-      <div class="b-stack">${chart(c)}${BankMonths.row(c)}</div></div>`;
+        st.settings.savStart == null ? ['Year Savings', 'Not known', `Type your ${MON[0]} 1 savings first`, 'savings/totals'] : ['Year Savings', money(cents(end.free - c.bank.begin.free)), `Since ${MON[0]} 1: ${money(end.free)} - ${money(c.bank.begin.free)}`, 'grown|' + last], ['Stipend received', money(inc(false)), yr ? `this budget year${est}` : `${money(half(false, 0))} first half, ${money(half(false, 1))} second half`, `income|0|${span24}`],
+        [...(yr ? ['Left to pay, with predictions', money(c.pending.total), `by the end of ${MON[11]}`] : Dues.tile(Dues.month(c, i), i)), 'dues'], [...aprilTile(c), 'income/taxes']], 'b-six')
+      + `<div class="b-cols"><div class="b-stack">${Dues.nextCard(c)}${yr ? pendingYear(c) : ''}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}</div>
+      <div class="b-stack">${BankMonths.row(c)}
+      <section class="b-card b-row"><div><h2>Healthcare</h2><p>${money(hs)} spent ${yr ? 'this budget year' : 'this month'}, ideal ${money(hb)}.</p></div><button type="button" id="b-gohealth" data-go="healthcare">Open healthcare</button></section>
+      <section class="b-card b-row"><div><h2>Added Funding</h2><p>${money(inc(true))} of interest, gifts and similar ${yr ? 'this budget year' : 'this month'}${est}.</p></div><button type="button" id="b-goincome" data-go="income">Open income</button></section></div></div>`;
   }
 
   Budget.page('overview', 'Overview', {
-    draw,
+    draw, when: periodName,
     click(t) {
       if (t.dataset.act === 'buy') App.addPurchase();
       if (t.dataset.see) { if (ui.view !== 'year') ui.view = 'month'; ui.part = 'both'; Budget.reveal('budget', t.dataset.see); }
@@ -5393,24 +5412,25 @@ window.Settings = (() => {
 /* Budget: one month, whole or by half, and the year. */
 {
   const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui, saveLine, toast, render, amountHelp, arr24, H24, MONTH } = Budget;
-  const { folded, tiles, head, picker, periods, seg, span, gap, nice, go, chart, pie, catRows, freeTile, pendingText, how, partly, HALF, halfName, notes } = Budget.draw;
+  const { folded, tiles, head, picker, periods, seg, span, gap, nice, go, chart, pie, catRows, freeTile, how, partly, HALF, halfName, periodName } = Budget.draw;
   let sheetOf = 'expect'; // the year in halves: expect or budget
+  const REST = 'Left to pay, with predictions';
   let empties = false; // whether the rows that are $0.00 in every column are shown too
 
-  // Everything still to be paid in a month, one line each, so the total can be traced.
-  function pendingCard(c, i, at) {
+  // Everything still to be paid in a month, one line each, so the total can be traced. Predictions that are not on Payments due are in it too.
+  function pendingCard(c, i) {
     const P = c.pending, m = P.months[i], cardName = id => st.cards[id]?.name || 'Card', E = c.tot.spend.expect[i], paid = cents(E - m.fresh + Math.min(0, add(m.others))); // a minus typed in Other Not Paid is not a cost of this month
-    const line = (name, small, x, y, key, guess = '') => `<tr><th scope="row">${esc(name)}<small>${small}</small>${key ? `<button type="button" class="b-pay" id="b-${at}-pay-${esc(key.replace('|', '-'))}" data-pay="${esc(key)}" aria-label="Mark ${esc(name)} ${money(x + y)} paid">Mark paid</button> <button type="button" class="b-link" id="b-${at}-part-${esc(key.replace('|', '-'))}" data-paypart="${esc(key)}" aria-label="Pay part of ${esc(name)}, ${money(x + y)}">Pay part</button>` : ''}</th><td>${about(x, guess)}</td><td>${about(y, guess)}</td><td>${about(x + y, guess)}</td></tr>`;
-    const bill = (b, now) => line(cardName(b.cardId), (b.old ? `Balance from before ${MON[0]}` : now ? 'Card bill due this month' : `Card bill from ${halfName(b.half)}`) + partly(b), now && b.half % 2 ? 0 : b.amount, now && b.half % 2 ? b.amount : 0, b.key);
+    const line = (name, small, x, y, guess = '') => `<tr><th scope="row">${esc(name)}<small>${small}</small></th><td>${about(x, guess)}</td><td>${about(y, guess)}</td><td>${about(x + y, guess)}</td></tr>`;
+    const bill = (b, now) => line(cardName(b.cardId), (b.old ? `Balance from before ${MON[0]}` : now ? 'Card bill due this month' : `Card bill from ${halfName(b.half)}`) + partly(b), now && b.half % 2 ? 0 : b.amount, now && b.half % 2 ? b.amount : 0);
     const group = (t, rows) => rows.length ? `<tr class="b-group"><th scope="rowgroup" colspan="4">${t}</th></tr>${rows.join('')}` : '';
     const some = a => a.some(v => cents(v) !== 0);
     const old = m.earlier.map(b => bill(b, false)); if (some([m.otherBefore])) old.push(line('Other Not Paid', 'From earlier months', m.otherBefore, 0));
-    const now = m.bills.map(b => bill(b, true)); if (some(m.others)) now.push(line('Other Not Paid', 'Not paid yet', ...m.others)); if (some(m.predicted)) now.push(line('Still predicted', 'Not recorded yet', ...m.predicted, '', 'all'));
+    const now = m.bills.map(b => bill(b, true)); if (some(m.others)) now.push(line('Other Not Paid', 'Not paid yet', ...m.others)); if (some(m.predicted)) now.push(line('Still predicted', 'Not recorded yet', ...m.predicted, 'all'));
     const some2 = (n, k) => about(n, App.guess(n, n - add(k)));
     const first = cents(m.before + add(m.bills.filter(b => b.half % 2 === 0).map(b => b.amount)) + m.others[0] + m.predicted[0]);
-    return folded('pending', 'Pending costs', (old.length + now.length ? `<div class="b-scroll"><table class="b-table b-halves b-fold"><thead><tr><th>To pay</th><th>First half</th><th>Second half</th><th>Total</th></tr></thead><tbody>${group('Left from earlier', old)}${group(`New in ${MON[i]}`, now)}</tbody>
-      <tfoot><tr><th scope="row">Pending costs</th><td>${some2(first, [m.predicted[0]])}</td><td>${some2(m.total - first, [m.predicted[1]])}</td><td>${some2(m.total, m.predicted)}</td></tr></tfoot></table></div>` : '<p class="b-dim">Nothing left to pay.</p>')
-      + `<p class="b-dim b-small">${paid < 0 ? `${MON[i]}’s own costs are ${money(E)}, after ${money(-paid)} returned to you.` : `${MON[i]}’s own costs are ${money(E)}, and ${money(paid)} of that is already paid.`} Unpaid amounts move to the next month.</p>`);
+    return folded('pending', REST, (old.length + now.length ? `<div class="b-scroll"><table class="b-table b-halves b-fold"><thead><tr><th>To pay</th><th>First half</th><th>Second half</th><th>Total</th></tr></thead><tbody>${group('Left from earlier', old)}${group(`New in ${MON[i]}`, now)}</tbody>
+      <tfoot><tr><th scope="row">${REST}</th><td>${some2(first, [m.predicted[0]])}</td><td>${some2(m.total - first, [m.predicted[1]])}</td><td>${some2(m.total, m.predicted)}</td></tr></tfoot></table></div>` : '<p class="b-dim">Nothing left to pay.</p>')
+      + `<p class="b-dim b-small">${paid < 0 ? `${MON[i]}’s own costs are ${money(E)}, after ${money(-paid)} returned to you.` : `${MON[i]}’s own costs are ${money(E)}, and ${money(paid)} of that is already paid.`} Unpaid amounts move to the next month.</p>${go('dues', 'Pay in Payments due')}`);
   }
 
   function yearView(c) {
@@ -5435,7 +5455,6 @@ window.Settings = (() => {
       ${rows.map(x => `<tr><th scope="row">${esc(x.name)}</th><td class="b-barcell"><div class="b-bar${cents(x.e - x.b) > 0 ? ' over' : ''}"><i style="width:${Math.max(0, x.e) / top * 100}%"></i><b style="left:${Math.min(99.5, Math.max(0, x.b) / top * 100)}%"></b></div></td><td>${money(x.b)}</td><td>${Guide.amount(x.e, x.key, x.name, '', x.how)}</td><td>${gap(x.b, x.e)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><th scope="row">Total</th><td class="b-barcell"></td><td>${money(B)}</td><td>${Guide.amount(E, 'costs|0|23', 'Costs', '', how.rows(c.spend, 0, 23))}</td><td>${gap(B, E)}</td></tr></tfoot></table></div>`)
       + folded('halves', 'The year in halves', sheet(c))
-      + notes();
   }
 
   // The workbook's layout: every row, with two columns for each month.
@@ -5476,16 +5495,16 @@ window.Settings = (() => {
     const fold = none ? `<tr class="b-more"><th colspan="6"><button type="button" class="b-link" id="b-empty" data-empties aria-expanded="${empties}">${empties ? 'Hide' : 'Show'} ${none} empty ${none === 1 ? 'row' : 'rows'}</button></th></tr>` : '';
     return head('Budget', picker(), periods(fixes(c)))
       + `<div class="b-lead"><p>${fin ? '' : s === 'partial' ? `Partly recorded: ${money(real)} so far. The rest is predicted.` : 'Nothing is recorded for this month. These are predictions.'} Card purchases count in the half when their bill is due.</p><label class="tick"><input type="checkbox" id="b-closed" ${fin ? 'checked' : ''}> This month is finished</label>${fin ? '' : `<button type="button" class="b-link" id="b-check" ${Guide.act('open', 'month|' + i)}>See what is left to do</button>`}</div>`
-      + tiles([['First half', money(X[2 * i]), `ideal ${money(Bh[2 * i])}`, `costs|${2 * i}|${2 * i}`], ['Second half', money(X[2 * i + 1]), `ideal ${money(Bh[2 * i + 1])}`, `costs|${2 * i + 1}|${2 * i + 1}`], ['Pending costs', money(c.pending.months[i].total), pendingText(c.pending.months[i])], freeTile(c, 2 * i + 1, `End of ${MON[i]}${fin ? '' : ', predicted'}`)])
+      + tiles([['First half', money(X[2 * i]), `ideal ${money(Bh[2 * i])}`, `costs|${2 * i}|${2 * i}`], ['Second half', money(X[2 * i + 1]), `ideal ${money(Bh[2 * i + 1])}`, `costs|${2 * i + 1}|${2 * i + 1}`], Dues.tile(Dues.month(c, i), i), freeTile(c, 2 * i + 1, `End of ${MON[i]}${fin ? '' : ', predicted'}`)])
       + pie(c, i)
       + seg('Part of the month', 'part', ui.part, [['both', 'Whole month'], ['0', 'Edit first half'], ['1', 'Edit second half']])
       + (both ? folded('costs', 'Costs', `<div class="b-scroll"><table class="b-table b-halves b-fold"><thead><tr><th>Attributes</th><th>First half</th><th>Second half</th><th>Month</th><th>Ideal</th><th>Against ideal</th></tr></thead><tbody>${(none && !empties ? filled : c.spend).map(row).join('')}${fold}</tbody>
         <tfoot><tr><th scope="row">Costs of ${MON[i]}</th>${[[2 * i, 2 * i], [2 * i + 1, 2 * i + 1], [2 * i, 2 * i + 1]].map(([a, b]) => `<td>${Guide.amount(add(X.slice(a, b + 1)), `costs|${a}|${b}`, 'Costs', '', how.rows(c.spend, a, b))}</td>`).join('')}<td>${money(B)}</td><td>${gap(B, E)}</td></tr></tfoot></table></div>${fin ? '' : '<p class="b-dim"><span class="wide">~ is a prediction. </span><button type="button" class="b-link" data-act="predict">Change predictions</button></p>'}`)
-        + pendingCard(c, i, 'mo')
+        + pendingCard(c, i)
         + folded('funds', 'Available Funds and Total Bank Money', `<div class="b-scroll"><table class="b-table b-halves"><thead><tr><th>Attributes</th><th>First half</th><th>Second half</th></tr></thead><tbody>${two('Stipend', 'stipend', k => `income|0|${k}|${k}`, 1, '', kind(c.income.filter(l => !l.extra)))}${two('Added Funding', 'added', k => `income|1|${k}|${k}`, 1, '', kind(c.income.filter(l => l.extra)))}${two('Costs', 'pay', k => `costs|${k}|${k}`, -1, '', kind(c.spend))}${two(esc(taken), 'deduct', k => `deduct|${k}|${k}`, -1, '', kind(c.deduct))}${two('Currently Not Paid', 'notPaid', k => `unpaid|${k}|${k}`, 1, 'New unpaid bills, minus older ones paid.')}</tbody>
         <tfoot>${two('Available Funds', 'fund', k => 'fund|' + k, 1, `New money left since ${MON[0]} 1.`, sofar)}${two('Total Bank Money', 'total', k => 'total|' + k, 1, `${money(c.bank.open)} on ${MON[0]} 1 plus Available Funds.`, sofar)}${two('Unpaid bills', 'owed', k => 'unpaid|0|' + k, -1, 'Also from earlier months.')}${two('Reserved Funds', 'aside', k => 'aside|' + k, -1, 'Healthcare, car and investments.')}${two('Available Bank Money', 'free', k => 'free|' + k, 1, 'After unpaid bills and Reserved Funds.', sofar)}</tfoot></table></div>${go('banks', 'Compare with your bank accounts')}`)
       : folded('costs', `Costs, ${halfName(h)}`, `<table class="b-table b-edit b-costs"><thead><tr><th>Attributes</th><th>Ideal</th>${fin ? '' : '<th>Predicted</th>'}<th>On cards</th><th>Paid another way</th><th>${fin ? 'Counted' : 'Expected'}</th><th>Against ideal</th></tr></thead><tbody>${c.spend.map(edit).join('')}</tbody>
-        <tfoot><tr><th scope="row">Costs of this half</th><td>${money(Bh[h])}</td>${fin ? '' : `<td>${money(add(c.spend.map(r => r.h.plan[h])))}</td>`}<td>${money(add(c.spend.map(r => r.h.card[h])))}</td><td>${money(add(c.spend.map(r => r.h.paid[h])))}</td><td>${about(X[h], how.rows(c.spend, h))}</td><td>${gap(Bh[h], X[h])}</td></tr></tfoot></table><button type="button" class="b-link" id="b-topredict" data-act="predict">Change one-time payments</button>`)
+        <tfoot><tr><th scope="row">Costs of this half</th><td>${money(Bh[h])}</td>${fin ? '' : `<td>${money(add(c.spend.map(r => r.h.plan[h])))}</td>`}<td>${money(add(c.spend.map(r => r.h.card[h])))}</td><td>${money(add(c.spend.map(r => r.h.paid[h])))}</td><td>${about(X[h], how.rows(c.spend, h))}</td><td>${gap(Bh[h], X[h])}</td></tr></tfoot></table>${go('predictions/once', 'Change one-time payments')}`)
         + folded('income', 'Income and deductions', `<table class="b-table b-edit"><thead><tr><th>Item</th><th>Ideal</th>${fin ? '' : '<th>Predicted</th>'}<th>Actual</th><th>Counted</th></tr></thead><tbody>${[...c.income, ...c.deduct, ...c.adjust].map(inc).join('')}</tbody></table>`));
   }
 
@@ -5518,6 +5537,7 @@ window.Settings = (() => {
     },
     // The menu opens the month or the year; budget/fixes the fixes.
     enter(p) { if (p === 'fixes') ui.view = p; else if (ui.view === 'fixes') ui.view = 'month'; },
+    when: () => ui.view === 'fixes' ? 'Fixes' : periodName(),
     place: { spot: () => ui.view === 'fixes' ? [0] : MONTH.spot(), get: () => ({ ...MONTH.get(), sheetOf }), set: p => { MONTH.set(p); sheetOf = p.sheetOf ?? 'expect'; } }
   });
 }
@@ -5525,9 +5545,12 @@ window.Settings = (() => {
 <script>
 /* Predictions: Predicted Costs and Ideal Costs, what a usual month costs and what comes only in certain months. */
 {
-  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui, saveLine, saveSettings, toast, render, amountHelp, calc, arr24, H24 } = Budget;
-  const { card, head, seg, go, HALF, halfName, halfOptions } = Budget.draw;
+  const { MON } = App.year, { esc, money, about, cent: cents, total: add, unfolded } = App, { st, ui, saveLine, saveSettings, toast, render, amountHelp, calc, arr24, H24 } = Budget;
+  const { card, folded, head, seg, go, HALF, halfName, halfOptions } = Budget.draw;
   let mode = 'plan'; // plan or budget: which amounts are on the page
+  let zeros = false; // whether the costs at $0.00 are listed too
+  // Where a table with boxes does not fit, each row is one line that opens when it is pressed.
+  const narrow = matchMedia('(max-width:1080px)'); narrow.addEventListener('change', render);
 
   // Predictions: what a usual month costs, and what happens once.
   // The usual amount of a half is the one most of the unfinished months have. Changing it keeps the exceptions.
@@ -5543,9 +5566,18 @@ window.Settings = (() => {
   let adding = ''; // the row or one-time payment that is getting another month
   function draw(c) {
     const ideal = mode === 'budget', key = ideal ? 'ideal' : 'amount', lines = c.spend.filter(l => l.id && l.id !== 'one-time' && (ideal || !l.loans)), termed = !ideal && [...c.terms.funds, ...c.terms.loans];
-    const cell = (l, p) => { const u = usual(l, p); return `<td><input id="b-typ-${esc(l.id)}-${p}" data-typ="${esc(l.id)}" data-p="${p}" inputmode="decimal" autocomplete="off" aria-label="${esc(l.name)}, usual ${HALF[p]}" value="${u.v.toFixed(2)}"></td>`; };
-    const row = l => { const a = usual(l, 0), b = usual(l, 1), odd = [...new Set([...a.other, ...b.other])].sort((x, y) => x - y); return `<tr><th scope="row">${esc(l.name)}${odd.length ? `<small>Different in ${odd.map(i => MON[i].slice(0, 3)).join(', ')}</small><button type="button" class="b-link b-copy" id="b-all-${esc(l.id)}" data-all="${esc(l.id)}" aria-label="Use the usual ${esc(l.name)} in every unfinished month">Use in every month</button>` : ''}</th>${l.kind === 'spend' ? `<td>${often(l)}</td>` : ''}${cell(l, 0)}${cell(l, 1)}<td>${money(a.v + b.v)}</td></tr>`; };
-    const sum = p => add(monthly.map(l => usual(l, p).v)), table = (rows, foot) => `<table class="b-table b-edit b-typ${foot ? ' b-often' : ''}"><thead><tr><th>Attributes</th>${foot ? '<th>How often</th>' : ''}<th>First half</th><th>Second half</th><th>Usual month</th></tr></thead><tbody>${rows.map(row).join('')}</tbody>${foot}</table>`;
+    const odd = l => [...new Set([0, 1].flatMap(p => usual(l, p).other))].sort((x, y) => x - y), month = l => add([0, 1].map(p => usual(l, p).v)), sum = p => add(monthly.map(l => usual(l, p).v));
+    const box = (l, p) => `<input id="b-typ-${esc(l.id)}-${p}" data-typ="${esc(l.id)}" data-p="${p}" inputmode="decimal" autocomplete="off" aria-label="${esc(l.name)}, usual ${HALF[p]}" value="${usual(l, p).v.toFixed(2)}">`;
+    const differs = l => { const at = odd(l); return at.length ? `<small>Different in ${at.map(i => MON[i].slice(0, 3)).join(', ')}</small><button type="button" class="b-link b-copy" id="b-all-${esc(l.id)}" data-all="${esc(l.id)}" aria-label="Use the usual ${esc(l.name)} in every unfinished month">Use in every month</button>` : ''; };
+    const line = l => folded('cost-' + esc(l.id), esc(l.name), `<div>${l.kind === 'spend' ? `<label>How often${often(l)}</label>` : ''}<label>First half${box(l, 0)}</label><label>Second half${box(l, 1)}</label></div>${differs(l)}`, 'b-cost', money(month(l)));
+    const row = l => `<tr><th scope="row">${esc(l.name)}${differs(l)}</th>${l.kind === 'spend' ? `<td>${often(l)}</td>` : ''}<td>${box(l, 0)}</td><td>${box(l, 1)}</td><td>${money(month(l))}</td></tr>`;
+    // The costs of a usual month, or the income. Costs that are $0.00 in every month wait behind a button, unless there is nothing else to show.
+    function table(rows, costs) {
+      const none = costs ? rows.filter(l => !month(l) && !odd(l).length) : [], n = none.length < rows.length ? none.length : 0, list = n && !zeros ? rows.filter(l => !none.includes(l)) : rows;
+      const more = n ? `<button type="button" class="b-link" id="b-zeros" data-zeros aria-expanded="${zeros}">${zeros ? 'Hide' : 'Show'} ${n} at $0.00</button>` : '', all = money(sum(0) + sum(1));
+      if (narrow.matches) return list.map(line).join('') + more + (costs ? `<div class="b-usual"><b>Usual month<small>${money(sum(0))} first half, ${money(sum(1))} second half</small></b><strong>${all}</strong></div>` : '');
+      return `<table class="b-table b-edit b-typ${costs ? ' b-often' : ''}"><thead><tr><th>Attributes</th>${costs ? '<th>How often</th>' : ''}<th>First half</th><th>Second half</th><th>Usual month</th></tr></thead><tbody>${list.map(row).join('')}${more && `<tr class="b-more"><th colspan="5">${more}</th></tr>`}</tbody>${costs ? `<tfoot><tr><th scope="row">Total</th><td></td><td>${money(sum(0))}</td><td>${money(sum(1))}</td><td>${all}</td></tr></tfoot>` : ''}</table>`;
+    }
     const n = c.state.filter(x => x !== 'done').length, monthly = lines.filter(l => !some(l)), often = l => `<select id="b-often-${esc(l.id)}" data-often="${esc(l.id)}" aria-label="How often ${esc(l.name)} is paid"><option value="monthly">Every month</option><option value="some" ${some(l) ? 'selected' : ''}>Certain months</option></select>`;
     const shut = h => !!st.settings.closed?.[h >> 1];
     // Costs of certain months: a row's unfinished amounts and one-time payments, each with its months. A one-time payment in several months has the same name.
@@ -5560,18 +5592,18 @@ window.Settings = (() => {
         <td>${x.auto ? halfName(x.half) : `<select id="${at ? at + '-half' : `b-oh-${esc(x.id)}`}" ${who} data-k="half" aria-label="When ${name} happens">${g.line ? when(x.half, h => g.line.own[mode][h]) : halfOptions(x.half)}</select>`}</td>
         <td>${x.auto ? money(x.amount) : `<input id="${at ? at + '-amt' : `b-oa-${esc(x.id)}`}" ${who} data-k="${g.line ? 'amount' : key}" inputmode="decimal" autocomplete="off" aria-label="Amount of ${name}" value="${cents(x.amount).toFixed(2)}">`}</td>
         ${ideal ? '' : `<td>${g.line ? (real ? `${money(real)} recorded` : '') : x.auto ? '' : `<label class="tick"><input type="checkbox" id="b-od-${esc(x.id)}" data-one="${esc(x.id)}" data-k="done" ${x.done ? 'checked' : ''}> Happened</label>`}</td>`}
-        <td>${x.auto ? go('income', 'Change') : `<button type="button" class="b-x" id="${at ? at : 'b-ox-' + esc(x.id)}-del" ${g.line ? `data-wdel="${esc(g.id)}" data-h="${x.half}"` : `data-delone="${esc(x.id)}"`} aria-label="Remove ${name}">×</button>`}</td></tr>`; };
+        <td>${x.auto ? go('income/taxes', 'Change') : `<button type="button" class="b-x" id="${at ? at : 'b-ox-' + esc(x.id)}-del" ${g.line ? `data-wdel="${esc(g.id)}" data-h="${x.half}"` : `data-delone="${esc(x.id)}"`} aria-label="Remove ${name}">×</button>`}</td></tr>`; };
     // The line that adds a month. Nothing is saved before Add is pressed. It suggests the amount of the last month, and the same half of the next free one.
     const add1 = g => { const last = g.list.at(-1), free = H24.filter(h => !shut(h) && !(g.line ? g.line.own[mode][h] : g.list.some(x => x.half === h))), h = free.find(h => h > (last?.half ?? 2 * ui.month) && h % 2 === (last?.half ?? 0) % 2) ?? free[0];
       return `<tr class="b-again b-adding"><th scope="row">${g.list.length ? `<span class="b-sr">${esc(g.name)}</span>` : title(g, true)}</th><td><select id="b-new-half" aria-label="Month for ${esc(g.name)}">${free.map(k => `<option value="${k}" ${k === h ? 'selected' : ''}>${halfName(k)}</option>`).join('')}</select></td><td><input id="b-new-amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount for ${esc(g.name)}" value="${last ? cents(last.amount).toFixed(2) : ''}"></td><td class="b-do"${ideal ? '' : ' colspan="2"'}><button type="button" class="b-main main" id="b-new-add" data-addmonth="${esc(g.id)}">Add</button>${g.list.length ? '<button type="button" class="b-link" id="b-new-no" data-more="">Cancel</button>' : ''}</td></tr>`; };
     const empty = groups.find(g => !g.list.length), open = groups.some(g => g.id === adding) ? adding : empty?.id; // one line at a time
     return head('Predictions', seg('Which amounts', 'mode', mode, [['plan', 'Predicted Costs'], ['budget', 'Ideal Costs']]))
       + `<p class="b-lead">${ideal ? 'What you would like to spend. The Budget compares your costs with these amounts.' : 'What you expect to spend and receive.'} Finished months do not change.</p>`
-      + card(ideal ? 'Ideal Costs' : 'Cost Prediction', `<p>What a usual month costs, used in ${n === 12 ? 'every month' : `the ${n} unfinished months`}. To change only one month, open it in the Budget.</p>${table(monthly, `<tfoot><tr><th scope="row">Total</th><td></td><td>${money(sum(0))}</td><td>${money(sum(1))}</td><td>${money(sum(0) + sum(1))}</td></tr></tfoot>`)}`)
-      + card('Only in certain months', `<p>Costs that do not come every month. Money returned to you is negative.</p>${groups.length ? `<table class="b-table b-edit b-ones"><thead><tr><th>Payment</th><th>When</th><th>Amount</th>${ideal ? '' : '<th>Status</th>'}<th><span class="b-sr">Remove</span></th></tr></thead><tbody>${groups.map(g => g.list.map((x, i) => one(g, x, i)).join('') + (g.id === open || !g.list.length ? add1(g) : '')).join('')}</tbody><tfoot><tr><th scope="row">Total</th><td></td><td>${money(add(groups.flatMap(g => g.list.map(x => x.amount))))}</td>${ideal ? '' : '<td></td>'}<td></td></tr></tfoot></table>` : ''}
+      + card(ideal ? 'Ideal Costs' : 'Cost Prediction', `<p>What a usual month costs, used in ${n === 12 ? 'every month' : `the ${n} unfinished months`}. To change only one month, open it in the Budget.</p><div id="b-costs">${table(monthly, true)}</div>`)
+      + folded('once', 'Only in certain months', `<p>Costs that do not come every month. Money returned to you is negative.</p>${groups.length ? `<table class="b-table b-edit b-ones"><thead><tr><th>Payment</th><th>When</th><th>Amount</th>${ideal ? '' : '<th>Status</th>'}<th><span class="b-sr">Remove</span></th></tr></thead><tbody>${groups.map(g => g.list.map((x, i) => one(g, x, i)).join('') + (g.id === open || !g.list.length ? add1(g) : '')).join('')}</tbody><tfoot><tr><th scope="row">Total</th><td></td><td>${money(add(groups.flatMap(g => g.list.map(x => x.amount))))}</td>${ideal ? '' : '<td></td>'}<td></td></tr></tfoot></table>` : ''}
         <form id="b-addone"><h3>Add another payment</h3><div><label for="b-one-name">Name<input id="b-one-name" required maxlength="60" autocomplete="off"></label><label for="b-one-amt">Amount<input id="b-one-amt" required inputmode="decimal" autocomplete="off" placeholder="0.00"></label><label for="b-one-dir">Type<select id="b-one-dir"><option value="1">Payment</option><option value="-1">Money returned to me</option></select></label><label for="b-one-half">When<select id="b-one-half">${halfOptions(2 * App.openMonth())}</select></label><label for="b-one-line">Counts in<select id="b-one-line">${c.spend.filter(l => l.id).map(l => `<option value="${esc(l.id)}" ${l.id === 'one-time' ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label></div><button>Add payment</button></form>`)
-      + (termed.length ? card('Loans and interest', `<p>Added to this page for you.</p><table class="b-table"><thead><tr><th>Name</th><th>Counts in</th><th>Still predicted this budget year</th></tr></thead><tbody>${termed.map(({ term: t, rows }) => `<tr><th scope="row">${esc(t.name)}</th><td>${esc(c.rows.find(r => t.kind === 'loan' ? r.id === t.line : r.extra)?.name ?? '')}</td><td>${about(add(rows.filter(r => r.state === 'open' && r.half >= 0 && r.half < 24).map(r => r.amount)), 'all')}</td></tr>`).join('')}</tbody></table>${go('terms', 'Open Loans and interest')}`) : '')
-      + card('Income and deductions', table(ideal ? c.income.filter(l => !l.extra) : [...c.income, ...c.deduct], ''))
+      + (termed.length ? folded('terms', 'Loans and interest', `<p>Added to this page for you.</p><table class="b-table"><thead><tr><th>Name</th><th>Counts in</th><th>Still predicted this budget year</th></tr></thead><tbody>${termed.map(({ term: t, rows }) => `<tr><th scope="row">${esc(t.name)}</th><td>${esc(c.rows.find(r => t.kind === 'loan' ? r.id === t.line : r.extra)?.name ?? '')}</td><td>${about(add(rows.filter(r => r.state === 'open' && r.half >= 0 && r.half < 24).map(r => r.amount)), 'all')}</td></tr>`).join('')}</tbody></table>${go('terms', 'Open Loans and interest')}`) : '')
+      + folded('income', 'Income and deductions', table(ideal ? c.income.filter(l => !l.extra) : [...c.income, ...c.deduct]))
       + go('settings/categories', 'Add, rename or remove categories');
   }
 
@@ -5613,6 +5645,7 @@ window.Settings = (() => {
       form.reset(); return saveSettings({ oneTime: [...(st.settings.oneTime || []), x] }, `${name} added to ${halfName(x.half)}.`);
     },
     click(t) {
+      if ('zeros' in t.dataset) { zeros = !zeros; return render(); }
       if (t.dataset.mode) return App.turn(() => { adding = ''; mode = t.dataset.mode; render(); });
       if (t.dataset.more !== undefined) { adding = t.dataset.more; render(); document.getElementById(adding ? 'b-new-half' : '')?.focus(); return; }
       if (t.dataset.wdel) {
@@ -5634,7 +5667,8 @@ window.Settings = (() => {
         return saveLine(l.id, { [mode + '24']: own.map((x, k) => st.settings.closed?.[k >> 1] ? x : u[k % 2].v) }, `${l.name} is now the same in every unfinished month.`, { [mode + '24']: own });
       }
     },
-    enter: p => { if (p) { adding = ''; mode = p; } },
+    // plan or budget: which amounts; once: the predicted costs of certain months, opened
+    enter(p) { if (!p) { zeros = false; return; } adding = ''; mode = p === 'budget' ? p : 'plan'; if (p === 'once') unfolded.add('predictions-once'); },
     place: { spot: () => [mode === 'budget' ? 1 : 0], get: () => ({ mode }), set: p => { adding = ''; mode = p.mode; } }
   });
 }
@@ -5642,7 +5676,7 @@ window.Settings = (() => {
 <script>
 /* Savings: what the year is expected to leave, and trying other amounts. */
 {
-  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { card, tiles, head, notes, how } = Budget.draw;
+  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { folded, tiles, head, how } = Budget.draw;
 
   function draw(c) {
     const s = st.settings, v = Budget.savings(c, s), base = Budget.savings(c, s, {}), tries = s.savTry || {}, tried = Object.values(tries).some(x => x != null), y = calYear(11);
@@ -5658,14 +5692,13 @@ window.Settings = (() => {
     return head('Savings') + `<p class="b-lead">Money set aside for healthcare, car maintenance, investments and taxes is not counted.</p>`
       + tiles([['Predicted savings', money(v.savings), `at the end of ${MON[11]} ${y}`], ['Change over the year', money(v.change), `from ${money(v.start)} on ${MON[0]} 1`], ['Reserved Funds', money(v.aside), 'healthcare, car and investments'],
         tried ? ['Without your changes', money(base.savings), v.savings === base.savings ? 'the same as now' : `${money(Math.abs(v.savings - base.savings))} ${v.savings < base.savings ? 'more' : 'less'} than now`] : ['Savings and reserved', money(v.total), 'both together']])
-      + `<div class="b-cols">${card('Year Totals', `<table class="b-table"><tbody>
+      + `<div class="b-cols">${folded('totals', 'Year Totals', `<table class="b-table"><tbody>
         ${Settings.box('savStart')}${Settings.box('savReserved')}
         ${line('Stipend', v.main, '', all(c.income.filter(l => !l.extra)))}${line('Added Funding', v.extra, 'Interest, gifts and similar money.', all(c.income.filter(l => l.extra)))}${line('Spending', -v.spend, `Includes ${money(Math.max(0, c.tax.due))} for April taxes and any refunds.`, all(c.spend))}${line('Deductions and tax withheld', -v.deduct, '', all(c.deduct))}${line('Reserved Funds at the end of ' + MON[11], -v.aside, 'Healthcare, car and investments.')}</tbody>
-        <tfoot><tr><th scope="row">Predicted savings</th><td>${about(v.savings, how.upTo(c, 23))}</td></tr></tfoot></table>`, 'b-tax')}
-      ${card('Savings at the end of each month', `<table class="b-table"><thead><tr><th>Month</th><th class="b-barcell"><span class="b-sr">Bar</span></th><th>Reserved</th><th>Savings</th></tr></thead><tbody>${v.months.map((m, i) => `<tr><th scope="row">${MON[i]}</th><td class="b-barcell"><div class="b-bar${c.state[i] === 'done' ? '' : ' est'}"><i style="width:${Math.max(0, m.savings) / top * 100}%"></i></div></td><td class="b-dim">${money(m.aside)}</td><td>${about(m.savings, how.upTo(c, 2 * i + 1))}</td></tr>`).join('')}</tbody></table><div class="b-legend"><span><i class="b-act"></i>Finished month</span><span><i class="b-est"></i>Predicted</span></div>`)}</div>`
-      + (n ? card('Sandbox Testing', `<p>Try another monthly amount and see your savings change. Your budget will stay the same.</p>
-        ${table('Income', c.income)}${table('Spending', spend)}${table('Money to set aside', c.spend.filter(Budget.isReserve))}${tried ? '<button type="button" class="b-reset" data-act="untry">Clear all changes</button>' : ''}`) : '')
-      + notes(s.savNotes, 'How this compares with your spreadsheet');
+        <tfoot><tr><th scope="row">Predicted savings</th><td>${about(v.savings, how.upTo(c, 23))}</td></tr></tfoot></table>`, 'b-card b-tax')}
+      ${folded('months', 'Savings at the end of each month', `<table class="b-table"><thead><tr><th>Month</th><th class="b-barcell"><span class="b-sr">Bar</span></th><th>Reserved</th><th>Savings</th></tr></thead><tbody>${v.months.map((m, i) => `<tr><th scope="row">${MON[i]}</th><td class="b-barcell"><div class="b-bar${c.state[i] === 'done' ? '' : ' est'}"><i style="width:${Math.max(0, m.savings) / top * 100}%"></i></div></td><td class="b-dim">${money(m.aside)}</td><td>${about(m.savings, how.upTo(c, 2 * i + 1))}</td></tr>`).join('')}</tbody></table><div class="b-legend"><span><i class="b-act"></i>Finished month</span><span><i class="b-est"></i>Predicted</span></div>`)}</div>`
+      + (n ? folded('sandbox', 'Sandbox Testing', `<p>Try another monthly amount and see your savings change. Your budget will stay the same.</p>
+        ${table('Income', c.income)}${table('Spending', spend)}${table('Money to set aside', c.spend.filter(Budget.isReserve))}${tried ? '<button type="button" class="b-reset" data-act="untry">Clear all changes</button>' : ''}`) : '');
   }
 
   Budget.page('savings', 'Savings', {
@@ -5684,22 +5717,13 @@ window.Settings = (() => {
 }
 </script>
 <script>
-/* Banks: the accounts (ledger.js), the month-end check (months.js) and the bills to pay. */
+/* Banks: the accounts (ledger.js) and the month-end check (months.js). */
 {
-  const { MON } = App.year, { esc, money, total: add } = App, { st, ui } = Budget, { card, seg, halfName, partly } = Budget.draw;
-  const PARTS = { accounts: Ledger, months: BankMonths };
+  const { ui } = Budget, { seg } = Budget.draw, PARTS = { accounts: Ledger, months: BankMonths }, open = part => { ui.banks = PARTS[part] ? part : 'accounts'; };
 
-  function draw(c) {
-    const now = Math.min(11, Math.max(0, App.year.index(App.today()))), h = 2 * now + 1, due = c.bank.bills.filter(b => b.half <= h), rest = c.bank.bills.filter(b => b.half > h), adj = c.adjust.flatMap(l => l.h.expect.slice(0, h + 1));
-    const cardName = id => st.cards[id]?.name || 'Card';
-    const bill = b => `<tr><th scope="row">${esc(cardName(b.cardId))}<small>${b.old ? `Balance from before ${MON[0]}` : `Due in ${esc(halfName(b.half))}`}${partly(b)}</small><button type="button" class="b-link" id="b-part-${esc(b.key.replace('|', '-'))}" data-paypart="${esc(b.key)}" aria-label="Pay part of ${esc(cardName(b.cardId))}, ${money(b.amount)}">Pay part</button></th><td>${money(b.amount)}</td><td><button type="button" id="b-pay-${esc(b.key.replace('|', '-'))}" data-pay="${esc(b.key)}" aria-label="Mark ${esc(cardName(b.cardId))} ${money(b.amount)} paid">Mark paid</button></td></tr>`;
-    const n = due.length + rest.length;
-    const parts = seg('Part of Banks', 'bank', ui.banks, [['accounts', 'Accounts'], ['months', 'Month-end check'], ['bills', n ? `Bills to pay (${n})` : 'Bills to pay']]);
-    if (ui.banks === 'accounts') return parts;
-    return parts + `<h1>${ui.banks === 'months' ? 'Month-end check' : 'Bills to pay'}</h1>`
-      + `<p class="b-lead">${{ months: 'Your balances are calculated from what comes in and goes out. Typing a real one is optional.', bills: 'Mark a bill paid, or pay part of it, once the money has left your bank.' }[ui.banks]}</p>`
-      + (ui.banks === 'months' ? '<div id="b-months"></div>' // drawn by months.js
-      : `${card('Currently Not Paid', `<p class="b-dim">Due by the end of ${MON[now]}.</p>${due.length || add(adj) ? `<table class="b-table"><tbody>${due.map(bill).join('')}${add(adj) ? `<tr><th scope="row">Other Not Paid<small>Change it in the month, under Income and deductions.</small></th><td>${money(add(adj))}</td><td></td></tr>` : ''}</tbody></table>` : '<p class="b-dim">No unpaid bills.</p>'}${rest.length ? `<h3>Later bills</h3><table class="b-table"><tbody>${rest.map(bill).join('')}</tbody></table>` : ''}`)}`);
+  function draw() {
+    const parts = seg('Part of Banks', 'bank', ui.banks, [['accounts', 'Accounts'], ['months', 'Month-end check']]);
+    return ui.banks === 'accounts' ? parts : parts + '<h1>Month-end check</h1><p class="b-lead">Your balances are calculated from what comes in and goes out. Typing a real one is optional.</p><div id="b-months" class="b-stack"></div>'; // drawn by months.js
   }
 
   Budget.page('banks', 'Banks', {
@@ -5710,8 +5734,9 @@ window.Settings = (() => {
       if (!t.dataset.bank || (t.dataset.bank === 'accounts' && Ledger.choose())) return; // on a phone
       App.turn(() => { ui.banks = t.dataset.bank; Budget.render(); });
     },
-    enter: p => { ui.banks = ['bills', 'months'].includes(p) ? p : 'accounts'; if (!p) Ledger.all(); },
-    place: { spot: () => [['accounts', 'months', 'bills'].indexOf(ui.banks), ...PARTS[ui.banks]?.place.spot() ?? []], get: () => ({ part: ui.banks, ...PARTS[ui.banks]?.place.get() }), set: p => { ui.banks = p.part; PARTS[ui.banks]?.place.set(p); } }
+    enter(p) { open(p); if (!p) Ledger.all(); },
+    when: () => PARTS[ui.banks].place.when(),
+    place: { spot: () => [Object.keys(PARTS).indexOf(ui.banks), ...PARTS[ui.banks].place.spot()], get: () => ({ part: ui.banks, ...PARTS[ui.banks].place.get() }), set(p) { open(p.part); PARTS[ui.banks].place.set(p); } }
   });
 }
 </script>
@@ -5719,24 +5744,24 @@ window.Settings = (() => {
 /* Income and taxes, and Healthcare. */
 {
   const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, H24 } = Budget;
-  const { card, tiles, head, span, nice, aprilTile, how, halfName } = Budget.draw;
+  const { folded, tiles, head, span, nice, aprilTile, how, halfName } = Budget.draw;
 
   function healthcare(c) {
     const h = c.spend.find(r => r.id === 'healthcare');
     const b = h ? add(h.budget) : 0, a = h ? add(h.actual) : 0, e = h ? add(h.expect) : 0;
     return head('Healthcare') + `<p class="b-lead">${span()}.</p>`
       + tiles([['Spent', money(a), 'recorded this budget year'], ['Ideal', money(b), 'for the year'], [b >= a ? 'Left in the budget' : 'Over budget', money(Math.abs(b - a)), 'ideal minus spent'], ['Still predicted', money(Math.max(0, cents(e - a))), 'from your monthly expenses']])
-      + `<div class="b-cols">${card('Healthcare purchases', c.health.length ? `<table class="b-table"><thead><tr><th>Purchase</th><th>Amount</th></tr></thead><tbody>${[...c.health].sort((p, q) => q.date.localeCompare(p.date)).map(p => `<tr><th scope="row">${esc(p.item)}<small>${esc(nice(p.date))}</small></th><td>${money(p.amount)}</td></tr>`).join('')}</tbody></table>` : '<p class="b-dim">No healthcare purchases recorded.</p>')}
-      ${h ? card('Healthcare by month', `<p>Healthcare money comes from your predicted monthly expenses.</p><table class="b-table"><thead><tr><th>Month</th><th>First half</th><th>Second half</th><th>Ideal</th></tr></thead><tbody>${MON.map((m, i) => `<tr><th scope="row"><button type="button" class="b-link" id="b-he-${i}" data-month="${i}">${m}</button></th>${[2 * i, 2 * i + 1].map(k => `<td>${Guide.amount(h.h.expect[k], `row|${h.id}|${k}|${k}`, `${h.name}, ${halfName(k)}`, '', how.row(h, k))}</td>`).join('')}<td>${money(h.budget[i] || 0)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th>${[0, 1].map(p => { const n = l => add(l.filter((_, k) => k % 2 === p)); return `<td>${about(n(h.h.expect), App.guess(n(h.h.expect), n(h.h.actual)))}</td>`; }).join('')}<td>${money(b)}</td></tr></tfoot></table><p class="b-dim b-small">~ is a prediction.</p><button type="button" id="b-topred" data-act="predict">Change predicted healthcare</button>`) : ''}</div>`;
+      + `<div class="b-cols">${folded('purchases', 'Healthcare purchases', c.health.length ? `<table class="b-table"><thead><tr><th>Purchase</th><th>Amount</th></tr></thead><tbody>${[...c.health].sort((p, q) => q.date.localeCompare(p.date)).map(p => `<tr><th scope="row">${esc(p.item)}<small>${esc(nice(p.date))}</small></th><td>${money(p.amount)}</td></tr>`).join('')}</tbody></table>` : '<p class="b-dim">No healthcare purchases recorded.</p>')}
+      ${h ? folded('months', 'Healthcare by month', `<p>Healthcare money comes from your predicted monthly expenses.</p><table class="b-table"><thead><tr><th>Month</th><th>First half</th><th>Second half</th><th>Ideal</th></tr></thead><tbody>${MON.map((m, i) => `<tr><th scope="row"><button type="button" class="b-link" id="b-he-${i}" data-month="${i}">${m}</button></th>${[2 * i, 2 * i + 1].map(k => `<td>${Guide.amount(h.h.expect[k], `row|${h.id}|${k}|${k}`, `${h.name}, ${halfName(k)}`, '', how.row(h, k))}</td>`).join('')}<td>${money(h.budget[i] || 0)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th>${[0, 1].map(p => { const n = l => add(l.filter((_, k) => k % 2 === p)); return `<td>${about(n(h.h.expect), App.guess(n(h.h.expect), n(h.h.actual)))}</td>`; }).join('')}<td>${money(b)}</td></tr></tfoot></table><p class="b-dim b-small">~ is a prediction.</p><button type="button" id="b-topred" data-act="predict">Change predicted healthcare</button>`) : ''}</div>`;
   }
 
   function taxCard(c) {
     const t = c.tax, s = st.settings, T = Budget.taxYear(App.base(s)), y = T.year;
-    return card('April taxes', `<p>${t.due >= 0 ? `<strong>${money(t.due)}</strong> to pay in April ${y + 1}.` : `<strong>${money(-t.due)}</strong> more withheld than your April amount, so nothing to pay.`}</p>
+    return folded('taxes', 'April taxes', `<p>${t.due >= 0 ? `<strong>${money(t.due)}</strong> to pay in April ${y + 1}.` : `<strong>${money(-t.due)}</strong> more withheld than your April amount, so nothing to pay.`}</p>
       <table class="b-table"><tbody>
       ${Settings.box('taxAmount')}${Settings.box('taxBefore')}
       ${T.count ? `<tr><th scope="row">Taken from your salary, ${T.count > 1 ? `${MON[0]} to ` : ''}December ${y}<small>Later paychecks count toward April ${y + 2}.</small></th><td>${money(-t.withheld)}</td></tr>` : ''}</tbody>
-      <tfoot><tr><th scope="row">${t.due >= 0 ? 'Left to pay in April' : 'Withheld above your amount'}</th><td>${money(Math.abs(t.due))}</td></tr></tfoot></table>`, 'b-tax');
+      <tfoot><tr><th scope="row">${t.due >= 0 ? 'Left to pay in April' : 'Withheld above your amount'}</th><td>${money(Math.abs(t.due))}</td></tr></tfoot></table>`, 'b-card b-tax');
   }
 
   function income(c) {
@@ -5744,7 +5769,7 @@ window.Settings = (() => {
     const cell = (l, h) => `<td>${Guide.amount(l.h.expect[h], `row|${l.id}|${h}|${h}`, `${l.name}, ${halfName(h)}`, '', how.row(l, h))}</td>`;
     return head('Income and taxes') + `<p class="b-lead">${span()}.</p>`
       + tiles([['Stipend', money(add(main)), 'for the year', 'income|0|0|23'], ['Additional income', money(add(extra)), 'interest, gifts and similar', 'income|1|0|23'], ['Taxes Paid', money(tax ? add(tax.expect) : 0), 'withheld, with predictions', tax && 'row|tax|0|23'], aprilTile(c)])
-      + `<div class="b-cols b-wide2">${taxCard(c)}${card('By half', `<div class="b-scroll"><table class="b-table b-byhalf"><thead><tr><th>Month</th><th>Half</th>${all.map(l => `<th>${esc(l.name)}</th>`).join('')}</tr></thead><tbody>${H24.map(h => `<tr>${h % 2 ? '' : `<th scope="rowgroup" rowspan="2"><button type="button" class="b-link" id="b-in-${h}" data-month="${h >> 1}">${MON[h >> 1].slice(0, 3)}<span class="wide">${MON[h >> 1].slice(3)}</span></button></th>`}<td class="b-start">${h % 2 ? '<span class="wide">Second</span><span class="slim">2nd</span>' : '<span class="wide">First</span><span class="slim">1st</span>'}</td>${all.map(l => cell(l, h)).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th><td></td>${all.map(l => `<td>${Guide.amount(add(l.expect), `row|${l.id}|0|23`, l.name, '', how.row(l, 0, 23))}</td>`).join('')}</tr></tfoot></table></div><p class="b-dim">~ is a prediction. Open a month to change them.</p>`)}</div>`;
+      + `<div class="b-cols b-wide2">${taxCard(c)}${folded('halves', 'By half', `<div class="b-scroll"><table class="b-table b-byhalf"><thead><tr><th>Month</th><th>Half</th>${all.map(l => `<th>${esc(l.name)}</th>`).join('')}</tr></thead><tbody>${H24.map(h => `<tr>${h % 2 ? '' : `<th scope="rowgroup" rowspan="2"><button type="button" class="b-link" id="b-in-${h}" data-month="${h >> 1}">${MON[h >> 1].slice(0, 3)}<span class="wide">${MON[h >> 1].slice(3)}</span></button></th>`}<td class="b-start">${h % 2 ? '<span class="wide">Second</span><span class="slim">2nd</span>' : '<span class="wide">First</span><span class="slim">1st</span>'}</td>${all.map(l => cell(l, h)).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th><td></td>${all.map(l => `<td>${Guide.amount(add(l.expect), `row|${l.id}|0|23`, l.name, '', how.row(l, 0, 23))}</td>`).join('')}</tr></tfoot></table></div><p class="b-dim">~ is a prediction. Open a month to change them.</p>`)}</div>`;
   }
 
   Budget.page('income', 'Income and taxes', {
@@ -6304,7 +6329,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-557dab";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-82471e";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
