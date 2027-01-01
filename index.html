@@ -12,6 +12,21 @@
 <link rel="icon" href="icon.png">
 <title>My budget</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Dark Mode or Light Mode, chosen in Settings and kept in this browser; "" is Device Mode. It is here so that the page has its colors before anything is drawn. */
+window.Mode = (() => {
+  let mode = "";
+  function use(chosen) {
+    mode = ["dark", "light"].includes(chosen) ? chosen : "";
+    if (mode) document.documentElement.dataset.theme = mode; else delete document.documentElement.dataset.theme;
+    // the strip behind the iPhone's clock has one color for a light device and one for a dark one
+    for (const m of document.querySelectorAll("meta[name=theme-color]")) { const own = m.dataset.own ??= m.media; m.media = !mode ? own : own.includes(mode) ? "all" : "not all"; }
+  }
+  function choose(chosen) { use(chosen); try { if (mode) localStorage.setItem("mode", mode); else localStorage.removeItem("mode"); } catch { /* it holds until the app is closed */ } }
+  try { use(localStorage.getItem("mode")); } catch { /* Device Mode */ }
+  return {choose, get now() { return mode; }};
+})();
+</script>
 <style>
 /* Dashboard design. --bg is the page, --card a panel on it. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#10151f);--card:light-dark(#fff,#182030);--ink:light-dark(#16202e,#e6ebf4);--soft:light-dark(#56637a,#9ba8bf);--line:light-dark(#dde3ec,#2a3446);--edge:light-dark(#b9c4d6,#46536b);--wash:light-dark(#edf1f6,#253046);--track:var(--wash);--pick:light-dark(#e4ebfb,#22335c);--blue:light-dark(#2456c9,#8fb0ff);--pred:light-dark(#6d3fc0,#c3a8ff);--predbar:light-dark(#cbb6f0,#5d4796);--band:light-dark(#2456c9,#2f55b5);--onblue:light-dark(#fff,#0e1626);--bad:light-dark(#a8480a,#ffad75);--over:var(--bad);--dup:light-dark(#c0182b,#ff939c);--head:"Space Grotesk",Inter,sans-serif}
@@ -5291,7 +5306,7 @@ window.Fixes = (() => {
    Opened with App.go("settings", id). */
 window.Settings = (() => {
   const {$, esc, money, cent, cards, accounts, accountName} = App, {MON} = App.year;
-  const GROUPS = {Budget: ["categories", "dues"], Accounts: ["cards", "banks"], Year: ["years", "start"], App: ["changes", "copy"]}, PARTS = {};
+  const GROUPS = {Budget: ["categories", "dues"], Accounts: ["cards", "banks"], Year: ["years", "start"], App: ["mode", "changes", "copy"]}, PARTS = {};
   let open = "", asked = ""; // open: the part on screen. asked: the one that was opened, "" for only the list
   const of = g => GROUPS[g].map(id => PARTS[id]).filter(p => p && (p.when?.() ?? true)), all = () => Object.keys(GROUPS).flatMap(of), wide = matchMedia("(min-width:900px)");
   function part(id, name, how) { PARTS[id] = {id, name, ...how}; }
@@ -5364,6 +5379,13 @@ window.Settings = (() => {
     html: c => card("Start of the year", "", `<table class="b-table"><tbody>${box("savStart", "s")}${box("savReserved", "s")}</tbody></table>`, "b-tax")
       + card("April taxes", c.tax.due >= 0 ? `${money(c.tax.due)} to pay in April.` : `${money(-c.tax.due)} more withheld than your April amount, so nothing to pay.`, `<table class="b-table"><tbody>${box("taxAmount", "s")}${box("taxBefore", "s")}</tbody></table>`, "b-tax"),
     change: typed
+  });
+
+  const MODES = {device: "Device Mode", dark: "Dark Mode", light: "Light Mode"}, mode = () => Mode.now || "device"; // Mode: in index.html
+  part("mode", "Appearance", {
+    about: () => MODES[mode()],
+    html: () => card("Appearance", "Device Mode follows this device's own setting. Each device keeps its own choice.", `<ul class="s-rows" role="radiogroup" aria-label="Appearance">${Object.entries(MODES).map(([id, name]) => `<li role="none"><label class="tick"><input type="radio" name="s-mode" id="s-mode-${id}" value="${id}"${id === mode() ? " checked" : ""}> ${name}</label></li>`).join("")}</ul>`),
+    change(t) { Mode.choose(t.value); Budget.render(); }
   });
   return {part, box, typed, get open() { return App.section === "settings" ? open : ""; }};
 })();
@@ -6329,7 +6351,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-82471e";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-d19683";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
