@@ -324,7 +324,7 @@ button:disabled{opacity:.45;cursor:default}
 .gd-rows b{font-weight:500}.gd-rows small{display:block;font-size:13px;color:var(--soft)}.gd-rows strong{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}.gd-rows em{font-style:normal;font-size:13px;color:var(--blue);text-align:end}.gd-rows em i{font-style:normal;font-size:20px;line-height:1}
 .gd-rows .gd-group{display:flex;justify-content:space-between;padding:14px 62px 6px 0;font-size:14px}.gd-group :is(b,strong){font-weight:600}
 .gd-steps{list-style:none;margin:0;padding:0;font-size:14px}.gd-steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}.gd-steps li:first-child{border-top:0}
-.gd-steps li>i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 13px/1 Inter,sans-serif;background:var(--wash);color:var(--soft)}.gd-steps .gd-ok>i{background:light-dark(#1c6b3c,#7fd6a2);color:var(--card)}.gd-steps .gd-todo>i{background:var(--over,light-dark(#a8480a,#ffb27d));color:var(--card)}
+.gd-title{display:flex;align-items:center;gap:10px}:is(.gd-steps li,.gd-title)>i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 13px/1 Inter,sans-serif;background:var(--wash);color:var(--soft)}.gd-steps .gd-ok>i{background:light-dark(#1c6b3c,#7fd6a2);color:var(--card)}:is(.gd-steps .gd-todo,.gd-title)>i{background:var(--over,light-dark(#a8480a,#ffb27d));color:var(--card)}
 .gd-steps b{font-weight:600}.gd-steps p{color:var(--soft);margin:2px 0 0}.gd-steps .gd-todo p{color:var(--ink)}
 .gd-links{display:flex;flex-wrap:wrap;gap:0 16px}.gd-links button{padding:0;min-height:36px;font-size:14px;text-align:start}.gd-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media(pointer:coarse){.gd-links button{min-height:44px}}
@@ -5061,12 +5061,12 @@ window.Ledger = (() => {
      Guide.open(key)                     keys: "row|id|a|b", "costs|a|b", "income|0 or 1|a|b" (1: additional income), "deduct|a|b",
                                          "unpaid|a|b", "card|id|a|b", "fund|h", "total|h", "free|h", "aside|h", "grown|h" (free since the year began), "begin|0", "month|m", "finish|m"
                                          a, b, h are halves 0 to 23; a to b includes both; m is a month 0 to 11
-     Guide.card(c)                       the checklist of the oldest month that is over and not finished, for the Overview
+     Guide.card(c)                       the checklist of the oldest month that is over and not finished, for the top of the Overview; a section that opens and closes
      Guide.finish(m)                     finishes a month, after a warning when something seems to be missing
    Buttons carry what they do in data-guide, a list whose first word is a name in DO. */
 window.Guide = (() => {
   const {$, data, esc, money, about, cent, total, sum, day, setting, cardName, accountName, accounts, left} = App;
-  const {MON, index: monthOf} = App.year, {how} = Budget.draw;
+  const {MON, index: monthOf} = App.year, {how, folded} = Budget.draw;
   const HALF = ["first half", "second half"], upTo = h => `${MON[h >> 1]}${h % 2 ? "" : ", first half"}`;
   const when = (a, b) => a === b ? `${MON[a >> 1]}, ${HALF[a % 2]}` : a >> 1 === b >> 1 ? MON[a >> 1] : a === 0 && b === 23 ? "The whole year" : `${MON[a >> 1]} to ${upTo(b)}`;
   const range = (a, b) => Array.from({length: b - a + 1}, (_, k) => a + k), over = (list, a, b) => total(list.slice(a, b + 1));
@@ -5172,7 +5172,7 @@ window.Guide = (() => {
   const buttons = (list, at) => list.length ? `<div class="gd-links">${list.map(([t, a], i) => `<button type="button" class="link b-link" id="${at}-${i}" ${act(...a)}>${esc(t)}</button>`).join("")}</div>` : "";
   function card(c) {
     const m = App.openMonth(); if (m >= monthOf(App.today()) || c.state[m] === "done") return "";
-    return `<section class="b-card" id="gd-month"><h2>Finish ${MON[m]}</h2>${list(c, m, "gdo-").html}</section>`;
+    return folded("finish", `<span class="gd-title"><i aria-hidden="true">${MARK.todo[0]}</i>Finish ${MON[m]}</span>`, list(c, m, "gdo-").html);
   }
   function finish(m) {
     if (steps(Budget.of(data), m).some(s => s.warn.length)) return open("finish|" + m);
@@ -5371,13 +5371,13 @@ window.Settings = (() => {
     const src = extra => c.income.filter(l => !!l.extra === extra), inc = extra => add(src(extra).map(l => yr ? add(l.expect) : l.expect[i])), half = (extra, p) => add(src(extra).map(l => l.h.expect[2 * i + p]));
     const est = done ? '' : ', predicted';
     return head(yr ? span() : `${MON[i]} ${calYear(i)}`, yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '')
-      + tiles([freeTile(c, last, `End of ${yr ? MON[11] : MON[i]}${est}`), ['Total Bank Money', money(end.total), `end of ${yr ? MON[11] : MON[i]}${est}`, 'total|' + last],
+      + Guide.card(c) + tiles([freeTile(c, last, `End of ${yr ? MON[11] : MON[i]}${est}`), ['Total Bank Money', money(end.total), `end of ${yr ? MON[11] : MON[i]}${est}`, 'total|' + last],
         st.settings.savStart == null ? ['Year Savings', 'Not known', `Type your ${MON[0]} 1 savings first`, 'savings'] : ['Year Savings', money(cents(end.free - c.bank.begin.free)), `Since ${MON[0]} 1: ${money(end.free)} - ${money(c.bank.begin.free)}`, 'grown|' + last], ['Stipend received', money(inc(false)), yr ? `this budget year${est}` : `${money(half(false, 0))} first half, ${money(half(false, 1))} second half`, `income|0|${span24}`],
         ['Pending costs', money(yr ? c.pending.total : c.pending.months[i].total), yr ? `still to pay by the end of ${MON[11]}` : pendingText(c.pending.months[i]), 'dues'], [...aprilTile(c), 'income']], 'b-six')
       + `<div class="b-cols"><div class="b-stack">${yr ? pendingYear(c) : billsCard(c, i)}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}
       <section class="b-card b-row b-last"><div><h2>Healthcare</h2><p>${money(hs)} spent ${yr ? 'this budget year' : 'this month'}, ideal ${money(hb)}.</p></div><button type="button" id="b-gohealth" data-go="healthcare">Open healthcare</button></section>
       <section class="b-card b-row b-last"><div><h2>Added Funding</h2><p>${money(inc(true))} of interest, gifts and similar ${yr ? 'this budget year' : 'this month'}${est}.</p></div><button type="button" id="b-goincome" data-go="income">Open income</button></section></div>
-      <div class="b-stack">${Guide.card(c)}${chart(c)}${BankMonths.row(c)}</div></div>`;
+      <div class="b-stack">${chart(c)}${BankMonths.row(c)}</div></div>`;
   }
 
   Budget.page('overview', 'Overview', {
@@ -6304,7 +6304,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-ee1ca7";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-557dab";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;

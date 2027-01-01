@@ -1,6 +1,6 @@
 /* Keeps the app's own files on the iPhone, so that it opens without internet. It never sees the budget or the key.
    tools/build.py puts a new name here with each new version of the app. */
-const KEEP = "my-budget-2027-01-01-ee1ca7", FILES = ["./", "icon.png", "manifest.webmanifest", "pdftext.js"];
+const KEEP = "my-budget-2027-01-01-557dab", FILES = ["./", "icon.png", "manifest.webmanifest", "pdftext.js"];
 
 self.addEventListener("install", e => e.waitUntil((async () => {
   const kept = await caches.open(KEEP);
