@@ -29,12 +29,12 @@ window.Mode = (() => {
 </script>
 <style>
 /* Dashboard design. --bg is the page, --card a panel on it. */
-:root{color-scheme:light dark;--bg:light-dark(#e8edf5,#10151f);--card:light-dark(#fff,#182030);--ink:light-dark(#16202e,#e6ebf4);--soft:light-dark(#56637a,#9ba8bf);--line:light-dark(#d5dde9,#2a3446);--edge:light-dark(#b9c4d6,#46536b);--wash:light-dark(#edf1f6,#253046);--track:var(--wash);--pick:light-dark(#d6e1fb,#22335c);--blue:light-dark(#2456c9,#8fb0ff);--pred:light-dark(#6d3fc0,#c3a8ff);--predbar:light-dark(#cbb6f0,#5d4796);--band:light-dark(#2456c9,#2f55b5);--onblue:light-dark(#fff,#0e1626);--bad:light-dark(#a8480a,#ffad75);--over:var(--bad);--overbar:light-dark(#e06c10,#ffad75);--dup:light-dark(#c0182b,#ff939c);--head:"Space Grotesk",Inter,sans-serif}
+:root{color-scheme:light dark;--round:20px;--round-s:12px;--bg:light-dark(#e8edf5,#10151f);--card:light-dark(#fff,#182030);--ink:light-dark(#16202e,#e6ebf4);--soft:light-dark(#56637a,#9ba8bf);--line:light-dark(#d5dde9,#2a3446);--edge:light-dark(#b9c4d6,#46536b);--wash:light-dark(#edf1f6,#253046);--track:var(--wash);--pick:light-dark(#d6e1fb,#22335c);--blue:light-dark(#2456c9,#8fb0ff);--pred:light-dark(#6d3fc0,#c3a8ff);--predbar:light-dark(#cbb6f0,#5d4796);--band:light-dark(#2456c9,#2f55b5);--onblue:light-dark(#fff,#0e1626);--bad:light-dark(#a8480a,#ffad75);--over:var(--bad);--overbar:light-dark(#e06c10,#ffad75);--dup:light-dark(#c0182b,#ff939c);--head:"Space Grotesk",Inter,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{margin:0;font-weight:600}h1{font:600 28px/1.15 var(--head)}h2{font-size:17px;line-height:1.3}
-button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--edge);background:var(--card);padding:8px 14px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:var(--round-s);border:1px solid var(--edge);background:var(--card);padding:8px 14px}
 button{cursor:pointer;font-weight:500}button:hover{border-color:var(--blue)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button.main{background:var(--blue);color:var(--onblue);border-color:var(--blue);font-weight:600}
@@ -47,10 +47,10 @@ button.danger{color:var(--bad)}
 .side nav{display:grid;gap:4px}
 .side nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;text-align:start;font-weight:400}
 .side nav button:not([aria-current]):hover{background:var(--wash)}.side nav [aria-current]{background:var(--pick);color:var(--blue);font-weight:600}
-.side nav .fold .b-n{color:var(--soft);font-size:14px;font-weight:400}.subs nav{gap:0}.subs nav button{font-size:14px;gap:8px}.subs nav span+span{white-space:nowrap;flex:none}.subs nav small{display:block;font-size:12px;color:var(--soft);font-weight:400}.subs nav button:not([aria-current]) span+span{color:var(--soft)}.subs nav span+span{font-variant-numeric:tabular-nums}
+#views [data-v]{justify-content:flex-start;gap:10px;white-space:nowrap}#views .b-icon{width:21px;height:21px;margin:0;color:var(--soft)}#views [aria-current] .b-icon{color:inherit}#views .b-n{margin-left:auto}.side nav .fold .b-n{color:var(--soft);font-size:13px;font-weight:400}.subs nav{gap:0}.subs nav button{font-size:14px;gap:8px}.subs nav span+span{white-space:nowrap;flex:none}.subs nav small{display:block;font-size:12px;color:var(--soft);font-weight:400}.subs nav button:not([aria-current]) span+span{color:var(--soft)}.subs nav span+span{font-variant-numeric:tabular-nums}
 .fold{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px}.fold .fold-t{padding:0;justify-content:center}.fold-t::before{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg)}.fold-t[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
 .subs{margin-left:14px;padding-left:6px;border-left:2px solid var(--line)}.subs nav button{padding-inline:10px}.subs p{font-size:13px;color:var(--soft);margin:0;padding:4px 10px 2px;text-align:end}.side .subs>button{width:100%;padding-inline:10px;color:var(--blue);font-size:14px;font-weight:500}
-@media(min-width:900px){body{display:grid;grid-template-columns:292px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;padding-top:0}.brand{position:sticky;top:0;z-index:1;margin-bottom:8px;padding:18px 0 8px 14px;background:var(--card)}#steps button{width:40px}#steps button:hover:enabled{border-color:var(--blue)}#bar,.tabs{display:none!important}.side nav button{min-height:40px;padding-block:6px}}
+@media(min-width:900px){.fold{grid-template-columns:minmax(0,1fr) 36px}body{display:grid;grid-template-columns:292px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;padding-top:0}.brand{position:sticky;top:0;z-index:1;margin-bottom:8px;padding:18px 0 8px 14px;background:var(--card)}#steps button{width:40px}#steps button:hover:enabled{border-color:var(--blue)}#bar,.tabs{display:none!important}.side nav button{min-height:40px;padding-block:6px}}
 #quick{width:100%;margin-bottom:14px}
 #jobs,#accs{padding:18px}:is(#jobList,#accList){display:grid;gap:8px;margin-top:14px}:is(#jobList,#accList) button{display:grid;gap:2px;text-align:start;padding:12px 16px}#jobList b{font-weight:600}#jobList small{font-size:14px;font-weight:400;color:var(--soft)}
 @media(max-width:899px){/* --gap keeps the toolbar off the iPhone's lower edge, --bar is all the room it takes. .in-browser (phone/gap.js): Safari's own bar is below. */
@@ -66,16 +66,13 @@ button.danger{color:var(--bad)}
 #bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;padding:0;font-size:12px;color:var(--ink)}#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #bar :is([aria-current],.on){color:var(--blue);font-weight:600}#barAdd svg{background:var(--blue);color:var(--onblue);border-radius:9px;width:40px;height:28px;padding:3px}
 #toast,.b-toast{bottom:var(--bar)!important}.bulking #bar{display:none}.bulking #toast{bottom:calc(92px + var(--gap))!important}
-.side nav{gap:0}#jobs .head,#accs .head{flex-wrap:nowrap}#jobs h2,#accs h2{font-size:20px}#jobs,#accs{margin:auto 0 0;width:100%;max-width:none;border-radius:16px 16px 0 0;padding-bottom:max(18px,var(--gap))}}
+.side nav{gap:0}#jobs .head,#accs .head{flex-wrap:nowrap}#jobs h2,#accs h2{font-size:20px}#jobs,#accs{margin:auto 0 0;width:100%;max-width:none;border-radius:var(--round) var(--round) 0 0;padding-bottom:max(18px,var(--gap))}}
 /* page */
 .c-acts{margin-top:16px}.slim{display:none}
 main{display:flex;flex-direction:column;gap:20px;padding:28px clamp(16px,3vw,36px);max-width:1320px}
 .status{padding:14px clamp(16px,3vw,36px);margin:0;background:var(--wash)}
-.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,24px)}
+.wrap{background:var(--card);border:1px solid transparent;border-radius:var(--round);padding:clamp(16px,2.4vw,24px)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
-.band dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin:20px 0 0}
-.band dl>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.band dt{font-size:14px;color:var(--soft)}.band dd{margin:6px 0 0;font:600 30px/1.2 var(--head)}.band dd small{display:block;margin-top:6px;font:13px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
 .band p{color:var(--soft)}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .scroll{overflow-x:auto}
@@ -83,7 +80,7 @@ main{display:flex;flex-direction:column;gap:20px;padding:28px clamp(16px,3vw,36p
 .tabs{scrollbar-width:none;display:flex;gap:6px;margin:-12px -16px 0;padding:4px 16px}.tabs button{flex:none;white-space:nowrap}.tabs [aria-pressed=true]{background:var(--pick);color:var(--blue);border-color:var(--pick);font-weight:600}.tabs .add{border-color:transparent;background:none;color:var(--blue)}
 .bars{display:grid;gap:4px;margin-top:10px}
 .bars button{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border:0;padding:6px 0;text-align:start;font-weight:400;font-size:14px;background:none}
-.bars .track{grid-column:1/-1;height:8px;background:var(--wash);border-radius:4px}.bars i{display:block;height:8px;background:var(--blue);border-radius:4px}.bars [aria-pressed=true]{font-weight:600;color:var(--blue)}
+.bars .track{grid-column:1/-1;height:8px;background:var(--wash);border-radius:4px}.bars i{display:block;height:8px;background:var(--blue);border-radius:4px}.bars small{grid-column:1/-1;font-size:13px;color:var(--soft)}.bars [aria-pressed=true]{font-weight:600;color:var(--blue)}
 .num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px}
 label{display:grid;gap:4px;font-size:14px;color:var(--soft)}label input,label select{font-size:16px;color:var(--ink);width:100%}
@@ -106,7 +103,7 @@ details.b-shut{display:block;scroll-margin-top:12px}.b-shut summary{display:flex
 .wrap.b-shut{position:relative;--in:clamp(16px,2.4vw,24px)}.wrap.b-shut>.acts{position:absolute;top:calc(var(--in) + 11px);right:calc(var(--in) + 32px);margin:0;align-items:center;transform:translateY(-50%)}
 /* As high as the title beside it; the finger still has 44px. */
 #pick{position:relative;min-height:30px;padding:2px 12px;font-size:14px}#pick::after{content:"";position:absolute;inset:-8px 0}
-dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);width:min(480px,calc(100% - 24px));padding:22px;max-height:calc(100% - 24px);overflow:auto}dialog::backdrop{background:#0b0d1f99}
+dialog{border:0;border-radius:var(--round);background:var(--card);color:var(--ink);width:min(480px,calc(100% - 24px));padding:22px;max-height:calc(100% - 24px);overflow:auto}dialog::backdrop{background:#0b0d1f99}
 dialog h2{font:600 24px/1.2 var(--head)}
 form{display:grid;gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.err{color:var(--bad);margin:0}.acts{display:flex;flex-wrap:wrap;gap:8px}.hint{margin:0;font-size:14px;color:var(--soft)}
 #toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--card);padding:8px 18px;border-radius:10px;min-height:52px;z-index:5}#toast button{flex:none;background:none;color:inherit;border-color:currentColor}#toast,.b-toast{touch-action:none;-webkit-user-select:none;user-select:none}
@@ -126,7 +123,6 @@ button:disabled{opacity:.45;cursor:default}
 .filters :is(input,select){font-size:16px}.filters{display:flex;flex-wrap:wrap;align-items:end}.f-more{display:block;flex:none}.filters>label{flex:1 1 calc(50% - 5px)}.filters>label:first-child{flex:1 1 0;min-width:0}.f-more[aria-expanded=false]~label{display:none}.f-more[aria-expanded=true]{background:var(--pick);color:var(--blue);border-color:var(--pick)}
 .bulking #toast{bottom:calc(172px + var(--gap))!important}#bulk .acts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}#bulk button{grid-column:span 2;padding:6px 4px;font-size:14px}#bulk #bAll{order:-2;grid-column:span 3}#bulk #bDone{order:-1;grid-column:span 3}.stmts td,.stmts th{padding-right:5px;font-size:13px}.stmts small{white-space:normal}.stmts .link{padding:8px 2px}
 .lg-add{order:-1;flex:1 0 100%}.wide{display:none}.slim{display:inline}.c-acts{gap:8px 4px}.c-acts button{flex:1 0 auto;padding-inline:2px;font-size:clamp(13px,3.8vw,15px);white-space:nowrap}.c-acts #addPurchase{flex-basis:100%;font-size:15px}.band .acts{width:100%}#lg-list .chip{background:none;padding:0}
-.band dl{grid-template-columns:1fr 1fr;gap:10px}.band dl>div{padding:14px}.band dd{font-size:24px}.band dl>div:last-child:nth-child(odd){grid-column:1/-1}
 #lg-list thead{display:none}#lg-list tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;border-top:1px solid var(--line);padding-block:8px}
 #lg-list td{border:0;padding:1px 0;grid-column:1;color:var(--soft)}#lg-list .c-item{grid-row:1;color:var(--ink)}#lg-list .c-amt{grid-area:1/2/2/4;color:var(--ink);font-weight:600}#lg-list .c-date{grid-row:2}#lg-list .c-cat{grid-row:3}#lg-list .c-card{grid-row:4}#lg-list .c-paid{grid-area:2/2/5/3}#lg-list .c-edit{grid-area:2/3/5/4}
 /* A purchase takes two lines, under its day (purchases.js): the store and the amount, then the category, the card and whether it is paid. Edit lies unseen over all of it, so
@@ -148,7 +144,7 @@ button:disabled{opacity:.45;cursor:default}
 .b-page,.b-toast{--b-card:var(--card,light-dark(#fff,#18212f));--b-track:var(--track,light-dark(#edf1f6,#263246));--b-over:var(--over,light-dark(#a8480a,#ffb27d));--b-edge:var(--edge,light-dark(#b9c4d6,#4a5a75));--b-font:var(--head,'Space Grotesk',Inter,sans-serif)}
 .b-page{display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.4}
 .b-page h1{font:600 28px/1.15 var(--b-font);margin:0}.b-page h2{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0}.b-page p{margin:0}
-.b-page button{min-height:44px;padding:0 16px;border:1px solid var(--b-edge);border-radius:8px;background:var(--b-card)}
+.b-page button{min-height:44px;padding:0 16px;border:1px solid var(--b-edge);border-radius:var(--round-s);background:var(--b-card)}
 .b-page button:hover{border-color:var(--blue)}.b-page button:disabled{opacity:.45;cursor:default}
 .b-page button.b-main{background:var(--blue);border-color:var(--blue);color:var(--onblue);font-weight:600}
 .b-page button.b-link{border:0;background:none;padding:0;color:var(--blue);font-weight:500;font-size:14px;text-align:start;justify-self:start;align-self:start}.b-page button.b-link:hover{text-decoration:underline}
@@ -166,9 +162,7 @@ button:disabled{opacity:.45;cursor:default}
 .b-when span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:12px;border:solid;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}}
 @media(min-width:601px){.b-when span{display:none}}
 .b-lead{color:var(--soft)}div.b-lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
-.b-card{background:var(--b-card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.b-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}.b-tiles .b-card{padding:20px;gap:6px}
-.b-tiles strong{font-variant-numeric:tabular-nums}.b-tiles span{font-size:14px;color:var(--soft)}.b-tiles strong{font:600 28px/1.2 var(--b-font)}.b-tiles small{font-size:13px;color:var(--soft)}
+.b-card{background:var(--b-card);border:1px solid transparent;border-radius:var(--round);padding:24px;display:flex;flex-direction:column;gap:14px}
 .b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}.b-stack{display:flex;flex-direction:column;gap:16px}
 .b-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.b-row>div{flex:1 1 200px}.b-row p{font-size:14px;color:var(--soft);margin-top:4px}
 .b-bars{display:grid;gap:14px}.b-bars>div{display:grid;gap:6px}.b-bars>div>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:14px}
@@ -192,7 +186,7 @@ button:disabled{opacity:.45;cursor:default}
 .b-toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:10px;min-height:52px;z-index:30}.b-toast button{background:none;color:inherit;border-color:currentColor}
 .b-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){
-.b-card{padding:18px}.b-tiles{grid-template-columns:1fr 1fr;gap:10px}.b-tiles .b-card{padding:14px}.b-tiles strong{font-size:20px}
+.b-card{padding:18px}
 .b-cats .b-barcell{display:none}
 }
 .b-table .b-over{font-weight:600}
@@ -215,11 +209,10 @@ button:disabled{opacity:.45;cursor:default}
 
 .b-group th{padding-top:14px;font-weight:600;border-bottom:0}
 
-/* tiles that open a page, and the next payments on the Overview */
-.b-page button.b-tile{padding:20px;text-align:start;font-weight:400;align-items:stretch;justify-content:flex-start;border-radius:12px;border-color:var(--line)}.b-tile span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border:solid var(--blue);border-width:2px 2px 0 0;transform:translateY(-1px) rotate(45deg)}
+/* The next payments on the Overview. */
 .b-bills{list-style:none;margin:0;padding:0}.b-bills li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.b-bills li:first-child{border-top:0}
 .b-bills b{font-weight:500}.b-bills small{display:block;font-size:13px;color:var(--soft)}.b-bills strong{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:760px){.b-page button.b-tile{padding:14px}.b-page #b-buy{display:none}}
+@media(max-width:760px){.b-page #b-buy{display:none}}
 @media(max-width:480px){.b-seg:has(>:nth-child(3)){display:grid;grid-template-columns:repeat(3,auto);width:100%;gap:6px}.b-head>div:has(>.b-seg>:nth-child(3)){width:100%}.b-page .b-seg:has(>:nth-child(3)) button{padding:0 6px;font-size:14px}}
 /* Phones: a wide table folds, so that no amount is cut off. First line: the name, the total and what it is compared with. Second line: the difference. The halves are left out. */
 @media(max-width:760px){:is(.b-fold,.b-cats) thead{display:none}:is(.b-fold,.b-cats) tr:not(.b-group){display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-block:9px;border-top:1px solid var(--line)}
@@ -233,7 +226,7 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:480px){#b-addone select{padding-inline:8px 4px;font-size:14px}}
 /* A cost or an income of Predictions as one line that opens, where a table does not fit. */
 #b-costs{display:grid}.b-cost{border-top:1px solid var(--line)}#b-costs>.b-cost:first-child{border-top:0}.b-page .b-cost summary{margin:0;padding:0}.b-page .b-cost h2{font-size:15px;font-weight:500}.b-page .b-cost>*+*{margin:0 0 12px}.b-page .b-cost>:nth-child(2){margin-top:2px}.b-cost>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.b-cost label:first-child:has(select){grid-column:1/-1}.b-cost input{text-align:end}.b-cost>small{display:block;font-size:13px;color:var(--soft)}
-.b-page #b-zeros{justify-self:start}.b-usual{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:2px solid var(--ink)}.b-usual :is(b,strong){font-weight:600;font-variant-numeric:tabular-nums}.b-usual small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.b-page #b-zeros{justify-self:start}.b-usual{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:2px solid var(--ink)}.b-usual :is(b,strong){font-weight:600;font-variant-numeric:tabular-nums}.b-usual strong{flex:none;margin-inline-end:29px}.b-usual small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 /* The amounts to edit take fewer lines: the result stands beside the name. */
 @media(max-width:1080px){.b-costs tr th{grid-column:1/2}.b-costs tr td:last-child{grid-area:1/2;text-align:end!important}.b-costs tr td:last-child::before{display:none}
 .b-try tr{grid-template-columns:minmax(0,1fr) 130px;gap:0 16px;align-items:center;padding-block:9px}.b-try tr th{grid-area:1/1;align-self:end}.b-try td:nth-child(2){grid-area:2/1;font-size:13px;color:var(--soft);align-self:start}.b-try td:nth-child(2)::after{content:" a month"}.b-try td:nth-child(3){grid-area:1/2/3/3}.b-try td:is(:nth-child(2),:nth-child(3))::before{display:none}.b-try td:nth-child(4){grid-column:1/-1;font-size:13px}.b-try td:nth-child(4):has(.b-dim){display:none}.b-try td:nth-child(4)::before{display:inline;margin-right:6px}.b-page .b-try input{text-align:end}
@@ -259,21 +252,27 @@ button:disabled{opacity:.45;cursor:default}
 /* The year's two charts, as tall as each other: side by side, half of the page each, where both fit. The ring stands beside its list, or above it while there is less room. */
 .b-two{display:grid;gap:20px}.b-two .b-year{flex:1}.b-two .b-plot{flex:1;height:auto;min-height:190px}
 @media(min-width:740px) and (max-width:899px),(min-width:1050px){.b-two{grid-template-columns:repeat(2,minmax(0,1fr))}.b-two .b-pie{column-gap:16px}.b-two .b-ring{flex:3 1 100px;max-width:240px;margin-inline:auto}.b-two ul{flex-basis:264px}}
-/* The Overview's boxes: no outlines, rounder corners, an icon and a bar in each. The boxes above Next payments stand four to a row, two of them as one wide box; the others two. */
-#view-overview .b-card{border-radius:20px}#view-overview .b-card:not(.b-alert){border-color:transparent}
+</style>
+<style>
+/* The boxes at the top of each page (boxes.js): no outlines, round corners, an icon and a bar in each. Two stand in a row on a phone and four on a wide screen, where a wide box
+   takes two places and a full one the whole row. The widths go by the window, in which the menu takes 292px from 900px on, and not by container queries: see budget.css. */
+.b-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:850px) and (max-width:899px),(min-width:1155px){.b-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}.b-stack .b-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.b-boxes .b-wide{grid-column:span 2}.b-boxes .b-full{grid-column:1/-1}.band .b-boxes{margin-top:20px}
 .b-over-boxes.b-over-boxes{margin:4px 4px -8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.b-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:850px) and (max-width:899px),(min-width:1155px){.b-page>.b-boxes{grid-template-columns:repeat(4,minmax(0,1fr))}}.b-boxes .wide{grid-column:span 2}
-.b-page button.b-box{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:20px;border:0;border-radius:20px;text-align:start;font-weight:400}.b-page button.b-box:hover{box-shadow:0 0 0 1px var(--blue)}
-.b-box::after{content:"";position:absolute;top:26px;right:22px;width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.b-box.b-box{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:20px;border:0;border-radius:var(--round);background:var(--card);text-align:start;font-weight:400}button.b-box.b-box:hover{box-shadow:0 0 0 1px var(--blue)}
+button.b-box::after{content:"";position:absolute;top:26px;right:22px;width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .b-icon{flex:none;width:28px;height:28px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.b-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px;margin-bottom:6px;padding-right:22px}.b-top em{padding:7px 12px;border-radius:16px;background:var(--wash);font:500 13px/1.2 Inter,system-ui,sans-serif}
-.b-name{font-size:14px;color:var(--soft)}.b-say{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;margin:4px 0 12px;font-variant-numeric:tabular-nums}.b-say strong{font:600 24px/1.25 var(--b-font);overflow-wrap:anywhere}.b-say b{font-size:16px;font-weight:600}.wide .b-say strong{font-size:28px}.wide .b-say b{font-size:18px}.b-box.over .b-say{color:var(--overbar)}
-.b-fill,.b-grown{display:flex;margin-top:auto}.b-fill{gap:3px;height:8px}.b-fill :is(i,s){border-radius:4px}.b-fill i{flex:none;max-width:100%;background:var(--blue)}.b-fill i[style="width:0%"]{display:none}.b-fill s{flex:1;background:var(--line)}.b-box.over .b-fill i{background:var(--overbar)}:is(.b-fill .next,.b-grown i){background:color-mix(in srgb,var(--blue) 38%,var(--b-card))}
-.b-grown{align-items:flex-end;gap:4px;height:34px}.b-grown i{position:relative;flex:1;min-height:2px;border-radius:4px}.b-page .b-grown i:last-child{background:var(--blue)}
-.b-box small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.b-box small span:first-child{color:var(--ink)}
-.b-page button.b-line{flex-direction:row;align-items:center;gap:10px;padding:16px 44px 16px 24px}.b-line strong{font-size:17px;font-weight:600}button.b-line.b-line::after{top:calc(50% - 5px)}
-@media(max-width:760px){.b-boxes{gap:12px}.b-page button.b-box{padding:16px}.b-box::after{top:20px;right:18px}.b-top{min-height:26px;margin-bottom:2px}.b-icon{width:26px;height:26px}.b-say{margin-bottom:8px}.b-page button.b-line{padding-left:18px}}
-@media(max-width:480px){.b-say strong{font-size:min(24px,5.9vw)}.wide .b-say strong{font-size:min(28px,8vw)}}
+.b-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px;margin-bottom:6px}button>.b-top{padding-right:22px}.b-top em{padding:7px 12px;border-radius:16px;background:var(--wash);font:500 13px/1.2 Inter,system-ui,sans-serif}
+.b-name{font-size:14px;color:var(--soft)}.b-say{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;margin:4px 0 12px;font-variant-numeric:tabular-nums}.b-say strong{font:600 24px/1.25 var(--head);overflow-wrap:anywhere}.b-say b{font-size:16px;font-weight:600}.b-wide .b-say strong{font-size:28px}.b-wide .b-say b{font-size:18px}.b-box.over .b-say{color:var(--overbar)}
+.b-fill,.b-grown{display:flex;margin-top:auto}.b-fill{gap:3px;height:8px}.b-fill :is(i,s){border-radius:4px}.b-fill i{max-width:100%;background:var(--blue)}.b-fill i[style="width:0%"]{display:none}.b-fill s{flex:1;background:var(--line)}:is(.b-box,.b-used).over .b-fill i{background:var(--overbar)}:is(.b-fill .next,.b-grown i){background:color-mix(in srgb,var(--blue) 38%,var(--card))}
+.b-grown{align-items:flex-end;gap:4px;height:34px}.b-grown i{position:relative;flex:1;min-height:2px;border-radius:4px}.b-grown .on{background:var(--blue)}
+.b-box small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.b-box small span:first-child{color:var(--ink)}.b-say+small{margin-top:auto}
+/* A bar under a name in a list. */
+.b-used{max-width:220px;margin-top:7px}.b-used .b-fill{height:6px}
+/* A box of one line. */
+.b-box.b-line{flex-direction:row;align-items:center;gap:10px;padding:16px 44px 16px 24px}.b-line strong{font-size:17px;font-weight:600}button.b-line.b-line::after{top:calc(50% - 5px)}
+@media(max-width:760px){.b-boxes{gap:12px}.b-box.b-box{padding:16px}button.b-box::after{top:20px;right:18px}.b-top{min-height:26px;margin-bottom:2px}.b-icon{width:26px;height:26px}.b-say{margin-bottom:8px}.b-box.b-line{padding:16px 44px 16px 18px}}
+@media(max-width:480px){.b-say strong{font-size:min(24px,5.9vw)}.b-wide .b-say strong{font-size:min(28px,8vw)}}
 </style>
 <style>
 /* Statement import dialog. */
@@ -324,6 +323,7 @@ button:disabled{opacity:.45;cursor:default}
 .mn-say{margin:0;padding:12px 14px 12px 30px;background:var(--wash);border-radius:10px;font-size:14px;display:grid;gap:6px}.mn-say:empty{display:none}#mn-tell{display:grid;gap:10px}#money h2:focus{outline:0}
 @media(min-width:1081px) and (max-width:1240px){.b-page .bm-year :is(td,th){font-size:13px;padding-right:5px}.b-page .bm-year input{width:104px;font-size:14px;padding-inline:6px}.bm-year td:last-child{min-width:70px}}
 .bm-year td small{white-space:normal;overflow-wrap:anywhere}
+div.b-check{display:grid;gap:16px}
 </style>
 <style>
 /* Banks > Accounts, see ledger.js. Shares the page, list and filter styles of the credit cards (app.css). */
@@ -343,7 +343,7 @@ button:disabled{opacity:.45;cursor:default}
 .lg-need td{background:color-mix(in srgb,var(--dup) 7%,transparent)}.lg-need td:first-child{box-shadow:inset 4px 0 var(--dup);padding-left:12px}.lg-need .lg-kind{background:var(--card);border-color:var(--dup)}
 .lg-flag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-weight:400;font-size:14px}.lg-flag p{margin:0;flex:1 1 100%;color:var(--dup)}.lg-flag button{min-height:36px;padding:4px 12px;font-size:14px}.lg-flag button.link{padding:4px 2px}
 :is(.lg-flag,.lg-todo) p>b{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;background:var(--dup);color:var(--card);font:700 12px/1 Inter,sans-serif}
-.lg-todo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border:1px solid var(--dup);border-left-width:6px;border-radius:12px;background:var(--card)}.lg-todo p{margin:0;font-weight:600}
+.lg-todo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border:1px solid var(--dup);border-left-width:6px;border-radius:var(--round);background:var(--card)}.lg-todo p{margin:0;font-weight:600}
 .lg-bars h3{margin:16px 0 0;font-size:14px;font-weight:600;color:var(--soft)}#view-banks .stmts .link{padding-left:0;text-align:start}
 .lg-files ul{list-style:none;margin:8px 0 0;padding:0}.lg-files li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.lg-files small{color:var(--soft)}
 /* The first and last day of a statement in one rounded shape. The date boxes themselves lie unseen over their halves, so a press on a half opens its calendar. */
@@ -375,16 +375,16 @@ button:disabled{opacity:.45;cursor:default}
 /* Payments due (dues.js) and the questions about predictions (match.js). */
 .du-part{display:grid;gap:4px}.du-part h2{margin:0}
 .du-list{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 10px;font-size:15px}.du-list thead th{padding:0 12px;text-align:start;font-size:13px;font-weight:400;color:var(--soft)}
-.du-list tbody :is(td,th){padding:12px;background:var(--card);border-block:1px solid var(--line);text-align:start;font-weight:400;vertical-align:middle}
-.du-list tbody th{font-weight:600;color:var(--ink)}.du-list thead th:nth-child(1){width:56px}.du-list thead th:nth-child(2){width:16%}.du-list thead th:nth-child(4){width:15%}.du-list thead th:nth-child(5){width:20%}.du-list thead th:nth-child(6){width:124px}.b-page .du-p button{white-space:nowrap}.du-list tbody :is(td,th):first-child{border-inline-start:1px solid var(--line);border-radius:14px 0 0 14px;padding-inline-start:16px}.du-list tbody td:last-child{border-inline-end:1px solid var(--line);border-radius:0 14px 14px 0;padding-inline-end:16px;text-align:end}
+.du-list tbody :is(td,th){padding:12px;background:var(--card);text-align:start;font-weight:400;vertical-align:middle}
+.du-list tbody th{font-weight:600;color:var(--ink)}.du-list thead th:nth-child(1){width:56px}.du-list thead th:nth-child(2){width:16%}.du-list thead th:nth-child(4){width:15%}.du-list thead th:nth-child(5){width:20%}.du-list thead th:nth-child(6){width:124px}.b-page .du-p button{white-space:nowrap}.du-list tbody :is(td,th):first-child{border-radius:var(--round) 0 0 var(--round);padding-inline-start:16px}.du-list tbody td:last-child{border-radius:0 var(--round) var(--round) 0;padding-inline-end:16px;text-align:end}
 .du-list small{display:block;font-size:13px;font-weight:400;color:var(--soft)}.du-list .du-n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.du-d .b-link{display:block;min-height:0;padding:2px 0;font-size:13px}.du-list tbody .du-n{font-weight:600}.du-s{font-variant-numeric:tabular-nums}
 .du-paid{--card:light-dark(#eef6f0,#17261d)}.du-paid .du-s{color:light-dark(#1c6b3c,#7fd6a2)}.du-list .du-paid :is(th,.du-n){font-weight:500}
 .du-box{width:28px;height:28px;border:2px solid var(--soft);border-radius:8px;display:grid;place-items:center}.du-some{border-color:var(--blue);background:var(--blue);}.du-yes{border-color:#1c6b3c;background:#1c6b3c}
 .du-box::after{content:"";box-sizing:border-box}.du-yes::after{width:8px;height:14px;margin-top:-4px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}.du-some::after{width:12px;height:3px;background:#fff}
 /* In a section that opens, its card is around them, so a line parts one from the next. */
-.b-card .du-list{border-spacing:0}.b-card .du-list tbody :is(td,th){background:none;border-width:1px 0 0;border-radius:0}.b-card .du-list tbody :is(td,th):first-child{padding-inline-start:0}.b-card .du-list tbody td:last-child{padding-inline-end:0}
+.b-card .du-list{border-spacing:0}.b-card .du-list tbody :is(td,th){background:none;border-top:1px solid var(--line);border-radius:0}.b-card .du-list tbody :is(td,th):first-child{padding-inline-start:0}.b-card .du-list tbody td:last-child{padding-inline-end:0}
 .du-was{margin:0 0 12px;padding-inline-start:20px}
-@media(max-width:760px){.du-list,.du-list tbody{display:grid;gap:10px}.du-list thead{display:none}.du-list tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+@media(max-width:760px){.du-list,.du-list tbody{display:grid;gap:10px}.du-list thead{display:none}.du-list tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:16px;border:0 solid var(--line);border-radius:var(--round);background:var(--card)}
 .du-list tbody tr :is(td,th):is(:first-child,:nth-child(n)){padding:0;border:0;border-radius:0;background:none;width:auto}.du-c{grid-row:1/4}.du-list tbody th{grid-area:1/2}.du-list tbody .du-n{grid-area:1/3}.du-d{grid-area:2/2}.du-d .b-link{display:inline-block;margin-inline-start:10px}.du-s{grid-area:3/2}.du-p{grid-area:2/3/4/4}
 .b-card .du-list,.b-card .du-list tbody{gap:0}.b-card .du-list tbody tr{padding:12px 0;border-width:1px 0 0;border-radius:0;background:none}}
 
@@ -393,14 +393,16 @@ button:disabled{opacity:.45;cursor:default}
 .b-page .b-ones th select,.b-typ td select{max-width:170px}.b-ones th select{display:block;margin-top:6px}.b-ones .b-again :is(th,td){border-top-color:transparent}.b-ones .b-do{text-align:start}.b-do .b-link{margin-left:12px}
 @media(max-width:1080px){.b-page .b-ones td select{max-width:100%;width:100%}.b-page .b-ones .b-again{border-top:0;padding-top:0}}
 :is(.b-often,.b-ones) :is(thead th,tbody td):nth-child(2){text-align:start!important}
+/* How much of a bill that is partly paid. */
+.du-s .b-fill{max-width:180px;height:6px;margin:5px 0}
 </style>
 <style>
 /* Loans and interest (terms.js). */
+.tm-one{display:grid;gap:16px}.tm-one+.tm-one{margin-top:12px}.b-page .tm-year:first-of-type{border-top:0}
 .tm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}.tm-head p{margin:4px 0 0}.tm-acts,.tm-new{display:flex;flex-wrap:wrap;gap:8px}
-.tm-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0}.tm-facts dt{font-size:13px;color:var(--soft)}.tm-facts dd{margin:2px 0 0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.tm-facts small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .tm-year{border-top:1px solid var(--line)}.tm-year summary{cursor:pointer;padding:12px 0;font-weight:600}.tm-year summary small{font-weight:400;color:var(--soft);margin-inline-start:6px}.tm-year summary span{float:inline-end;font-weight:400;font-variant-numeric:tabular-nums}
 .tm-rows :is(th,td):last-child{width:110px}.tm-rows tbody th{white-space:nowrap}
-@media(max-width:760px){.tm-facts{grid-template-columns:1fr 1fr}.b-page .tm-rows{font-size:12px}.b-page .tm-rows :is(th,td){padding-inline:2px}.tm-rows :is(th,td):last-child{width:auto}.tm-year summary span{float:none;display:block;padding-inline-start:18px}.tm-year summary small{display:block;margin-inline-start:18px}}
+@media(max-width:760px){.b-page .tm-rows{font-size:12px}.b-page .tm-rows :is(th,td){padding-inline:2px}.tm-rows :is(th,td):last-child{width:auto}.tm-year summary span{float:none;display:block;padding-inline-start:18px}.tm-year summary small{display:block;margin-inline-start:18px}}
 </style>
 <style>
 /* Settings: the button beside the budget year, the list of parts and the open part. */
@@ -409,7 +411,7 @@ button:disabled{opacity:.45;cursor:default}
 .s-page{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}.s-part,.s-part>div{display:grid;gap:16px}.s-part{max-width:860px}.s-part:has(#view-years){max-width:none}
 .s-head #s-up,.s-head h1 span+span{display:none}
 .s-list{display:grid;gap:4px}.b-page .s-list h2{margin:12px 12px 2px;font:400 13px Inter,system-ui,sans-serif;color:var(--soft)}.b-page .s-list h2:first-child{margin-top:0}
-.b-page .s-list button{display:grid;gap:1px;padding:9px 12px;text-align:start;border:0;background:none}.s-list b{font-weight:500}.s-list small{font-size:13px;font-weight:400;color:var(--soft)}
+.b-page .s-list button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1px 12px;padding:9px 12px;text-align:start;border:0;background:none}.s-list .b-icon{grid-row:1/3;color:var(--soft)}.s-list b{font-weight:500}.s-list small{font-size:13px;font-weight:400;color:var(--soft)}
 .b-page .s-list button:hover{background:var(--wash)}.b-page .s-list button[aria-current]{background:var(--pick)}.s-list [aria-current] b{color:var(--blue);font-weight:600}
 .s-rows{list-style:none;margin:0;padding:0}.s-rows li{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;min-height:52px;padding:4px 0;border-top:1px solid var(--line)}.s-rows li:first-child{border-top:0}
 .s-rows b{font-weight:500}.s-rows small{display:block;font-size:13px;color:var(--soft)}.s-acts{flex:none;display:flex;gap:4px}.b-page .s-acts button.b-link{min-height:44px;padding:0 10px}.b-page .s-acts button.s-drop{color:var(--bad)}
@@ -418,8 +420,8 @@ button:disabled{opacity:.45;cursor:default}
 .s-page{grid-template-columns:minmax(0,1fr)}.s-page:not(.s-in) .s-part,.s-page.s-in .s-list{display:none}
 .s-head.s-in{display:grid;gap:0;justify-content:start}.s-in #s-up{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px}.s-in #s-up::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}
 .s-part>.b-card:first-child>h2,.s-in h1 span:first-child{display:none}.s-in h1 span+span{display:inline}
-.s-list{gap:0}.b-page .s-list h2{margin:16px 4px 6px}.b-page .s-list button,.b-page .s-list button[aria-current]{position:relative;padding:12px 38px 12px 16px;margin-top:-1px;border:1px solid var(--line);border-radius:0;background:var(--card)}.b-page .s-list b{color:var(--ink);font-weight:500}
-.b-page .s-list h2+button{border-radius:12px 12px 0 0}.b-page .s-list button:is(:has(+h2),:last-child){border-radius:0 0 12px 12px}.b-page .s-list h2+button:is(:has(+h2),:last-child){border-radius:12px}
+.s-list{gap:0}.b-page .s-list h2{margin:16px 4px 6px}.b-page .s-list button,.b-page .s-list button[aria-current]{position:relative;padding:12px 38px 12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--card)}.b-page .s-list b{color:var(--ink);font-weight:500}
+.b-page .s-list h2+:is(button,button[aria-current]){border:0;border-radius:var(--round) var(--round) 0 0}.b-page .s-list :is(button,button[aria-current]):is(:has(+h2),:last-child){border-radius:0 0 var(--round) var(--round)}.b-page .s-list h2+:is(button,button[aria-current]):is(:has(+h2),:last-child){border-radius:var(--round)}
 .s-list button::after{content:"";position:absolute;right:18px;top:calc(50% - 5px);width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}}
 </style>
 <style>
@@ -1225,6 +1227,7 @@ window.App = (() => {
   }
   /* The menu lists registered sections in this order; the first one is the start page. Settings has a button of its own instead. */
   const ORDER = ["overview", "budget", "dues", "banks", "purchases", "terms", "predictions", "savings", "income", "healthcare"];
+  const ICON = {dues: "payments", banks: "bank", purchases: "cards", terms: "interest", income: "stipend", healthcare: "health"}; // where the icon has another name, see boxes.js
   const names = () => Object.keys(views).filter(k => k !== "settings").sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
   const isReady = () => ready.size === watched.size;
   /* once(f) runs f, which may ask for the page to be drawn many times, and draws it once after it. */
@@ -1259,7 +1262,7 @@ window.App = (() => {
     if (!views[name]) name = names()[0];
     current = name;
     const focus = $("views").contains(document.activeElement) ? document.activeElement.dataset.v : null;
-    const item = k => `<button data-v="${k}"${k === name ? ' aria-current="page"' : ""}>${esc(views[k].label)}${SUBS[k] ? ' <span class="b-n"></span>' : ""}</button>`;
+    const item = k => `<button data-v="${k}"${k === name ? ' aria-current="page"' : ""}>${Boxes.icon(ICON[k] ?? k)}<span>${esc(views[k].label)}</span>${SUBS[k] ? ' <span class="b-n"></span>' : ""}</button>`;
     $("views").innerHTML = names().map(k => SUBS[k] ? `<div class="fold">${item(k)}<button class="fold-t" data-fold="${k}" aria-label="Show or hide ${SUBS[k].about}" aria-controls="${SUBS[k].el.id}" aria-expanded="${SUBS[k].open}"></button></div>` : item(k)).join("");
     for (const b of $("views").querySelectorAll("[data-fold]")) { const s = SUBS[b.dataset.fold]; b.parentNode.after(s.el); s.el.hidden = !s.open; }
     if (focus) $("views").querySelector(`[data-v="${focus}"]`)?.focus({preventScroll: true});
@@ -1979,16 +1982,16 @@ window.Entries = (() => {
     options($("fStmt"), "All statements", stmts.map(s => { const [c, d] = s.split("|"); return [s, `${card ? "" : cardName(c) + ", "}${day(d)}`]; }), f.stmt);
 
     const carried = onCard(data.carried).sort((a, b) => b.date.localeCompare(a.date));
-    const owedBuys = sum(mine, left), owedCarried = sum(carried, left);
+    const byMonth = [...months].reverse();
+    /* What is left of some purchases or balances, with a bar of what is paid. */
+    const toPay = (id, name, rows, more) => { const n = sum(rows, left), all = sum(rows); return {id, name, n, bar: [App.cent(all - n), all], a: `${money(App.cent(all - n))} paid`, z: `of ${money(all)}`, ...more}; };
     const refunds = sum(shown.filter(p => p.amount < 0));
     $("band").innerHTML = `<h1>${card ? esc(card.name) : "All credit cards"}</h1>
       <div class="acts c-acts"><button class="main" id="addPurchase">Add purchase</button><button id="addPayment">Add payment</button>${card ? '<button id="editCard">Card settings</button>' : ""}${App.importStatement ? '<button id="importStatement">Import <span class="wide">statement</span><span class="slim">details</span></button>' : ""}</div>
-      <dl>${card ? `<div><dt>Left to pay</dt><dd>${money(App.owed(card.id))}<small>purchases and carried balance</small></dd></div>
-      <div><dt>Unpaid purchases</dt><dd>${money(owedBuys)}<small>${mine.some(p => !p.paid && part(p)) ? "after part payments" : "not marked paid yet"}</small></dd></div>
-      <div><dt>Carried balance</dt><dd>${money(owedCarried)}<small>${owedCarried ? "from earlier statements" : "nothing carried over"}</small></dd></div>`
-      : `<div><dt>Left to pay on all cards</dt><dd>${money(App.owed())}<small>${money(owedBuys)} purchases + ${money(owedCarried)} carried balance</small></dd></div>
-      <div><dt>Spent${f.month ? " in " + month(f.month) : ""}</dt><dd>${money(sum(shown))}<small>${shown.length} ${shown.length === 1 ? "purchase" : "purchases"}</small></dd></div>
-      <div><dt>Refunds taken off</dt><dd>${money(Math.abs(refunds))}<small>already subtracted from spent</small></dd></div>`}</dl>`;
+      ${Boxes.of(toPay("owed", card ? "Left to pay" : "Left to pay on all cards", [...mine, ...carried], {icon: "cards", wide: true}), ...(card
+        ? [toPay("unpaid", "Unpaid purchases", mine, {icon: "spending"}), toPay("carried", "Carried balance", carried, {icon: "changes", ...(carried.length ? {} : {a: "Nothing carried over", z: ""})})]
+        : [{id: "spent", icon: "spending", name: `Spent${f.month ? " in " + month(f.month) : ""}`, n: sum(shown), bar: mine.length ? Boxes.columns(byMonth.map(m => sum(mine.filter(p => p.date.startsWith(m)))), byMonth.indexOf(f.month)) : "", a: count(shown.length)},
+          {id: "refunds", icon: "refund", name: "Refunds", n: Math.abs(refunds), a: "Already taken off"}]))}`;
 
     const byCat = Object.entries(shown.filter(p => !p.paid).reduce((o, p) => ((o[catOf(p) || NONE] ??= []).push(p), o), {})).map(([k, r]) => [k, sum(r, left)]).sort((a, b) => b[1] - a[1]);
     const top = Math.max(1, ...byCat.map(c => c[1]));
@@ -1997,11 +2000,12 @@ window.Entries = (() => {
       const st = {};
       for (const p of mine) { const s = statement(card, p.date); (st[s.closes] ??= {...s, rows: []}).rows.push(p); }
       side = folded("statements", "Statements", mine.length ? `<table><thead><tr><th>Closes</th><th>Due</th><th class="num">Spent</th><th class="num">Left</th><th></th></tr></thead><tbody>` +
-        Object.values(st).sort((a, b) => b.closes.localeCompare(a.closes)).map(s => `<tr><td>${day(s.closes)}</td><td>${day(s.due) || "Not set"}</td><td class="num">${money(sum(s.rows))}</td><td class="num">${money(sum(s.rows, left))}${s.rows.some(p => !p.paid) && s.rows.some(p => p.paid || part(p)) ? "<small>partly paid</small>" : ""}</td><td class="num go"><button class="link" id="pay-${s.closes}" data-pay="${esc(card.id)}|${s.closes}" aria-label="${s.rows.some(p => !p.paid) ? "Pay" : "See payments of"} the statement that closes ${day(s.closes)}">${s.rows.some(p => !p.paid) ? "Pay" : "Paid"}</button><button class="link" id="st-${s.closes}" data-stmt="${esc(card.id)}|${s.closes}" aria-label="Select the statement that closes ${day(s.closes)}">Select</button></td></tr>`).join("") + "</tbody></table>" : `<p class="info">No purchases on this card yet.</p>`, "wrap stmts");
+        Object.values(st).sort((a, b) => b.closes.localeCompare(a.closes)).map(s => `<tr><td>${day(s.closes)}${paidBar(s.rows)}</td><td>${day(s.due) || "Not set"}</td><td class="num">${money(sum(s.rows))}</td><td class="num">${money(sum(s.rows, left))}${s.rows.some(p => !p.paid) && s.rows.some(p => p.paid || part(p)) ? "<small>partly paid</small>" : ""}</td><td class="num go"><button class="link" id="pay-${s.closes}" data-pay="${esc(card.id)}|${s.closes}" aria-label="${s.rows.some(p => !p.paid) ? "Pay" : "See payments of"} the statement that closes ${day(s.closes)}">${s.rows.some(p => !p.paid) ? "Pay" : "Paid"}</button><button class="link" id="st-${s.closes}" data-stmt="${esc(card.id)}|${s.closes}" aria-label="Select the statement that closes ${day(s.closes)}">Select</button></td></tr>`).join("") + "</tbody></table>" : `<p class="info">No purchases on this card yet.</p>`, "wrap stmts");
     } else if (!card) {
-      side = folded("bycard", "By card", `<table><thead><tr><th>Card</th><th class="num">Count</th><th class="num">Left to pay</th></tr></thead><tbody>` + cards().map(c => `<tr><td>${esc(c.name)}</td><td class="num">${mine.filter(p => p.cardId === c.id && !p.paid).length}</td><td class="num">${money(App.owed(c.id))}</td></tr>`).join("") + "</tbody></table>", "wrap");
+      const list = cards().map(c => ({c, n: App.owed(c.id), unpaid: mine.filter(p => p.cardId === c.id && !p.paid).length})).sort((p, q) => q.n - p.n), most = Math.max(1, ...list.map(x => x.n));
+      side = folded("bycard", "By card", `<h3>Left to pay</h3><div class="bars">${list.map(({c, n, unpaid}) => `<button id="by-${esc(c.id)}" data-card="${esc(c.id)}"><span>${esc(c.name)}</span><span class="num">${money(n)}</span><span class="track"><i style="width:${Math.max(0, n / most * 100)}%"></i></span><small>${unpaid} unpaid ${unpaid === 1 ? "purchase" : "purchases"}</small></button>`).join("")}</div>`, "wrap lg-bars");
     }
-    const roll = carried.length || card ? `<div class="wrap"><h2>Carried balances</h2><p class="info">Owed from earlier statements. Not counted as spending.</p>${carried.length ? `<table class="carried"><tbody>` + carried.map(c => `<tr><td>${day(c.date)}${card ? "" : `<small>${esc(cardName(c.cardId))}</small>`}</td><td class="num">${money(c.amount)}</td><td>${tick("carried", c)}</td><td class="num go">${c.paid ? "" : `<button class="link" id="payc-${esc(c.id)}" data-pay="c|${esc(c.id)}" aria-label="Pay the ${money(c.amount)} balance">Pay</button>`}<button class="link" id="ec-${esc(c.id)}" data-edit="carried" data-id="${esc(c.id)}">Edit</button></td></tr>`).join("") + "</tbody></table>" : ""}${card ? '<button id="addCarried">Add carried balance</button>' : ""}</div>` : "";
+    const roll = carried.length || card ? `<div class="wrap"><h2>Carried balances</h2><p class="info">Owed from earlier statements. Not counted as spending.</p>${carried.length ? `<table class="carried"><tbody>` + carried.map(c => `<tr><td>${day(c.date)}${card ? "" : `<small>${esc(cardName(c.cardId))}</small>`}${part(c) || c.paid ? paidBar([c]) : ""}</td><td class="num">${money(c.amount)}</td><td>${tick("carried", c)}</td><td class="num go">${c.paid ? "" : `<button class="link" id="payc-${esc(c.id)}" data-pay="c|${esc(c.id)}" aria-label="Pay the ${money(c.amount)} balance">Pay</button>`}<button class="link" id="ec-${esc(c.id)}" data-edit="carried" data-id="${esc(c.id)}">Edit</button></td></tr>`).join("") + "</tbody></table>" : ""}${card ? '<button id="addCarried">Add carried balance</button>' : ""}</div>` : "";
     $("insight").innerHTML = `${folded("bycat", "By category", byCat.length ? '<h3>Unpaid purchases</h3><div class="bars">' + byCat.map(([k, v], i) => `<button id="cat-${i}" data-cat="${esc(k)}" aria-pressed="${f.cat === k && f.paid === "no"}"><span>${esc(Categories.name(k))}</span><span class="num">${money(v)}</span><span class="track"><i style="width:${Math.max(0, v / top * 100)}%"></i></span></button>`).join("") + "</div>" : `<p class="info">No unpaid purchases.</p>`, "wrap lg-bars")}<div class="stack2">${side}${roll}</div>`;
 
     const rows = filtered(), listed = new Set(rows.map(p => p.id));
@@ -2019,6 +2023,8 @@ window.Entries = (() => {
     $("more").hidden = listedNow.length === rows.length; $("more").textContent = `Show all ${rows.length}`;
     if (focus && document.activeElement?.id !== focus) $(focus)?.focus({preventScroll: true});
   }
+  /* How much of a statement or a balance is paid. */
+  const paidBar = rows => { const all = sum(rows); return `<div class="b-used">${Boxes.fill(all > 0 ? [all - sum(rows, left), all] : [1, 1])}</div>`; };
   /* Opens the list, which may be hidden, and goes to it. */
   function toList() { unfolded.add(LIST); render(); $("listTitle").scrollIntoView({block: "center"}); }
   const folded = (id, ...what) => App.folded("purchases", id, ...what);
@@ -2209,6 +2215,7 @@ window.Entries = (() => {
       picking = true; all = false; sel.clear(); filtered().forEach(p => sel.add(p.id)); toList();
     }
     else if (b.dataset.pay) App.pay(b.dataset.pay);
+    else if (b.dataset.card) App.openCard(b.dataset.card);
     else if (b.id === "pick") { picking = true; sel.clear(); render(); $("bAll").focus({preventScroll: true}); }
     else if (b.id === "bAll") { const ids = filtered().map(p => p.id); if (sel.size === ids.length) sel.clear(); else ids.forEach(i => sel.add(i)); render(); }
     else if (b.id === "bPaid" || b.id === "bUnpaid") markPaid(b.id === "bPaid");
@@ -2884,21 +2891,9 @@ window.Budget = (() => {
     upTo: (c, h) => how.rows([...c.spend, ...c.income, ...c.deduct], 0, h) && 'part'
   };
   const nice = App.written({ month: 'long', day: 'numeric', year: 'numeric' });
-  // What a press on a box opens: a page, or a key of guide.js, which has a |.
-  const opens = to => to.includes('|') ? Guide.act('open', to) : `data-go="${to}"`;
   const card = (title, html, cls = '') => `<section class="b-card ${cls}"><h2>${title}</h2>${html}</section>`;
   // A card that shows only its title until it is pressed, see App.folded.
   const folded = (id, title, html, cls = 'b-card', n) => App.folded(page, id, title, html, cls, n);
-  const tiles = (list, cls = '') => `<div class="b-tiles ${cls}">${list.map(([k, v, s, to], i) => to ? `<button type="button" class="b-card b-tile" id="b-tile-${i}" ${opens(to)}><span>${k}</span><strong>${v}</strong><small>${s}</small></button>` : `<div class="b-card"><span>${k}</span><strong>${v}</strong><small>${s}</small></div>`).join('')}</div>`;
-  /* A box of the Overview: an icon (data/icons.json), its name, an amount with the words that say what it is, and a bar. id names the box and its icon.
-       n      the amount, or words in its place          say    the words after it
-       bar    [part, whole, next]: how far it is; next is what will surely follow, in a lighter color. Or a drawing of its own
-       a, z   the words under the bar, left and right    chip   words beside the icon
-       to     what it opens       wide   it takes two places       over   it went past its limit */
-  const ICONS = {"spending": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5z\"/><path d=\"M20 12h-4a1.5 1.5 0 0 0 0 3h4\"/>", "payments": "<path d=\"M5 3.5l2 1.3 2-1.3 2 1.3 2-1.3 2 1.3 2-1.3 2 1.3v15.7l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z\"/><path d=\"M8.5 9h7M8.5 12h7M8.5 15h4\"/>", "stipend": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.8.7-2.8 2 0 2.9 5.8 1.3 5.8 4.2 0 1.3-1.3 2-3 2-1.5 0-2.6-.5-3.1-1.5M12 6.3v11.4\"/>", "bank": "<path d=\"M4 9.5L12 4l8 5.5zM5 19.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7\"/>", "savings": "<path d=\"M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5\"/>", "april": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7\"/>", "health": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>", "added": "<path d=\"M4 9h16v4H4zM5.5 13h13v7h-13zM12 9v11M12 9S10.8 4 8.3 4.6 8.5 9 12 9zM12 9s1.2-5 3.7-4.4S15.5 9 12 9z\"/>", "matches": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.3l2.8 2.8L16 9.6\"/>"}, icon = id => `<svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
-  const fill = ([part, whole, next = 0]) => { const p = x => whole > 0 ? Math.min(100, Math.max(0, x / whole * 100)) : 0, done = p(part), rest = Math.min(100 - done, p(next)); return `<span class="b-fill"><i style="width:${done}%"></i>${rest ? `<i class="next" style="width:${rest}%"></i>` : ''}${done + rest < 100 ? '<s></s>' : ''}</span>`; };
-  const box = ({ id, name, n, say = '', bar, a = '', z = '', chip = '', to, wide, over }) => `<button type="button" id="b-box-${id}" class="b-box${wide ? ' wide' : ''}${over ? ' over' : ''}" ${opens(to)}><span class="b-top">${icon(id)}${chip && `<em>${chip}</em>`}</span><span class="b-name">${name}</span><span class="b-say"><strong>${typeof n === 'string' ? n : money(n)}</strong>${say && ` <b>${say}</b>`}</span>${Array.isArray(bar) ? fill(bar) : bar}<small><span>${a}</span>${z && ` <span>${z}</span>`}</small></button>`;
-  const boxes = (...list) => `<div class="b-boxes">${list.map(box).join('')}</div>`;
   const span = () => `${MON[0]} ${calYear(0)} to ${MON[11]} ${calYear(11)}`;
   const seg = (label, key, now, list) => `<div class="b-seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" id="b-${key}-${v}" data-${key}="${v}" aria-pressed="${now === v}">${t}</button>`).join('')}</div>`;
   const periods = (...more) => seg('Period', 'view', ui.view === 'fixes' && !more.length ? 'month' : ui.view, [...more, ['month', 'Month'], ['year', 'Year']]);
@@ -2955,14 +2950,6 @@ window.Budget = (() => {
     const both = `<div class="b-pie">${costs.length ? Ring.draw([...named, ...(small.length ? [gray] : [])].map(part), room) : ''}<ul>${list.join('')}</ul></div>`;
     return phone.matches ? `<section class="b-card">${folded('pie', TITLE, '', '')}${both}</section>` : card(TITLE, both);
   }
-
-  function aprilTile(c) {
-    const t = c.tax;
-    return ['Due in April', money(Math.max(0, t.due)), t.amount ? `${money(t.amount)} - ${money(t.withheld + t.before)} withheld` : 'No April amount yet'];
-  }
-
-  // Bank money left after unpaid bills and what is set aside, for the summary boxes.
-  const freeTile = (c, h, when) => { const x = c.bank.halves[h]; return ['Available Bank Money', money(x.free), `${when}: ${[x.total, ...(x.owed ? [x.owed] : []), x.aside].map(money).join(' - ')}`, 'free|' + h]; };
 
   let dirty = null;
   function render() {
@@ -3054,7 +3041,42 @@ window.Budget = (() => {
   const MONTH = { spot: () => ui.view === 'year' ? [2] : [1, ui.month], get: () => ({ view: ui.view, chosen: ui.chosen, part: ui.part }), set: p => { ({ view: ui.view, chosen: ui.chosen = null, part: ui.part } = p); } };
   function register(name, label, how) { PAGES[name] = how; wire(document.getElementById('view-' + name)); App.view(name, label, () => show(name), how.enter ?? (part => { if (part) unfolded.add(`${name}-${part}`); }), { when: how.when, ...(how.place ?? MONTH) }); }
   return { ...BudgetSums, page: register, close, edit, editOnce, predict, openPage, reveal, focusOn, render, amountHelp, saveLine, saveSettings, toast, st, ui, calYear, STATE,
-    MONTH, draw: { gap, how, nice, card, folded, tiles, icon, boxes, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, chart, pie, bars, catRows, aprilTile, freeTile } };
+    MONTH, draw: { gap, how, nice, card, folded, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, chart, pie, bars, catRows } };
+})();
+</script>
+<script>
+/* The boxes at the top of a page: an icon (data/icons.json), a name, an amount with the words that say what it is, and a bar. Every page draws them with Boxes.of(...).
+   A box: {id, name, n, say, bar, a, z, chip, to, icon, wide, over}
+     id     names the box, and its icon unless icon does        n      the amount, or words in its place
+     say    the words after the amount                          a, z   the words under the bar, left and right
+     bar    [part, whole, next]: how far it is; next is what will surely follow, in a lighter color. Or a drawing of its own, or nothing
+     chip   words beside the icon                               to     what a press opens: a page, or a key of guide.js, which has a |
+     wide   it takes two places, "full" the whole row           over   it went past its limit */
+window.Boxes = (() => {
+  const {money, cent, total} = App, {MON} = App.year, ICONS = {"spending": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5z\"/><path d=\"M20 12h-4a1.5 1.5 0 0 0 0 3h4\"/>", "payments": "<path d=\"M5 3.5l2 1.3 2-1.3 2 1.3 2-1.3 2 1.3 2-1.3 2 1.3v15.7l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z\"/><path d=\"M8.5 9h7M8.5 12h7M8.5 15h4\"/>", "stipend": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.8.7-2.8 2 0 2.9 5.8 1.3 5.8 4.2 0 1.3-1.3 2-3 2-1.5 0-2.6-.5-3.1-1.5M12 6.3v11.4\"/>", "bank": "<path d=\"M4 9.5L12 4l8 5.5zM5 19.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7\"/>", "savings": "<path d=\"M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5\"/>", "april": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7\"/>", "health": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>", "added": "<path d=\"M4 9h16v4H4zM5.5 13h13v7h-13zM12 9v11M12 9S10.8 4 8.3 4.6 8.5 9 12 9zM12 9s1.2-5 3.7-4.4S15.5 9 12 9z\"/>", "matches": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.3l2.8 2.8L16 9.6\"/>", "overview": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "budget": "<path d=\"M4 5h16v15H4zM4 10h16M9 10v10\"/>", "cards": "<path d=\"M3 6h18v13H3zM3 10h18M6.5 15h4\"/>", "first": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M7.5 14h4\"/>", "second": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M12.5 16.5h4\"/>", "in": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5v8.5M8.5 12.7l3.5 3.5 3.5-3.5\"/>", "out": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 16.5V8M8.5 11.3L12 7.8l3.5 3.5\"/>", "refund": "<path d=\"M8.5 5.5L4.5 9.5l4 4M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-4\"/>", "interest": "<path d=\"M6.5 17.5l11-11\"/><circle cx=\"8\" cy=\"8\" r=\"2.6\"/><circle cx=\"16\" cy=\"16\" r=\"2.6\"/>", "reserved": "<path d=\"M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14.5v2\"/>", "predictions": "<path d=\"M4 19.5h16M6.5 16v-4M12 16V6M17.5 16V9\"/>", "years": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01\"/>", "start": "<path d=\"M6 21V4M6 5h11l-2.5 3.5L17 12H6\"/>", "categories": "<path d=\"M4 4.5h7.5l8 8-7 7-8.5-8zM8 8.5h.01\"/>", "mode": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "changes": "<path d=\"M4.5 12a7.5 7.5 0 1 1 2.3 5.4M4.5 18v-3.5H8M12 8v4.3l3 1.8\"/>", "copy": "<path d=\"M4 5h16v11H4zM9 20h6M12 16v4\"/>"};
+  const icon = id => `<svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
+  const fill = ([part, whole, next = 0]) => { const p = x => whole > 0 ? Math.min(100, Math.max(0, x / whole * 100)) : 0, done = p(part), rest = Math.min(100 - done, p(next)); return `<span class="b-fill"><i style="width:${done}%"></i>${rest ? `<i class="next" style="width:${rest}%"></i>` : ""}${done + rest < 100 ? "<s></s>" : ""}</span>`; };
+  const opens = to => to.includes("|") ? Guide.act("open", to) : `data-go="${to}"`;
+  const box = ({id, name, n, say = "", bar = "", a = "", z = "", chip = "", to, icon: own = id, wide, over}) => `<${to ? `button type="button" ${opens(to)}` : "div"} id="b-box-${id}" class="b-box${wide ? " b-wide" : ""}${wide === "full" ? " b-full" : ""}${over ? " over" : ""}"><span class="b-top">${icon(own)}${chip && `<em>${chip}</em>`}</span><span class="b-name">${name}</span><span class="b-say"><strong>${typeof n === "string" ? n : money(n)}</strong>${say && ` <b>${say}</b>`}</span>${Array.isArray(bar) ? fill(bar) : bar}<small><span>${a}</span>${z && ` <span>${z}</span>`}</small></${to ? "button" : "div"}>`;
+  const of = (...list) => `<div class="b-boxes">${list.filter(Boolean).map(box).join("")}</div>`;
+  /* Amounts that follow each other, as columns with one of them marked: the one at, or the last. Those below zero go down from the line. */
+  function columns(list, at = -1) {
+    const top = Math.max(0, ...list), low = Math.min(0, ...list), pc = n => n / (top - low || 1) * 100;
+    return `<span class="b-grown" aria-hidden="true">${list.map((n, k) => `<i${k === (at < 0 ? list.length - 1 : at) ? ' class="on"' : ""} style="height:${pc(Math.abs(n))}%;bottom:${pc(Math.min(n, 0) - low)}%"></i>`).join("")}</span>`;
+  }
+  /* What is left of a limit, or how far past it. */
+  const limit = (left, x) => ({...x, n: Math.abs(left), say: left < 0 ? "over" : x.say, over: left < 0, bar: left < 0 ? [1, 1] : x.bar});
+  const over = (list, f, a, b) => total(list.flatMap(l => l.h[f].slice(a, b + 1)));
+
+  /* The boxes that more than one page has, for the halves a to b of c, which is Budget.of(App.data). more changes or adds to a box. */
+  const spending = (c, a, b, more) => { const s = Dues.toSpend(c, a, b), due = total(s.soon.map(x => x.n)); return limit(s.left, {id: "spending", name: "Spending", say: "left to spend", bar: [s.spent, s.ideal, due], a: `${money(s.spent)} spent${due ? `, ${money(due)} still due` : ""}`, z: `${money(s.ideal)} ideal`, to: `left|${a}|${b}`, ...more}); };
+  // Money that comes in: what is still to come, or what came once that is all.
+  const income = (c, extra, a, b, more) => { const list = c.income.filter(l => !!l.extra === extra), all = over(list, "expect", a, b), got = over(list, "actual", a, b), soon = Math.max(0, cent(all - got)); return {id: extra ? "added" : "stipend", name: extra ? "Added Funding" : "Stipend", n: soon || got, say: soon ? "to come" : "received", bar: [got, all], a: soon ? `${money(got)} received` : "Nothing more to come", to: `income|${+extra}|${a}|${b}`, ...more}; };
+  const payments = (c, i, more) => { const x = Dues.month(c, i), left = cent(x.left + x.old); return {id: "payments", name: "Payments", n: left, say: "left to pay", bar: [x.paid, cent(x.paid + left)], a: `${money(x.paid)} paid`, to: "dues", ...more}; };
+  const bank = (c, h, more) => { const x = c.bank.halves[h], m = h >> 1; return {id: "bank", name: "Available Bank Money", n: x.free, bar: [x.free, x.total], a: "After bills and reserves", z: `of ${money(x.total)} in the bank`, chip: `End of ${MON[m]}${c.state[m] === "done" ? "" : ", predicted"}`, to: "free|" + h, wide: true, ...more}; };
+  const april = (c, more) => { const t = c.tax, held = cent(t.withheld + t.before); return {id: "april", name: "April taxes", n: Math.max(0, t.due), say: "due", bar: [held, t.amount], a: t.amount ? `${money(held)} withheld` : "No April amount yet", to: "income/taxes", ...more}; };
+  const health = (c, a, b, more) => { const list = c.spend.filter(r => r.id === "healthcare"), spent = over(list, "actual", a, b), ideal = over(list, "budget", a, b); return limit(cent(ideal - spent), {id: "health", name: "Healthcare", say: "left", bar: [spent, ideal], a: `${money(spent)} spent`, to: "healthcare", ...more}); };
+  return {of, icon, fill, columns, limit, spending, income, payments, bank, april, health};
 })();
 </script>
 <script>
@@ -3085,7 +3107,7 @@ window.Dues = (() => {
   const ownerOf = (o, rows) => rows.find(({pays}) => cent(total(pays.filter(p => !p.card && p.half === o.half).map(p => p.n)) - o.n) === 0)?.r;
 
   /* The month: {list, earlier, due, paid, left, old}. list: its payments in date order. earlier: what older months left unpaid.
-     An item: {key, name, small, n, left, card: the part of n that is in a card's bill, due: date or null, day: what holds its due day,
+     An item: {key, name, small, n, left, soon: what of left is only predicted, as [[half, amount]], card: the part of n that is in a card's bill, due: date or null, day: what holds its due day,
      paidOn, pay: how to pay it, undo: what to remove} */
   function month(c, m) {
     const at = [2 * m, 2 * m + 1], list = [], closed = c.state[m] === "done", own = new Set(c.matched.values());
@@ -3104,9 +3126,9 @@ window.Dues = (() => {
     const owing = at.map(h => c.owing[h]).filter(o => o.n > 0);
     for (const {r, pays} of rows) {
       const takes = (x, p) => !!x.took?.some(t => t.pay === p.pay); // paid one of the row's named costs, shown there
-      const here = pays.filter(p => p.half >> 1 === m && !own.has(p.pay)), row = r.id !== "one-time" && isDue(r); let cell = 0, cash = 0, card = 0;
+      const here = pays.filter(p => p.half >> 1 === m && !own.has(p.pay)), row = r.id !== "one-time" && isDue(r), halves = []; let cell = 0, cash = 0, card = 0;
       for (const h of at) {
-        const used = here.filter(p => p.half === h), mine = Math.min(r.h.soon[h], Math.max(0, r.due[h] || 0)), rest = put(used); let soon = cent(r.h.soon[h] - mine); cell = cent(cell + mine);
+        const used = here.filter(p => p.half === h), mine = Math.min(r.h.soon[h], Math.max(0, r.due[h] || 0)), rest = put(used); let soon = cent(r.h.soon[h] - mine); cell = cent(cell + mine); halves.push([h, mine]);
         for (const x of r.items) if (x.half === h && !x.entry && (x.amount > 0 || (x.paidBy && x.was > 0))) {
           const item = {key: "once-" + x.id, name: x.auto ? "April taxes" : x.name, small: x.auto ? "Your April amount minus tax withheld" : "One-time payment", due: dateOf(m, x.day), day: x.auto ? null : ["once", x.id]};
           if (x.paidBy) { matched(x.paidBy, item); continue; }
@@ -3115,7 +3137,7 @@ window.Dues = (() => {
           const from = put(x.took ? used.filter(p => takes(x, p)) : used), left = closed ? 0 : x.left ?? Math.min(x.amount, soon), covered = cent(x.amount - left), bank = x.took ? from.cash : Math.min(covered, rest.cash), bill = x.took ? from.card : closed ? 0 : Math.min(cent(covered - bank), rest.card), n = cent(bank + bill + left);
           soon = cent(soon - left); rest.cash = cent(rest.cash - bank); rest.card = cent(rest.card - bill);
           if (!n) continue; // finished without it
-          list.push({...item, small: inBill(from, bill, n) || (left && covered ? `The rest of ${money(x.amount)}` : item.small), n, card: bill, left, guess: true, paidOn: bank || bill ? from.paidOn : null, pay: ["add", {lineId: r.id, note: item.name, amount: left, plan: "once|" + x.id}], undo: bank ? from.undo : []});
+          list.push({...item, small: inBill(from, bill, n) || (left && covered ? `The rest of ${money(x.amount)}` : item.small), n, card: bill, left, soon: [[h, left]], guess: true, paidOn: bank || bill ? from.paidOn : null, pay: ["add", {lineId: r.id, note: item.name, amount: left, plan: "once|" + x.id}], undo: bank ? from.undo : []});
         }
         const o = owing.find(o => o.half === h && cent(o.n - rest.cash) === 0);
         if (o) { owing.splice(owing.indexOf(o), 1); rest.cash = 0; list.push({...owedItem(o, r.name, "Recorded, not paid yet"), due: dateOf(m, r.dueDay), day: r.loans ? null : ["row", r.id]}); if (!o.left) list.at(-1).small = ""; }
@@ -3124,7 +3146,7 @@ window.Dues = (() => {
       if (!row) card = 0; // only the rows of this page show what a card paid
       const plan = total(at.map(h => r.due[h] || 0)), paid = cent(cash + card), left = paid > 0 && cell <= plan * .02 ? 0 : cell, n = cent(paid + left), others = put(here.filter(p => !r.items.some(x => takes(x, p)))); // a cent or two less than predicted is still paid
       const item = {key: "row-" + r.id, name: r.id === "one-time" ? "Other one-time payments" : r.name, small: "", due: dateOf(m, r.dueDay), day: r.id === "one-time" || r.loans ? null : ["row", r.id]};
-      if ((row && left > 0) || paid > 0 && (row || r.id === "one-time")) list.push({...item, small: inBill(others, card, n) || (left ? "Predicted" : ""), n, card, left, guess: true, paidOn: paid ? others.paidOn : null, pay: ["add", {lineId: r.id, amount: left, plan: `row|${r.id}|${at.find(h => r.h.soon[h] > 0 && r.due[h] > 0)}`}], undo: others.undo});
+      if ((row && left > 0) || paid > 0 && (row || r.id === "one-time")) list.push({...item, small: inBill(others, card, n) || (left ? "Predicted" : ""), n, card, left, soon: left ? halves : [], guess: true, paidOn: paid ? others.paidOn : null, pay: ["add", {lineId: r.id, amount: left, plan: `row|${r.id}|${at.find(h => r.h.soon[h] > 0 && r.due[h] > 0)}`}], undo: others.undo});
       if (row) for (const h of at) if (c.matched.has(`row|${r.id}|${h}`)) matched(c.matched.get(`row|${r.id}|${h}`), {...item, key: `${item.key}-${h}`});
     }
     for (const o of owing) list.push({...owedItem(o, "Other Not Paid", "Recorded, not paid yet"), due: null});
@@ -3138,8 +3160,6 @@ window.Dues = (() => {
 
   const short = App.written({month: "short", day: "numeric"}), long = App.written({month: "long", day: "numeric"}), data = v => esc(JSON.stringify(v));
   const payButton = (d, m, id) => `<button type="button" id="${id}" data-dupay="${data(d.pay)}" data-m="${m}" aria-label="Pay ${esc(d.name)}, ${money(d.left)}">${cent(d.n - d.left) > 0 ? "Pay rest" : "Pay"}</button>`;
-  /* The box of a month x that says what is left to pay, here, on the Overview and in the Budget. */
-  const tile = (x, m) => ["Left to pay", money(x.left + x.old), x.old ? x.left ? `${money(x.left)} in ${MON[m]}, ${money(x.old)} from earlier` : "from earlier months" : `due in ${MON[m]}`];
 
   /* The page. What is not paid stands first. What is paid, the older bills and the next month wait behind arrows, each with its sum. */
   function view(c, m) {
@@ -3149,12 +3169,13 @@ window.Dues = (() => {
       const [mark, said] = d.left ? some ? ["some", "Partly paid"] : ["no", "Not paid"] : ["yes", "Paid"], set = d.day && (d.due || !d.paidOn || d.day[0] === "row") ? `<button type="button" class="b-link" id="${id}-day" data-duday="${data([d.day, d.name])}" aria-label="${d.due ? "Change" : "Set"} the due day of ${esc(d.name)}">${d.due ? "Change day" : "Set due day"}</button>` : "";
       return `<tr class="${d.left ? "" : "du-paid"}"><td class="du-c"><span class="du-box du-${mark}" role="img" aria-label="${said}"></span></td>
         <td class="du-d">${at ? short(at) : d.from || "No date"}${set}</td><th scope="row">${esc(d.name)}${d.small ? `<small>${esc(d.small)}</small>` : ""}</th><td class="du-n">${about(d.n, d.guess ? guess(d.n, d.n - d.left) : "")}</td>
-        <td class="du-s">${d.left ? some ? `${money(d.n - d.left)} paid<small>${money(d.left)} left</small>` : "Not paid" : d.paidOn ? `Paid ${short(d.paidOn)}` : "Paid"}</td><td class="du-p">${d.left && d.pay ? payButton(d, m, id + "-pay") : !d.left && d.undo.length ? `<button type="button" class="b-link" id="${id}-undo" data-dudrop="${data([d.name, d.undo])}" aria-label="Undo the payment of ${esc(d.name)}">Undo</button>` : ""}</td></tr>`;
+        <td class="du-s">${d.left ? some ? `${money(d.n - d.left)} paid${Boxes.fill([d.n - d.left, d.n])}<small>${money(d.left)} left</small>` : "Not paid" : d.paidOn ? `Paid ${short(d.paidOn)}` : "Paid"}</td><td class="du-p">${d.left && d.pay ? payButton(d, m, id + "-pay") : !d.left && d.undo.length ? `<button type="button" class="b-link" id="${id}-undo" data-dudrop="${data([d.name, d.undo])}" aria-label="Undo the payment of ${esc(d.name)}">Undo</button>` : ""}</td></tr>`;
     };
     const table = (list, key, m) => `<table class="du-list"><thead><tr><th><span class="b-sr">Paid</span></th><th>Date</th><th>Type</th><th class="du-n">Amount</th><th>Status</th><th><span class="b-sr">Pay</span></th></tr></thead><tbody>${list.map(d => line(d, key, m)).join("")}</tbody></table>${list.some(d => d.card) ? '<p class="b-dim b-small">Costs in a card bill are not added again.</p>' : ""}`;
     const more = (key, title, list, n, m) => list.length ? App.folded("dues", key, title, table(list, key, m), "b-card", money(n)) : "";
     const open = x.list.filter(d => d.left), paid = x.list.filter(d => !d.left);
-    return {tiles: [tile(x, m), ["Already paid", money(x.paid), `of ${money(x.due)} due in ${MON[m]}`]],
+    const all = cent(x.paid + x.left + x.old);
+    return {box: {id: "payments", name: "Left to pay", n: cent(x.left + x.old), say: "", bar: [x.paid, all, x.left], a: `${money(x.paid)} paid${x.left ? `, ${money(x.left)} left in ${MON[m]}` : ""}`, z: x.old ? `${money(x.old)} from earlier months` : "", wide: "full"},
       html: `<section class="du-part" id="du-now"><h2>Due in ${MON[m]}</h2>${open.length ? table(open, "now", m) : `<p class="b-dim">${paid.length ? `Nothing is left to pay in ${MON[m]}.` : "Nothing is due."}</p>`}</section>
         ${more("paid", `Paid in ${MON[m]} (${paid.length})`, paid, total(paid.map(d => d.n - (d.card || 0))), m)}${more("old", `Older bills (${x.earlier.length})`, x.earlier, x.old, m)}${next ? more("next", `Next, ${MON[m + 1]}`, next, total(next.map(d => d.left)), m + 1) : ""}
         <p class="b-dim b-small">Card bills have the purchases recorded so far.</p><button type="button" class="b-link" id="du-rows" data-go="settings/dues">Choose the rows on this page</button>`};
@@ -3164,7 +3185,7 @@ window.Dues = (() => {
      such as rent (soon: [{name, n}]). A card bill or any other cost that is recorded and not paid yet is in the recorded ones already. */
   function toSpend(c, a, b) {
     const over = f => total(c.tot.spend.h[f].slice(a, b + 1)), soon = new Map();
-    for (let m = a >> 1; m <= b >> 1; m++) for (const d of month(c, m).list) if (d.guess && d.left > 0) soon.set(d.key, {name: d.name, n: cent(d.left + (soon.get(d.key)?.n ?? 0))});
+    for (let m = a >> 1; m <= b >> 1; m++) for (const d of month(c, m).list) { const n = total((d.soon ?? []).filter(([h]) => h >= a && h <= b).map(([, n]) => n)); if (d.left > 0 && n) soon.set(d.key, {name: d.name, n: cent(n + (soon.get(d.key)?.n ?? 0))}); }
     const x = {ideal: over("budget"), spent: over("actual"), soon: [...soon.values()]};
     return {...x, left: cent(x.ideal - x.spent - total(x.soon.map(s => s.n)))};
   }
@@ -3224,8 +3245,8 @@ window.Dues = (() => {
   });
   Budget.page("dues", "Payments due", {
     draw(c) {
-      const {ui, draw: {head, picker, tiles}} = Budget, x = view(c, ui.month);
-      return head("Payments due", picker()) + tiles(x.tiles) + x.html;
+      const {ui, draw: {head, picker}} = Budget, x = view(c, ui.month);
+      return head("Payments due", picker()) + Boxes.of(x.box) + x.html;
     },
     enter() { Budget.ui.chosen = null; }, // the menu opens it at the first month not finished
     place: {spot: () => [Budget.ui.month], when: () => Budget.draw.monthName(), get: () => ({chosen: Budget.ui.chosen}), set: p => { Budget.ui.chosen = p.chosen ?? null; }} // always a month, also when the Budget shows the year
@@ -3233,7 +3254,7 @@ window.Dues = (() => {
   /* For Settings: the rows that can be on the page, and whether each is; and putting one on or off. */
   const rows = c => c.spend.filter(r => r.id && r.id !== "one-time").map(r => ({row: r, on: isDue(r)}));
   const keep = (id, on) => Budget.saveSettings({dueRows: {...setting("main").dueRows, [id]: on}}, `${App.data.budget_lines.find(l => l.id === id).name} is ${on ? "on" : "off"} the Payments due page.`);
-  return {month, view, tile, toSpend, nextCard, rows, keep};
+  return {month, view, toSpend, nextCard, rows, keep};
 })();
 </script>
 <script>
@@ -3325,18 +3346,19 @@ window.Terms = (() => {
     };
     const card = x => {
       const {term: t, rows} = x, loan = t.kind === "loan", id = esc(t.id), past = rows.findLast(r => r.date <= App.today()), end = rows.at(-1), next = rows.find(r => r.state !== "real" && (r.date > App.today() || r.state === "open")), S = now(t);
-      const facts = loan ? [["Left to pay", money(past?.balance ?? S.amount), past ? `after ${day(past.date)}` : `on ${day(S.date)}`], ["Each month", money(t.payment), `on day ${num(t.first)[2]}`], ["Last payment", end ? day(end.date) : "None", end ? money(end.amount) : ""], ["Interest still to pay", money(total(rows.filter(r => r.state === "open").map(r => r.interest))), "until it is paid off"]]
-        : [["In it now", money(past?.balance ?? S.amount), past ? `after the interest of ${day(past.date)}` : `on ${day(S.date)}`], ["Next interest", next ? money(next.amount) : "None", next ? day(next.date) : "it has ended"], [t.end ? "At the end" : "In two years", money(end?.balance ?? S.amount), end ? day(end.date) : ""], ["Interest in total", money(total(rows.map(r => r.amount))), t.since ? `from ${day(S.date)}` : `from ${day(t.start)}`]];
+      const so = cent((past?.balance ?? S.amount) - S.amount), sum = total(rows.map(r => r.amount)), got = total(rows.filter(r => r.date <= App.today()).map(r => r.amount)), days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+      const boxes = loan ? [{id: `${id}-owed`, icon: "payments", name: "Left to pay", n: past?.balance ?? S.amount, bar: [-so, S.amount], a: `${money(-so)} paid off`, z: `of ${money(S.amount)}`, wide: true}, {id: `${id}-each`, icon: "april", name: "Each month", n: t.payment, a: `On day ${num(t.first)[2]}`}, {id: `${id}-rest`, icon: "interest", name: "Interest still to pay", n: total(rows.filter(r => r.state === "open").map(r => r.interest)), a: end ? `Last payment ${day(end.date)}` : ""}]
+        : [{id: `${id}-held`, icon: "bank", name: "In it now", n: past?.balance ?? S.amount, chip: end && `${money(end.balance)} ${t.end ? "at the end" : "in two years"}`, bar: t.end ? [Math.min(days(t.start, t.end), days(t.start, App.today())), days(t.start, t.end)] : "", a: t.end ? day(t.start) : past ? `After the interest of ${day(past.date)}` : `On ${day(S.date)}`, z: t.end ? day(t.end) : "", wide: true}, {id: `${id}-next`, icon: "april", name: "Next interest", n: next ? next.amount : "None", a: next ? day(next.date) : "It has ended"}, {id: `${id}-sum`, icon: "interest", name: "Interest in total", n: sum, bar: [got, sum], a: `${money(got)} so far`}];
       const about = loan ? `${pct(t.rate)} a year. Counts in ${esc(App.data.budget_lines.find(l => l.id === t.line)?.name ?? "a removed row")}.` : `${pct(t.rate)} APY. ${esc(accountName(t.account))}, ${day(t.start)}${t.end ? ` to ${day(t.end)}` : ", no end date"}. ${t.to ? `The interest goes to ${esc(accountName(t.to))}.` : "The interest stays in it."}`;
-      return `<section class="b-card" id="tm-${id}"><div class="tm-head"><div><h2>${esc(t.name)}</h2><p class="b-dim">${about}</p></div><div class="tm-acts">${!loan && next ? `<button type="button" id="tm-rec-${id}" data-term="record" data-id="${id}">Record real interest</button>` : ""}<button type="button" id="tm-edit-${id}" data-term="edit" data-id="${id}" aria-label="Change ${esc(t.name)}">Change</button></div></div>
-        <dl class="tm-facts">${facts.map(([k, v, s]) => `<div><dt>${k}</dt><dd>${v}<small>${s}</small></dd></div>`).join("")}</dl>${table(x)}</section>`;
+      return `<section class="tm-one" id="tm-${id}"><div class="tm-head"><div><h2>${esc(t.name)}</h2><p class="b-dim">${about}</p></div><div class="tm-acts">${!loan && next ? `<button type="button" id="tm-rec-${id}" data-term="record" data-id="${id}">Record real interest</button>` : ""}<button type="button" id="tm-edit-${id}" data-term="edit" data-id="${id}" aria-label="Change ${esc(t.name)}">Change</button></div></div>
+        ${Boxes.of(...boxes)}${App.folded("terms", `rows-${id}`, loan ? "Payments by date" : "Interest by date", table(x), "b-card")}</section>`;
     };
-    return `<div class="b-page"><header class="b-head"><h1>Loans and interest</h1></header><p class="b-lead">Loans and interest-bearing accounts until they end, also after this budget year. Their payments and interest are predictions until you record the real amounts.</p>
+    return `<div class="b-page"><header class="b-head"><h1>Loans and interest</h1></header><p class="b-lead">Payments and interest are predictions until you record the real amounts.</p>
       <div class="tm-new"><button type="button" class="b-main" id="tm-fund" data-term="fund">Add an interest-bearing account</button><button type="button" id="tm-loan" data-term="loan">Add a loan</button></div>
       ${all.map(card).join("") || '<section class="b-card"><p>Nothing here yet. Add a savings account or certificate that earns interest, or a loan you are paying off.</p></section>'}</div>`;
   }
   const main = Object.assign(document.createElement("main"), {id: "view-terms", hidden: true}); $("view-healthcare").after(main);
-  const render = () => { const focus = document.activeElement?.id, shut = [...main.querySelectorAll("details")].map(d => d.open), had = main.dataset.n; main.innerHTML = view(Budget.of(App.data)); const D = main.querySelectorAll("details"); if (had === String(D.length)) D.forEach((d, i) => { d.open = shut[i]; }); main.dataset.n = D.length; if (focus && main.querySelector("#" + CSS.escape(focus))) $(focus).focus({preventScroll: true}); };
+  const render = () => { const focus = document.activeElement?.id, shut = [...main.querySelectorAll(".tm-year")].map(d => d.open), had = main.dataset.n; main.innerHTML = view(Budget.of(App.data)); const D = main.querySelectorAll(".tm-year"); if (had === String(D.length)) D.forEach((d, i) => { d.open = shut[i]; }); main.dataset.n = D.length; if (focus && main.querySelector("#" + CSS.escape(focus))) $(focus).focus({preventScroll: true}); };
   App.view("terms", "Loans and interest", render);
 
   /* ---- the form ---- */
@@ -4697,9 +4719,10 @@ window.BankMonths = (() => {
     if (first) return card("b-alert", `The first difference is in ${MON[first.m]}`, [`Your bank held ${money(first.real.value)}. That is ${money(Math.abs(first.diff))} ${first.diff > 0 ? "more" : "less"} than the ${money(first.end)} expected.`,
       unsure(first.real), first.since === null && first.m ? `No month before it was checked, so the difference can come from any month since ${MON[0]}.` : first.since !== null && first.since < first.m - 1 ? `It appeared after ${MON[first.since]}, the last month that matched.` : "", hint(r, first), first.guess ? `Some ${MON[first.m]} amounts are still predictions. Record them first.` : ""]);
     const soon = uncounted(comp, r, upto);
-    if (x.diff === undefined) return card("", `${money(x.end)} at the end of ${MON[upto]}`, [`Calculated from everything that came in and went out${x.guess ? ", with predictions for what is not recorded yet" : ""}. ${x.real.have ? `${x.real.have} of ${x.real.need} accounts have a real balance, and the rest are calculated.` : "You don't have to type a balance. If you type or import a real one, it is compared with this."}`, soon > 0 && App.same(x.end - soon, comp.bank.halves[2 * upto + 1].total) ? `The Overview shows ${money(x.end - soon)}. It also takes off ${money(soon)} of predicted costs that are not recorded yet.` : "", done.length ? `${MON[done.at(-1).m]} matches.` : ""]);
+    const last = done.at(-1), p = power(comp, r, upto), box = Boxes.of({id: "check", icon: "bank", name: "Total Bank Money", n: p.bank, chip: `End of ${MON[upto]}${x.guess ? ", predicted" : ""}`, bar: [p.free, p.bank], a: `${money(p.free)} purchasing power`, z: last ? `${MON[last.m]} matches` : "", wide: "full"});
+    if (x.diff === undefined) return `<div class="b-check" role="status">${box}${folded("why", "How it is calculated", [`Calculated from everything that came in and went out${x.guess ? ", with predictions for what is not recorded yet" : ""}. ${x.real.have ? `${x.real.have} of ${x.real.need} accounts have a real balance, and the rest are calculated.` : "You don't have to type a balance. If you type or import a real one, it is compared with this."}`, soon > 0 && App.same(x.end - soon, comp.bank.halves[2 * upto + 1].total) ? `The Overview shows ${money(x.end - soon)}. It also takes off ${money(soon)} of predicted costs that are not recorded yet.` : ""].filter(Boolean).map(t => `<p>${t}</p>`).join(""))}</div>`;
     const gaps = list.filter(y => y.diff === undefined).map(y => MON[y.m]);
-    return card("ok", `Everything matches up to ${MON[upto]}`, [`Your bank held ${money(x.real.value)} on ${lastDay(upto)}, exactly what your funds and payments add up to.`, unsure(x.real), gaps.length ? `Not checked one by one: ${gaps.join(", ")}.` : "", x.guess ? `Some ${MON[upto]} amounts are still predictions.` : ""]);
+    return box + card("ok", `Everything matches up to ${MON[upto]}`, [`Your bank held ${money(x.real.value)} on ${lastDay(upto)}, exactly what your funds and payments add up to.`, unsure(x.real), gaps.length ? `Not checked one by one: ${gaps.join(", ")}.` : "", x.guess ? `Some ${MON[upto]} amounts are still predictions.` : ""]);
   }
   /* Everything but the answer opens and closes. */
   const folded = (id, title, html, n) => App.folded("banks", id, title, html, "b-card", n), unfold = id => App.unfolded.add("banks-" + id);
@@ -4775,7 +4798,7 @@ window.BankMonths = (() => {
   function row(c) {
     if (setting("main").savStart == null) return "";
     const list = calc(c).months.filter(y => y.diff !== undefined), first = list.find(y => y.fresh), x = list.at(-1); if (!x) return "";
-    if (!first) return `<button type="button" class="b-box b-line" id="b-gobanks" data-go="banks/months">${Budget.draw.icon("matches")}<strong>Bank matches up to ${MON[x.m]}</strong></button>`;
+    if (!first) return `<button type="button" class="b-box b-line" id="b-gobanks" data-go="banks/months">${Boxes.icon("matches")}<strong>Bank matches up to ${MON[x.m]}</strong></button>`;
     return `<section class="b-card b-row b-alert"><div><h2>Your bank money does not match in ${MON[first.m]}</h2><p>Your bank held ${money(first.real.value)} on ${lastDay(first.m)}, but ${money(first.end)} was expected. The difference is ${money(Math.abs(first.diff))}.</p></div><button type="button" id="b-gobanks" data-go="banks/months">Open the month-end check</button></section>`;
   }
   /* Opens the page at one month, with the balances of its accounts to compare. */
@@ -4996,15 +5019,17 @@ window.Ledger = (() => {
     const seen = [...new Set(mine.map(x => monthOf(x.date)))].sort((a, b) => b - a); if (f.month !== "" && !seen.includes(+f.month)) f.month = "";
     const cats = [...new Map(mine.map(x => x.counts))].sort((a, b) => a[1].localeCompare(b[1])); if (f.cat && !cats.some(([k]) => k === f.cat)) f.cat = "";
     if (!todo.length && f.state === "need") f.state = "";
-    const shown = mine.filter(x => f.month === "" || monthOf(x.date) === +f.month), own = f.account ? shown : real(shown), when = f.month === "" ? "this budget year" : `in ${MON[f.month]}`, moved = f.account ? into(shown) - into(real(shown)) : 0;
+    const shown = mine.filter(x => f.month === "" || monthOf(x.date) === +f.month), own = f.account ? shown : real(shown), when = f.month === "" ? "This budget year" : `In ${MON[f.month]}`, moved = f.account ? into(shown) - into(real(shown)) : 0;
     const sums = A.map(a => ({a, list: shown.filter(x => x.account === a.id), last: today(a.id, every)})), held = sums.filter(s => s.last.n !== null), one = sums.find(s => s.a.id === f.account);
+    /* What was there at the end of each month that is known, and now. */
+    const now = monthOf(lastDay()), course = Array.from({length: now + 1}, (_, m) => sums.filter(s => !f.account || s.a.id === f.account).map(s => m === now ? s.last.n : balance(s.a.id, every, m).n)).filter(list => !list.includes(null)).map(total), got = into(own), gone = -outOf(own), most = Math.max(got, gone);
     const ready = BankFiles.received(c).filter(g => g.state === "new" && g.lines.some(t => mine.some(x => x.tx === t)));
     const opened = el.querySelector(".f-more")?.ariaExpanded === "true";
     el.innerHTML = `<div class="tabs scroll" role="group" aria-label="Accounts">${[{id: "", name: "All accounts"}, ...A.map(a => ({id: a.id, name: accountName(a.id)}))].map(a => `<button type="button" id="lg-tab-${esc(a.id)}" data-lg="open" data-id="${esc(a.id)}" aria-pressed="${a.id === f.account}">${esc(a.name)}</button>`).join("")}<button type="button" class="add" id="lg-newacc" data-lg="account" data-id="">+ Add account</button></div>
       <section class="band"><div class="head"><h1>${f.account ? esc(accountName(f.account)) : "All bank accounts"}</h1><div class="acts">${f.account ? `<button type="button" id="lg-set" data-lg="account" data-id="${esc(f.account)}">Account settings</button>` : ""}${f.account && /certificate/i.test(one.a.kind) ? "" : '<button type="button" id="lg-imp" data-lg="import">Import statement</button>'}<button type="button" class="main lg-add" id="lg-add" data-lg="add">Add money in or out</button></div></div>
-      <dl><div><dt>${f.account ? "In this account" : "In all accounts"}${lastDay() === App.today() ? " today" : ""}</dt><dd>${f.account ? one.last.n === null ? "Not known" : money(one.last.n) : money(total(held.map(s => s.last.n)))}<small>${f.account ? one.last.text : `${short(lastDay())}, from everything recorded so far${held.length < A.length ? `, ${held.length} of ${A.length} accounts` : ""}`}</small></dd></div>
-      <div><dt>Money in</dt><dd>${money(into(own))}<small>${when}${cent(moved) ? `, ${money(moved)} of it from your own accounts` : f.account ? "" : ", without moves between your accounts"}</small></dd></div>
-      <div><dt>Money out</dt><dd>${money(-outOf(own))}<small>${when}${f.account && outOf(shown) !== outOf(real(shown)) ? `, ${money(outOf(real(shown)) - outOf(shown))} of it to your own accounts` : f.account ? "" : ", card payments included"}</small></dd></div></dl></section>
+      ${Boxes.of({id: "held", icon: "bank", name: `${f.account ? "In this account" : "In all accounts"}${lastDay() === App.today() ? " today" : ""}`, n: f.account ? one.last.n ?? "Not known" : total(held.map(s => s.last.n)), bar: course.length > 1 ? Boxes.columns(course) : "", a: f.account ? one.last.text : `${short(lastDay())}, from everything recorded so far${held.length < A.length ? `, ${held.length} of ${A.length} accounts` : ""}`, wide: true},
+        {id: "in", name: "Money in", n: got, bar: [got, most], a: when, z: cent(moved) ? `${money(moved)} from your own accounts` : f.account ? "" : "Own moves left out"},
+        {id: "out", name: "Money out", n: gone, bar: [gone, most], a: when, z: f.account && outOf(shown) !== outOf(real(shown)) ? `${money(outOf(real(shown)) - outOf(shown))} to your own accounts` : f.account ? "" : "With card payments"})}</section>
       ${!f.account && loose().length ? `<section class="wrap lg-loose"><h2>Which account paid these?</h2><p class="info">Until you choose, no account's balance has them.</p>${loose().map(p => `<label>${esc(cardName(p.cardId))} card, ${money(p.amount)}, ${day(p.date)}<select id="lg-from-${esc(p.id)}" data-payfrom="${esc(p.id)}"><option value="">Choose an account</option>${A.map(a => `<option value="${esc(a.id)}">${esc(accountName(a.id))}</option>`).join("")}</select></label>`).join("")}</section>` : ""}
       ${todo.length ? `<section class="lg-todo" role="status"><p><b aria-hidden="true">!</b>${todo.length} ${todo.length === 1 ? "line needs" : "lines need"} you. ${todo.length === 1 ? "It is" : "They are"} marked in the list.</p><div class="acts"><button type="button" id="lg-need" data-lg="need" aria-pressed="${f.state === "need"}">${f.state === "need" ? "Show every line" : "Show only these"}</button>${ready.length ? `<button type="button" class="main" id="lg-all" data-lg="all">Add ${ready.length === 1 ? "the" : `all ${ready.length}`} received, ${money(sum(ready))}</button>` : ""}</div></section>` : ""}
       ${folded("transactions", "Transactions", `<div class="filters"><label>Search<input id="lg-text" data-f="text" type="search" placeholder="Text or amount" value="${esc(f.text)}"></label><button type="button" class="f-more" aria-expanded="${opened}">Filter</button>${act("Clear", "clear", "", "2", "link f-clear slim")}${pick("month", "Month", "All months", seen.map(m => [m, `${MON[m]} ${App.year.of(m)}`]), f.month)}${pick("way", "In or out", "In and out", [["in", "Money in"], ["out", "Money out"]], f.way)}${pick("cat", "Counts as", "Everything", cats, f.cat)}${pick("state", "Show", "All lines", [["need", `Needs you (${todo.length})`], ["file", "From statements"], ["hand", "Entered by you"]], f.state)}<label>Sort<select id="lg-sort" data-f="sort">${[["new", "Newest first"], ["old", "Oldest first"], ["big", "Largest first"]].map(([v, t]) => `<option value="${v}"${v === f.sort ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
@@ -5047,8 +5072,8 @@ window.Ledger = (() => {
     return `<div class="wrap lg-files"><h2>Imported statements</h2><ul>${list.map(x => `<li><div class="lg-days">${["from", "to"].map(k => `<label>${k === "from" ? "First day" : "Last day"}<b>${day(x[k])}</b><input type="date" id="lg-${k}-${esc(x.id)}" data-file="${esc(x.id)}" data-k="${k}" value="${esc(x[k])}"></label>`).join("")}</div><small>${data.bank_tx.filter(t => t.fileId === x.id).length} lines</small>${act("Remove", "unfile", x.id, x.id, "link danger")}</li>`).join("")}</ul></div>`;
   }
   function byAccount(sums, every) {
-    const to = id => data.bank_files.filter(x => x.accountId === id).map(x => x.to).sort().at(-1);
-    return folded("byaccount", "By account", `<table><thead><tr><th>Account</th><th class="num">In</th><th class="num">Out</th><th class="num">Balance</th></tr></thead><tbody>${sums.map(({a, list, last}) => `<tr><td>${act(accountName(a.id), "open", a.id, "row" + a.id, "link")}${to(a.id) ? `<small>Statement to ${day(to(a.id))}</small>` : ""}</td><td class="num">${money(into(list))}</td><td class="num">${money(-outOf(list))}</td><td class="num">${last.n === null ? "Not known" : money(last.n)}</td></tr>`).join("")}</tbody></table><p class="info">Moves between your accounts are counted here for each one.</p>`, "wrap stmts");
+    const whole = total(sums.map(s => Math.max(0, s.last.n ?? 0))), to = id => data.bank_files.filter(x => x.accountId === id).map(x => x.to).sort().at(-1);
+    return folded("byaccount", "By account", `<table><thead><tr><th>Account</th><th class="num">In</th><th class="num">Out</th><th class="num">Balance</th></tr></thead><tbody>${sums.map(({a, list, last}) => `<tr><td>${act(accountName(a.id), "open", a.id, "row" + a.id, "link")}${to(a.id) ? `<small>Statement to ${day(to(a.id))}</small>` : ""}${last.n > 0 ? `<div class="b-used">${Boxes.fill([last.n, whole])}</div>` : ""}</td><td class="num">${money(into(list))}</td><td class="num">${money(-outOf(list))}</td><td class="num">${last.n === null ? "Not known" : money(last.n)}</td></tr>`).join("")}</tbody></table><p class="info">Moves between your accounts are counted here for each one.</p>`, "wrap stmts");
   }
 
   /* ---- what the buttons do ---- */
@@ -5349,6 +5374,7 @@ window.Fixes = (() => {
 window.Settings = (() => {
   const {$, esc, money, cent, cards, accounts, accountName} = App, {MON} = App.year;
   const GROUPS = {Budget: ["categories", "dues"], Accounts: ["cards", "banks"], Year: ["years", "start"], App: ["mode", "changes", "copy"]}, PARTS = {};
+  const ICON = {dues: "payments", banks: "bank"}; // where the icon has another name, see boxes.js
   let open = "", asked = ""; // open: the part on screen. asked: the one that was opened, "" for only the list
   const of = g => GROUPS[g].map(id => PARTS[id]).filter(p => p && (p.when?.() ?? true)), all = () => Object.keys(GROUPS).flatMap(of), wide = matchMedia("(min-width:900px)");
   function part(id, name, how) { PARTS[id] = {id, name, ...how}; }
@@ -5356,7 +5382,7 @@ window.Settings = (() => {
   Budget.page("settings", "Settings", {
     draw(c) {
       const now = all().find(p => p.id === asked) ?? all()[0]; open = now.id;
-      const list = Object.keys(GROUPS).filter(g => of(g).length).map(g => `<h2>${g}</h2>${of(g).map(p => `<button type="button" id="s-go-${p.id}" data-part="${p.id}"${p === now ? ' aria-current="page"' : ""}><b>${esc(p.name)}</b><small>${esc(p.about())}</small></button>`).join("")}`).join("");
+      const list = Object.keys(GROUPS).filter(g => of(g).length).map(g => `<h2>${g}</h2>${of(g).map(p => `<button type="button" id="s-go-${p.id}" data-part="${p.id}"${p === now ? ' aria-current="page"' : ""}>${Boxes.icon(ICON[p.id] ?? p.id)}<b>${esc(p.name)}</b><small>${esc(p.about())}</small></button>`).join("")}`).join("");
       return `<header class="b-head s-head${asked ? " s-in" : ""}"><button type="button" class="b-link" id="s-up" data-part="">Settings</button><h1><span>Settings</span><span>${esc(now.name)}</span></h1></header>
         <div class="s-page${asked ? " s-in" : ""}"><nav class="s-list" aria-label="Settings">${list}</nav><div class="s-part" id="s-part">${now.html?.(c) ?? ""}</div></div>`;
     },
@@ -5436,7 +5462,7 @@ window.Settings = (() => {
 /* Overview: a month or the whole year at a glance. */
 {
   const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui } = Budget;
-  const { folded, boxes, head, picker, periods, periodName, bars, catRows } = Budget.draw;
+  const { folded, head, picker, periods, periodName, bars, catRows } = Budget.draw;
 
   const see = (section, text) => `<button type="button" class="b-link" data-see="${section}">${text}</button>`; // a section of the Budget
 
@@ -5446,31 +5472,19 @@ window.Settings = (() => {
       <tfoot><tr><th scope="row">Year<small>Each amount counted once</small></th><td>${money(P.start)}</td><td>${some(P.fresh, P.months)}</td><td>${some(P.total, P.months)}</td></tr></tfoot></table></div><p class="b-dim b-small">Recorded amounts you have not paid move to the next month. Predictions stay in their own month.</p>`);
   }
 
-  // Year Savings at the end of each month, as columns. Below the starting amount they go down from the line.
-  function columns(list) {
-    const top = Math.max(0, ...list), low = Math.min(0, ...list), pc = n => n / (top - low || 1) * 100;
-    return `<span class="b-grown" aria-hidden="true">${list.map(n => `<i style="height:${pc(Math.abs(n))}%;bottom:${pc(Math.min(n, 0) - low)}%"></i>`).join('')}</span>`;
-  }
-
   function draw(c) {
-    const yr = ui.view === 'year', i = ui.month, a = yr ? 0 : 2 * i, last = yr ? 23 : 2 * i + 1, m = last >> 1, end = c.bank.halves[last], over = (list, f) => add(list.flatMap(l => l.h[f].slice(a, last + 1)));
+    const yr = ui.view === 'year', i = ui.month, a = yr ? 0 : 2 * i, last = yr ? 23 : 2 * i + 1, m = last >> 1;
     const rows = catRows(c, yr ? null : i).sort((p, q) => q.e - p.e || q.b - p.b), show = rows.filter(x => x.e > 0).slice(0, 8);
-    const spend = Dues.toSpend(c, a, last), due = add(spend.soon.map(x => x.n)), P = c.pending, t = c.tax, held = cents(t.withheld + t.before);
-    const pay = yr ? { left: P.total, paid: cents(add(c.tot.spend.expect) - P.fresh + add(P.months.map(x => Math.min(0, add(x.others))))) } : (x => ({ left: cents(x.left + x.old), paid: x.paid }))(Dues.month(c, i));
-    // Money that comes in: what is still to come, or what came once that is all.
-    const comes = (id, name, extra, to) => { const list = c.income.filter(l => !!l.extra === extra), all = over(list, 'expect'), got = over(list, 'actual'), soon = Math.max(0, cents(all - got)); return { id, name, n: soon || got, say: soon ? 'to come' : 'received', bar: [got, all], a: soon ? `${money(got)} received` : 'Nothing more to come', to }; };
-    const limit = (left, x) => ({ ...x, n: Math.abs(left), say: left < 0 ? 'over' : x.say, over: left < 0, bar: left < 0 ? [1, 1] : x.bar });
-    const health = c.spend.filter(r => r.id === 'healthcare'), hs = over(health, 'actual'), hb = over(health, 'budget');
+    const P = c.pending, paid = cents(add(c.tot.spend.expect) - P.fresh + add(P.months.map(x => Math.min(0, add(x.others)))));
     const grown = c.bank.halves.filter((h, k) => k % 2 && k <= last).map(h => cents(h.free - c.bank.begin.free)), short = k => MON[k].slice(0, 3);
     return head(periodName(), yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '') + Guide.card(c)
-      + boxes(limit(spend.left, { id: 'spending', name: 'Spending', say: 'left to spend', bar: [spend.spent, spend.ideal, due], a: `${money(spend.spent)} spent${due ? `, ${money(due)} still due` : ''}`, z: `${money(spend.ideal)} ideal`, to: `left|${a}|${last}`, wide: true }),
-        { id: 'payments', name: 'Payments', n: pay.left, say: `left to pay${yr ? ', with predictions' : ''}`, bar: [pay.paid, cents(pay.paid + pay.left)], a: `${money(pay.paid)} paid`, to: 'dues' }, comes('stipend', 'Stipend', false, `income|0|${a}|${last}`))
+      + Boxes.of(Boxes.spending(c, a, last, { wide: true }), Boxes.payments(c, i, yr && { n: P.total, say: 'left to pay, with predictions', bar: [paid, cents(paid + P.total)], a: `${money(paid)} paid` }), Boxes.income(c, false, a, last))
       + '<h2 class="b-over-boxes">Bank and savings</h2>'
-      + boxes({ id: 'bank', name: 'Available Bank Money', n: end.free, bar: [end.free, end.total], a: 'After bills and reserves', z: `of ${money(end.total)} in the bank`, chip: `End of ${MON[m]}${c.state[m] === 'done' ? '' : ', predicted'}`, to: 'free|' + last, wide: true },
-        st.settings.savStart == null ? { id: 'savings', name: 'Year Savings', n: 'Not known', bar: '', a: `Type your ${MON[0]} 1 savings first`, to: 'savings/totals' } : { id: 'savings', name: 'Year Savings', n: grown.at(-1), bar: columns(grown), a: short(0), z: m ? short(m) : '', to: 'grown|' + last },
-        { id: 'april', name: 'April taxes', n: Math.max(0, t.due), say: 'due', bar: [held, t.amount], a: t.amount ? `${money(held)} withheld` : 'No April amount yet', to: 'income/taxes' })
+      + Boxes.of(Boxes.bank(c, last),
+        st.settings.savStart == null ? { id: 'savings', name: 'Year Savings', n: 'Not known', a: `Type your ${MON[0]} 1 savings first`, to: 'savings/totals' } : { id: 'savings', name: 'Year Savings', n: grown.at(-1), bar: Boxes.columns(grown), a: short(0), z: m ? short(m) : '', to: 'grown|' + last },
+        Boxes.april(c))
       + `<div class="b-cols"><div class="b-stack">${Dues.nextCard(c)}${yr ? pendingYear(c) : ''}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}</div>
-      <div class="b-stack">${BankMonths.row(c)}${boxes(limit(cents(hb - hs), { id: 'health', name: 'Healthcare', say: 'left', bar: [hs, hb], a: `${money(hs)} spent`, to: 'healthcare' }), comes('added', 'Added Funding', true, 'income'))}</div></div>`;
+      <div class="b-stack">${BankMonths.row(c)}${Boxes.of(Boxes.health(c, a, last), Boxes.income(c, true, a, last, { to: 'income' }))}</div></div>`;
   }
 
   Budget.page('overview', 'Overview', {
@@ -5486,7 +5500,7 @@ window.Settings = (() => {
 /* Budget: one month, whole or by half, and the year. */
 {
   const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, ui, saveLine, toast, render, amountHelp, arr24, H24, MONTH } = Budget;
-  const { folded, tiles, head, picker, periods, seg, span, gap, nice, go, chart, pie, catRows, freeTile, how, partly, HALF, halfName, periodName } = Budget.draw;
+  const { folded, head, picker, periods, seg, span, gap, nice, go, chart, pie, catRows, how, partly, HALF, halfName, periodName } = Budget.draw;
   let sheetOf = 'expect'; // the year in halves: expect or budget
   const REST = 'Left to pay, with predictions';
   let empties = false; // whether the rows that are $0.00 in every column are shown too
@@ -5518,7 +5532,7 @@ window.Settings = (() => {
     const estN = S.filter(s => s === 'estimate').length;
     return head('Budget', periods(fixes(c)))
       + `<p class="b-lead">${span()}. ${estN ? `${estN} of 12 months are still estimates` : 'Every month has recorded spending'}.</p>`
-      + tiles([['Ideal Costs', money(B), 'for the year', 'predictions/budget'], ['Expected costs', money(E), E <= B ? `${money(B - E)} under ideal` : `${money(E - B)} over ideal`, 'costs|0|23'], ['Recorded so far', money(real), `${money(E - real)} still predicted`], freeTile(c, 23, `End of ${MON[11]}${c.state[11] === 'done' ? '' : ', predicted'}`)])
+      + Boxes.of(Boxes.limit(cents(B - E), { id: 'spending', name: 'Spending, with predictions', say: 'under ideal', bar: [real, B, E - real], a: `${money(real)} recorded, ${money(E - real)} predicted`, z: `${money(B)} ideal`, to: 'costs|0|23', wide: true }), Boxes.bank(c, 23))
       + `<div class="b-two">${chart(c)}${pie(c)}</div>${folded('summary', 'Summary', `<ul class="b-sum">
       ${over.length ? `<li>Furthest over ideal: ${over.slice(0, 3).map(x => `${esc(x.name)} (${money(x.e - x.b)} over)`).join(', ')}.</li>` : ''}
       ${under.length ? `<li>Furthest under ideal: ${under.slice(0, 3).map(x => `${esc(x.name)} (${money(x.b - x.e)} under)`).join(', ')}.</li>` : ''}
@@ -5555,7 +5569,8 @@ window.Settings = (() => {
   function monthView(c) {
     const i = ui.month, s = c.state[i], fin = s === 'done', T = c.tot, B = T.spend.budget[i], E = T.spend.expect[i], real = T.spend.actual[i], both = ui.part === 'both', h = 2 * i + (ui.part === '1' ? 1 : 0), X = T.spend.h.expect, hv = c.bank.halves;
     const open = (l, a, b) => Guide.amount(add(l.h.expect.slice(a, b + 1)), `row|${l.id}|${a}|${b}`, l.name + (a === b ? `, ${halfName(a)}` : ''), '', how.row(l, a, b)), half = (l, k) => `<td${cents(l.h.expect[k]) ? '' : ' class="b-dim"'}>${open(l, k, k)}</td>`;
-    const row = l => `<tr><th scope="row">${esc(l.name)}</th>${half(l, 2 * i)}${half(l, 2 * i + 1)}<td>${open(l, 2 * i, 2 * i + 1)}</td><td>${money(l.budget[i] || 0)}</td><td>${gap(l.budget[i] || 0, l.expect[i])}</td></tr>`;
+    const used = l => { const e = l.expect[i], b = l.budget[i] || 0, real = l.actual[i] || 0; return b || e > 0 ? `<div class="b-used${cents(e - b) > 0 ? ' over' : ''}">${Boxes.fill(cents(e - b) > 0 ? [1, 1] : [real, b, e - real])}</div>` : ''; };
+    const row = l => `<tr><th scope="row">${esc(l.name)}${used(l)}</th>${half(l, 2 * i)}${half(l, 2 * i + 1)}<td>${open(l, 2 * i, 2 * i + 1)}</td><td>${money(l.budget[i] || 0)}</td><td>${gap(l.budget[i] || 0, l.expect[i])}</td></tr>`;
     const val = v => v == null ? '<span class="b-dim">None</span>' : money(v);
     const own = l => l.id && l.id !== 'one-time';
     const planned = l => l.loans && l.due[h] !== l.own.plan[h] ? val(l.due[h]) : field(l, 'plan', h); // a loan sets its own
@@ -5569,7 +5584,7 @@ window.Settings = (() => {
     const fold = none ? `<tr class="b-more"><th colspan="6"><button type="button" class="b-link" id="b-empty" data-empties aria-expanded="${empties}">${empties ? 'Hide' : 'Show'} ${none} empty ${none === 1 ? 'row' : 'rows'}</button></th></tr>` : '';
     return head('Budget', picker(), periods(fixes(c)))
       + `<div class="b-lead"><p>${fin ? '' : s === 'partial' ? `Partly recorded: ${money(real)} so far. The rest is predicted.` : 'Nothing is recorded for this month. These are predictions.'} Card purchases count in the half when their bill is due.</p><label class="tick"><input type="checkbox" id="b-closed" ${fin ? 'checked' : ''}> This month is finished</label>${fin ? '' : `<button type="button" class="b-link" id="b-check" ${Guide.act('open', 'month|' + i)}>See what is left to do</button>`}</div>`
-      + tiles([['First half', money(X[2 * i]), `ideal ${money(Bh[2 * i])}`, `costs|${2 * i}|${2 * i}`], ['Second half', money(X[2 * i + 1]), `ideal ${money(Bh[2 * i + 1])}`, `costs|${2 * i + 1}|${2 * i + 1}`], Dues.tile(Dues.month(c, i), i), freeTile(c, 2 * i + 1, `End of ${MON[i]}${fin ? '' : ', predicted'}`)])
+      + Boxes.of(...[0, 1].map(k => { const h = 2 * i + k, s = Dues.toSpend(c, h, h); return Boxes.spending(c, h, h, { id: ['first', 'second'][k], name: ['First half', 'Second half'][k], a: `${money(s.spent)} spent` }); }), Boxes.payments(c, i), Boxes.bank(c, 2 * i + 1, { wide: false, chip: '', say: `end of ${MON[i]}`, a: `of ${money(hv[2 * i + 1].total)} in bank`, z: '' }))
       + pie(c, i)
       + seg('Part of the month', 'part', ui.part, [['both', 'Whole month'], ['0', 'Edit first half'], ['1', 'Edit second half']])
       + (both ? folded('costs', 'Costs', `<div class="b-scroll"><table class="b-table b-halves b-fold"><thead><tr><th>Attributes</th><th>First half</th><th>Second half</th><th>Month</th><th>Ideal</th><th>Against ideal</th></tr></thead><tbody>${(none && !empties ? filled : c.spend).map(row).join('')}${fold}</tbody>
@@ -5750,7 +5765,7 @@ window.Settings = (() => {
 <script>
 /* Savings: what the year is expected to leave, and trying other amounts. */
 {
-  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { folded, tiles, head, how } = Budget.draw;
+  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { folded, head, how } = Budget.draw;
 
   function draw(c) {
     const s = st.settings, v = Budget.savings(c, s), base = Budget.savings(c, s, {}), tries = s.savTry || {}, tried = Object.values(tries).some(x => x != null), y = calYear(11);
@@ -5764,8 +5779,9 @@ window.Settings = (() => {
     const spend = c.spend.filter(l => l.id && l.id !== 'one-time' && !Budget.isReserve(l) && (avg(l) || add(l.budget) || tries[l.id] != null)).sort((p, q) => avg(q) - avg(p));
     const top = Math.max(1, ...v.months.map(m => m.savings));
     return head('Savings') + `<p class="b-lead">Money set aside for healthcare, car maintenance, investments and taxes is not counted.</p>`
-      + tiles([['Predicted savings', money(v.savings), `at the end of ${MON[11]} ${y}`], ['Change over the year', money(v.change), `from ${money(v.start)} on ${MON[0]} 1`], ['Reserved Funds', money(v.aside), 'healthcare, car and investments'],
-        tried ? ['Without your changes', money(base.savings), v.savings === base.savings ? 'the same as now' : `${money(Math.abs(v.savings - base.savings))} ${v.savings < base.savings ? 'more' : 'less'} than now`] : ['Savings and reserved', money(v.total), 'both together']])
+      + Boxes.of({ id: 'saved', icon: 'bank', name: 'Predicted savings', n: v.savings, chip: `End of ${MON[11]} ${y}`, bar: [v.start, Math.max(v.savings, v.start), v.change], a: `${money(v.start)} on ${MON[0]} 1`, z: `${money(Math.abs(v.change))} ${v.change < 0 ? 'less' : 'more'} by ${MON[11]}`, wide: true },
+        { id: 'savings', name: 'Year Savings', n: v.change, bar: Boxes.columns(v.months.map(m => cents(m.savings - v.start))), a: MON[0].slice(0, 3), z: MON[11].slice(0, 3) }, { id: 'reserved', name: 'Reserved Funds', n: v.aside, bar: [v.aside, v.total], a: `${money(v.total)} with savings` },
+        tried && { id: 'untried', icon: 'changes', name: 'Without your changes', n: base.savings, a: v.savings === base.savings ? 'The same as now' : `${money(Math.abs(v.savings - base.savings))} ${v.savings < base.savings ? 'more' : 'less'} than now`, wide: 'full' })
       + `<div class="b-cols">${folded('totals', 'Year Totals', `<table class="b-table"><tbody>
         ${Settings.box('savStart')}${Settings.box('savReserved')}
         ${line('Stipend', v.main, '', all(c.income.filter(l => !l.extra)))}${line('Added Funding', v.extra, 'Interest, gifts and similar money.', all(c.income.filter(l => l.extra)))}${line('Spending', -v.spend, `Includes ${money(Math.max(0, c.tax.due))} for April taxes and any refunds.`, all(c.spend))}${line('Deductions and tax withheld', -v.deduct, '', all(c.deduct))}${line('Reserved Funds at the end of ' + MON[11], -v.aside, 'Healthcare, car and investments.')}</tbody>
@@ -5818,15 +5834,15 @@ window.Settings = (() => {
 /* Income and taxes, and Healthcare. */
 {
   const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, H24 } = Budget;
-  const { folded, tiles, head, span, nice, aprilTile, how, halfName } = Budget.draw;
+  const { folded, head, span, nice, how, halfName } = Budget.draw;
 
   function healthcare(c) {
     const h = c.spend.find(r => r.id === 'healthcare');
     const b = h ? add(h.budget) : 0, a = h ? add(h.actual) : 0, e = h ? add(h.expect) : 0;
     return head('Healthcare') + `<p class="b-lead">${span()}.</p>`
-      + tiles([['Spent', money(a), 'recorded this budget year'], ['Ideal', money(b), 'for the year'], [b >= a ? 'Left in the budget' : 'Over budget', money(Math.abs(b - a)), 'ideal minus spent'], ['Still predicted', money(Math.max(0, cents(e - a))), 'from your monthly expenses']])
+      + Boxes.of(Boxes.health(c, 0, 23, { say: 'left this year', bar: [a, b, Math.max(0, cents(e - a))], a: `${money(a)} spent${cents(e - a) > 0 ? `, ${money(e - a)} predicted` : ''}`, z: `${money(b)} ideal`, to: h && `row|${h.id}|0|23`, wide: 'full' }))
       + `<div class="b-cols">${folded('purchases', 'Healthcare purchases', c.health.length ? `<table class="b-table"><thead><tr><th>Purchase</th><th>Amount</th></tr></thead><tbody>${[...c.health].sort((p, q) => q.date.localeCompare(p.date)).map(p => `<tr><th scope="row">${esc(p.item)}<small>${esc(nice(p.date))}</small></th><td>${money(p.amount)}</td></tr>`).join('')}</tbody></table>` : '<p class="b-dim">No healthcare purchases recorded.</p>')}
-      ${h ? folded('months', 'Healthcare by month', `<p>Healthcare money comes from your predicted monthly expenses.</p><table class="b-table"><thead><tr><th>Month</th><th>First half</th><th>Second half</th><th>Ideal</th></tr></thead><tbody>${MON.map((m, i) => `<tr><th scope="row"><button type="button" class="b-link" id="b-he-${i}" data-month="${i}">${m}</button></th>${[2 * i, 2 * i + 1].map(k => `<td>${Guide.amount(h.h.expect[k], `row|${h.id}|${k}|${k}`, `${h.name}, ${halfName(k)}`, '', how.row(h, k))}</td>`).join('')}<td>${money(h.budget[i] || 0)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th>${[0, 1].map(p => { const n = l => add(l.filter((_, k) => k % 2 === p)); return `<td>${about(n(h.h.expect), App.guess(n(h.h.expect), n(h.h.actual)))}</td>`; }).join('')}<td>${money(b)}</td></tr></tfoot></table><p class="b-dim b-small">~ is a prediction.</p><button type="button" id="b-topred" data-act="predict">Change predicted healthcare</button>`) : ''}</div>`;
+      ${h ? folded('months', 'Healthcare by month', `<p>Healthcare money comes from your predicted monthly expenses.</p><table class="b-table"><thead><tr><th>Month</th><th>First half</th><th>Second half</th><th>Ideal</th></tr></thead><tbody>${MON.map((m, i) => `<tr><th scope="row"><button type="button" class="b-link" id="b-he-${i}" data-month="${i}">${m}</button>${h.budget[i] ? `<div class="b-used${h.actual[i] > h.budget[i] ? ' over' : ''}">${Boxes.fill([h.actual[i], h.budget[i], h.expect[i] - h.actual[i]])}</div>` : ''}</th>${[2 * i, 2 * i + 1].map(k => `<td>${Guide.amount(h.h.expect[k], `row|${h.id}|${k}|${k}`, `${h.name}, ${halfName(k)}`, '', how.row(h, k))}</td>`).join('')}<td>${money(h.budget[i] || 0)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th>${[0, 1].map(p => { const n = l => add(l.filter((_, k) => k % 2 === p)); return `<td>${about(n(h.h.expect), App.guess(n(h.h.expect), n(h.h.actual)))}</td>`; }).join('')}<td>${money(b)}</td></tr></tfoot></table><p class="b-dim b-small">~ is a prediction.</p><button type="button" id="b-topred" data-act="predict">Change predicted healthcare</button>`) : ''}</div>`;
   }
 
   function taxCard(c) {
@@ -5842,7 +5858,7 @@ window.Settings = (() => {
     const all = [...c.income, ...c.deduct], main = c.income.filter(r => !r.extra).flatMap(r => r.expect), extra = c.income.filter(r => r.extra).flatMap(r => r.expect), tax = c.deduct.find(r => r.id === 'tax');
     const cell = (l, h) => `<td>${Guide.amount(l.h.expect[h], `row|${l.id}|${h}|${h}`, `${l.name}, ${halfName(h)}`, '', how.row(l, h))}</td>`;
     return head('Income and taxes') + `<p class="b-lead">${span()}.</p>`
-      + tiles([['Stipend', money(add(main)), 'for the year', 'income|0|0|23'], ['Additional income', money(add(extra)), 'interest, gifts and similar', 'income|1|0|23'], ['Taxes Paid', money(tax ? add(tax.expect) : 0), 'withheld, with predictions', tax && 'row|tax|0|23'], aprilTile(c)])
+      + Boxes.of(Boxes.income(c, false, 0, 23, { z: `of ${money(add(main))}` }), Boxes.income(c, true, 0, 23, { z: `of ${money(add(extra))}` }), tax && { id: 'taxes', icon: 'payments', name: 'Taxes Paid', n: add(tax.expect), say: 'with predictions', bar: [add(tax.actual), add(tax.expect)], a: `${money(add(tax.actual))} so far`, z: `Since ${MON[0]}`, to: 'row|tax|0|23' }, Boxes.april(c, { z: `of ${money(c.tax.amount)}` }))
       + `<div class="b-cols b-wide2">${taxCard(c)}${folded('halves', 'By half', `<div class="b-scroll"><table class="b-table b-byhalf"><thead><tr><th>Month</th><th>Half</th>${all.map(l => `<th>${esc(l.name)}</th>`).join('')}</tr></thead><tbody>${H24.map(h => `<tr>${h % 2 ? '' : `<th scope="rowgroup" rowspan="2"><button type="button" class="b-link" id="b-in-${h}" data-month="${h >> 1}">${MON[h >> 1].slice(0, 3)}<span class="wide">${MON[h >> 1].slice(3)}</span></button></th>`}<td class="b-start">${h % 2 ? '<span class="wide">Second</span><span class="slim">2nd</span>' : '<span class="wide">First</span><span class="slim">1st</span>'}</td>${all.map(l => cell(l, h)).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Year</th><td></td>${all.map(l => `<td>${Guide.amount(add(l.expect), `row|${l.id}|0|23`, l.name, '', how.row(l, 0, 23))}</td>`).join('')}</tr></tfoot></table></div><p class="b-dim">~ is a prediction. Open a month to change them.</p>`)}</div>`;
   }
 
@@ -6403,7 +6419,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-6872b0";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-300af0";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
