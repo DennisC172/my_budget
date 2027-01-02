@@ -1,14 +1,82 @@
-# Wardrobe
+# My Budget
 
-An offline web app for iPhone. Photograph a piece of clothing; the app cuts it out, reads its colors, and stores it on the phone.
+A personal budgeting app for an iPhone and a Windows computer. It compares a planned budget with real spending, keeps purchases for each credit card, follows bank balances, and predicts what the rest of the year will cost.
 
-- No build step. Serve this folder over HTTPS and open it in Safari, then Share > Add to Home Screen.
-- Test locally: `python3 -m http.server 8123`, then http://localhost:8123
-- After changing an app file, raise `APP` in `sw.js` and `VERSION` in `js/app.js` together, or phones keep the old version. Raise a cache name in `MODELS` only when its files change.
-- `js/cutout*.js`: background removal (U²-Net-P with ONNX Runtime Web). `js/outfit.js`: finds the separate clothes on a person (SegFormer B2 clothes, stored in two parts because GitHub's upload page takes files up to 25 MB) and splits an open jacket from the shirt under it by color. `js/types.js`: the list of types, their names and search words. `js/draw.js`: draws each garment type (shapes and details are in the tables at the top). `js/real.js`, `js/realparts.js` and `real/`: realistic pictures of garments, made in 3D outside the app and colored on the phone; types that have none are drawn by `js/draw.js`. Every garment was draped on both bodies. Button shirts have three pictures: worn loose, open and tucked in (where the collar is closed); jackets have two: closed and open. The pictures are bundled in six `.pack` files, because GitHub's upload page takes 100 files at most; `js/realparts.js` says where each one starts. `js/mannequin.js`: the bodies, the order of the layers and putting the drawn garments on them. `js/dressing.js`: the try-on screen. `js/menu.js`: the menu on the left. `js/looks.js`: the mannequin wears the saved outfits one after another. `js/looks-table.js`: what each of the ten looks prefers, as data. `js/theory.js`: the principles of color and style theory, the color wheel and the short summary. `js/style.js`: the style check, plain rules with their weights at the top; `js/taste.js`: what the app learned when the user disagreed. `js/stylepanel.js` shows the answer of the style check, for an outfit on the mannequin and for the clothes in a photo (`judge` in `js/app.js`), which are not saved for it. `js/picker.js`: the sheet to choose a type. `js/pictures.js` and `icons/types.webp`: its small pictures, made by a script from the drawings after a type is added. `js/complete.js`: completes a cutout by drawing its type in the photographed fabric, or by mirroring the photo. `js/learn.js`: suggests types from earlier corrections. `js/color.js`: color naming and the palette. The first color of a piece is its main color; when the user picked it (`picked`), the garment is drawn in it and the photo stays as it is. `js/db.js`: storage; every change to what is stored needs a new numbered step there. `js/backup.js` and `js/zip.js`: backup files. `js/app.js`: screens.
-- Privacy: the policy in `index.html` and the check in `sw.js` refuse every other site. Keep it that way.
-- Never add wardrobe photos or backup files to this folder: whatever is hosted is public.
+This repository holds the **GitHub version**, the part that runs on the iPhone. It opens from the Home Screen and works without internet. No budget entries are stored here.
 
-The SegFormer model may be used for research or evaluation only, not commercially (`licenses/SegFormer-NVIDIA.txt`). Replace it before selling the app. It was converted to ONNX from github.com/hugozanini/segformer-clothes-tfjs.
+## What it does
 
-Third-party parts: SegFormer (NVIDIA license), U²-Net model (Apache 2.0), ONNX Runtime Web (MIT). See `licenses/`.
+| Page | What it shows |
+| --- | --- |
+| Overview | Money available in the bank, savings for the year, the next payments and spending by category |
+| Budget | Ideal and actual amounts by category, for a month, half a month or the whole year |
+| Payments due | A checklist of bills, paid in full or in part |
+| Banks | Money in and out of each account, and a check of each month against the real bank balance |
+| Credit cards | Purchases on each card, with search and filters, and what is left to pay |
+| Loans and interest | Loans, and accounts that earn interest, until they end |
+| Predictions | What each cost is expected to be in the coming months |
+| Savings | Predicted savings, a savings goal with what to save each month to reach it, and a place to try other amounts without changing the budget |
+| Income and taxes | Income, extra money, tax withheld and the amount left to pay in April |
+| Healthcare | Money planned for healthcare and money spent |
+
+It also:
+
+- Imports card and bank statements from CSV and PDF files, and shows the lines for a check before anything is saved.
+- Makes month and year reports that can be shared or saved as a PDF, and compares a year with the one before, by month and by category. Both are in **Settings > Reports**.
+- Keeps a separate file for each budget year, which can start in any month. A new year begins with the balances of the one before.
+- Lets you change categories, cards and accounts, undo recent changes, and choose light or dark colors in Settings.
+
+## How it works
+
+The app has three parts that share one folder in the owner's Google Drive.
+
+| Part | Where it runs | In this repository |
+| --- | --- | --- |
+| Computer app | Windows, in the browser, with a small Python program | No |
+| GitHub version | iPhone, served by GitHub Pages | Yes |
+| Google Script version | iPhone, served by Google Apps Script | No |
+
+1. The GitHub version keeps the whole budget on the iPhone. A change is saved there first, so it shows at once.
+2. When the app is open and has internet, it sends the change to a small Google Apps Script program in the owner's own Google account. That program saves it in Google Drive.
+3. Each device writes only its own file. If the same entry was changed in two places, the app asks which one to keep.
+
+## Privacy
+
+- The files here are only the app. Entries stay on the owner's devices and in the owner's Google Drive.
+- The app connects only to its own GitHub page and to Google Apps Script, and the page blocks every other connection. It has no ads and no tracking.
+- Statements are read on the device and the files are not sent anywhere. Only the lines you choose to save become part of the budget.
+- Reports are made on the device too. A PDF leaves it only when you share it.
+- The budget opens only with a private web address and key, which are not in this repository. Without them, the page shows only its setup screen.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app in one page |
+| `sw.js` | Keeps the app on the iPhone so that it opens without internet |
+| `pdftext.js` | Reads PDF statements |
+| `manifest.webmanifest` | The name, colors and icon for the Home Screen |
+| `icon.png` | The app icon |
+| `licenses.txt` | Licenses of the fonts and the PDF reader |
+
+> **Upload only these six files and this README.** Never add the `Data` folder, spreadsheets, bank statements, the web address or the key. Everything in a public repository can be seen by anyone, and older versions of a file stay in its history.
+
+## Set it up on an iPhone
+
+The page does not work by itself. It needs the computer app, opened at least once, and the Apps Script program running in the same Google account. Neither is in this repository.
+
+1. In this repository, open **Settings > Pages**. Choose **Deploy from a branch**, then **main** and **/ (root)**, and save. After a few minutes the same page shows the app's address.
+2. Open that address in Safari on the iPhone. Tap **Share > Add to Home Screen**, leave **Open as Web App** on, and tap **Add**.
+3. Open the app from its new icon, with internet on. Paste the web address and key of the Apps Script program, and tap **Connect**.
+
+## Update it
+
+1. Click **Add file > Upload files**, drag in the six new files, and commit. They replace the old ones because the names are the same.
+2. Wait up to 10 minutes. Open the app with internet on, close it, and open it again.
+3. Check the version under **Settings > This iPhone**.
+
+The entries, the connection and the Home Screen icon stay as they are.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, with no framework. The app includes [PDF.js](https://github.com/mozilla/pdf.js) (Apache License 2.0) and the fonts [Inter](https://github.com/rsms/inter) and [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License 1.1). Their licenses are in [`licenses.txt`](licenses.txt).
