@@ -425,6 +425,39 @@ div.b-check{display:grid;gap:16px}
 .s-list button::after{content:"";position:absolute;right:18px;top:calc(50% - 5px);width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}}
 </style>
 <style>
+/* Settings > Reports: the page that is printed, and this year beside the last one. Also the months of the savings goal. */
+.g-year .b-plot{height:150px}.g-year .b-plot i{left:14%;right:14%}.g-year .b-plot i.b-mark{left:2%;right:2%;height:3px}.b-page span.b-col{cursor:default;border-radius:4px}
+.r-top .b-seg{flex-wrap:wrap}.s-part>.r-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.r-top #r-out{margin-left:auto}.r-top .b-pick{flex:1 0 100%}
+.r-paper{gap:22px;padding:32px 34px;color:var(--ink)}
+.r-paper>header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--ink)}.b-page .r-paper>header h2{font:600 24px/1.2 var(--head)}.r-paper>header>span{flex:none;display:flex;align-items:center;gap:8px;font:600 15px var(--head);white-space:nowrap}.r-paper>header img{border-radius:22%}
+.r-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}.r-stats div{display:grid;gap:3px}.r-stats span{font-size:13px;color:var(--soft)}.r-stats strong{font:600 19px/1.25 var(--head);font-variant-numeric:tabular-nums}
+.b-page .r-paper h3{margin:0 0 4px}.r-cats :is(td,th){padding-block:6px}.r-cats .b-barcell{width:22%}.r-months :is(td,th){padding-block:5px}.r-paper footer{padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+.r-small{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 28px;align-items:start}.r-small .b-table,.r-small .b-table :is(tbody,tfoot) th{font-size:13px}.r-small .b-table th{padding-right:6px}.r-small .b-table :is(td,th){padding-block:6px}.r-small .b-table td{vertical-align:top}
+/* Last year is gray, this year blue. */
+.was{background:color-mix(in srgb,var(--soft) 45%,var(--card))}.s-part>.r-when{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}.r-boxes .b-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r-pair{display:grid;gap:3px;margin-top:auto}.r-pair i{display:block;height:7px;min-width:2px;border-radius:0 4px 4px 0;background:var(--blue)}.r-pair i.none{min-width:0}.r-pair i.was{background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.r-year{gap:6px}.r-year .b-half i{left:6%;right:6%;min-height:2px}.r-year .b-plot{gap:3px}.r-year em{position:absolute;left:-4px;right:-4px;padding-bottom:3px;text-align:center;font-style:normal;font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.r-list{display:grid;font-size:14px;font-variant-numeric:tabular-nums}.r-list>div{display:grid;grid-template-columns:150px minmax(0,1fr) 84px 92px 110px;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.r-list :is(b,strong){font-weight:500}.r-list>div>:is(span:not(.r-pair),strong){text-align:end;white-space:nowrap}.r-list .r-pair{margin:0}.r-list .r-head{padding-top:0;border:0;font-size:13px;color:var(--soft)}.r-list .r-head span:first-child{text-align:start}.r-list .r-total{border-top:2px solid var(--ink)}.r-total :is(b,strong,span){font-weight:600}.r-list>.r-more{display:block}
+/* Where there is little room: on a phone, and beside the menu and the list of Settings in a small window. */
+@media screen and (min-width:900px) and (max-width:1099px){.r-boxes .b-boxes{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:760px),screen and (min-width:900px) and (max-width:1239px){
+.r-top #r-out{order:1;width:100%}.r-paper{padding:20px 18px;gap:18px}.b-page .r-paper>header h2{font-size:20px}.r-stats{grid-template-columns:1fr 1fr}.r-small{grid-template-columns:minmax(0,1fr)}.r-months{font-size:13px}.r-months tbody th{font-size:13px}
+/* a category: its name, what was spent of the ideal, and the difference below it */
+.r-cats :is(thead,.b-barcell){display:none}.r-cats tr{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-block:9px;border-top:1px solid var(--line)}.r-cats.r-cats :is(th,td){padding:0;border:0}.r-cats th{flex:1}.r-cats tfoot tr{border-top:2px solid var(--ink)}
+.r-cats td:nth-child(3){order:1;color:var(--soft)}.r-cats td:nth-child(3)::before{content:"of "}.r-cats td:nth-child(5){order:2;flex-basis:100%;font-size:13px}
+.r-when .b-seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.r-year .b-plot{height:160px}.r-year em{font-size:11px}
+.r-list .r-head{display:none}.r-list>div{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:11px 0}.r-list>.r-head+div{border:0}.r-list>div>b{grid-area:1/1}.r-list>div>strong{grid-area:1/2}.r-list>div>.r-pair{grid-area:2/1/3/3}.r-list>div>span:not(.r-pair){grid-row:3;font-size:13px;color:var(--soft)}.r-list>div>span[data-l]::before{content:attr(data-l) ": "}.r-list>div>span:nth-last-of-type(2){justify-self:start}.r-year:has(>.b-col:nth-child(5)) em{display:none}.r-total>i{display:none}}
+@media screen and (max-width:380px),screen and (min-width:900px) and (max-width:999px){/* a month's name has a line of its own, and so has each year of a category */
+.r-list>div>span:nth-last-of-type(1){grid-row:4;justify-self:start}.r-list>div.r-head{display:none}.r-year:has(>.b-col:nth-child(3)) em{display:none}
+.r-months tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-block:6px}.r-months.r-months :is(th,td){padding:0;border:0;font-size:12px}.r-months tr>:first-child{grid-column:1/-1}.r-months thead tr{border:0}.r-months thead th:first-child{display:none}.r-months tfoot tr{border-top:2px solid var(--ink)}}
+/* Printing a report prints only its page, in the colors of Light Mode. */
+@page{size:letter;margin:.5in}
+@media print{html:has(.r-paper){color-scheme:light!important}html:has(.r-paper),body:has(.r-paper){min-height:0;margin:0;padding:0;background:#fff}
+body:has(.r-paper){display:block}body:has(.r-paper)>:not(.page),.page:has(.r-paper)>:not(#view-settings),.b-page:has(.r-paper)>:not(.s-page),.s-page:has(.r-paper)>:not(.s-part),.s-part:has(.r-paper)>:not(.r-paper){display:none!important}
+.page:has(.r-paper),.page:has(.r-paper) :is(#view-settings,.b-page,.s-page,.s-part){display:block;max-width:none;min-height:0;margin:0;padding:0}.r-paper{display:block;padding:0;border:0;border-radius:0;background:none}.r-paper>*+*{margin-top:16px}.r-next{break-before:page}.r-paper tr{break-inside:avoid}.r-small{grid-template-columns:repeat(3,minmax(0,1fr))}.r-paper *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>
 #syncLine{font-size:13px;color:var(--soft);margin:12px 14px 0}
 #syncBanner{display:block;width:calc(100% - 32px);margin:16px 16px 0;text-align:start;border-color:var(--bad);color:var(--bad);font-weight:600}
 .sync-note{margin:0 0 14px;padding:12px 14px;border:1px solid var(--bad);border-radius:8px;color:var(--bad);background:var(--card)}
@@ -1575,9 +1608,9 @@ window.Categories = (() => {
   const select = (attrs, value) => { const id = value ? find(value) : ""; return `<select ${attrs} data-cats data-was="${esc(id)}">${options(id)}${NEW}</select>`; };
   const dlg = Object.assign(document.createElement("dialog"), {id: "catDlg"}); dlg.setAttribute("aria-labelledby", "catTitle"); document.body.append(dlg);
   let run = null, busy = false;
-  /* A small form. f runs when it is sent; it returns true to close it, or what is wrong. */
-  function ask(title, html, main, no, f) {
-    run = f; dlg.innerHTML = `<form novalidate><h2 id="catTitle" tabindex="-1">${title}</h2>${html}<p class="err" id="cat-err" role="alert" hidden></p><div class="acts"><button class="main" id="cat-ok">${main}</button><button type="button" id="cat-no">${no}</button></div></form>`;
+  /* A small form. f runs when it is sent; it returns true to close it, or what is wrong. more: further buttons. */
+  function ask(title, html, main, no, f, more = "") {
+    run = f; dlg.innerHTML = `<form novalidate><h2 id="catTitle" tabindex="-1">${title}</h2>${html}<p class="err" id="cat-err" role="alert" hidden></p><div class="acts"><button class="main" id="cat-ok">${main}</button><button type="button" id="cat-no">${no}</button>${more}</div></form>`;
     dlg.showModal(); (dlg.querySelector("input,select") ?? $("catTitle")).focus();
   }
   const nameBox = value => `<label>Name<input id="cat-name" maxlength="60" autocomplete="off" value="${esc(value)}"></label>`;
@@ -1666,7 +1699,7 @@ window.Categories = (() => {
   }
   const place = (rows, id) => change(rows.map(p => ({path: "purchases/" + p.id, update: {category: id}})), rows.map(p => ({path: "purchases/" + p.id, update: {category: p.category ?? null}})), `${rows.length} ${rows.length === 1 ? "purchase is" : "purchases are"} in ${name(id)} now.`);
 
-  return {word, finder, find, name, list, select, fresh, add, rename, remove, lost, place, KEEP};
+  return {ask, word, finder, find, name, list, select, fresh, add, rename, remove, lost, place, KEEP};
 })();
 </script>
 <script>
@@ -2533,7 +2566,10 @@ window.Match = (() => {
        kind adjust = "Other Not Paid": amounts counted above that have not left the bank.
      budget_settings/main {startYear, startMonth, closed: [12], taxAmount, taxBefore,
        savStart, savReserved: savings and reserved funds on September 1, savTry: {lineId: amount per month or null},
-       oneTime: [{id, name, line, half, ideal, amount, done}]}   done = it already happened; day: when it is due
+       oneTime: [{id, name, line, half, ideal, amount, done}],   done = it already happened; day: when it is due
+       goal: {name, amount, by: "2027-08"}}   the savings to reach by the end of a month
+     budget_settings/lastyear {list: [{id, kind: spend|income|saved, name, months: {"2025-09": amount}, with: [ids]}]}   the year before
+       this one by month: an item for each row, one for all income and one for what was saved. with: other rows that it has in it too
      budget_settings/matches {list}: predictions paid in another half, see match.js
      budget_settings/terms {list}: loans and interest-bearing accounts, see terms.js
      budget_settings/entries {list}: money in or out entered once, see entries.js; it counts with what is typed as paid
@@ -2741,7 +2777,44 @@ window.BudgetSums = (() => {
     return { start, reserved, months, main: sum('main'), extra: sum('extra'), spend: sum('spend'), deduct: sum('deduct'), total: end.total, aside: end.aside, savings: end.savings, change: cents(end.savings - start) };
   }
 
-  return { of, payIndex, calc, taxYear, dateHint, dateHalf, isReserve, arr24, savings, H24 };
+  // The last month that is over on that day, by the calendar or because it is marked finished. -1 before the first one is.
+  const lastOver = (c, s, today = App.today()) => MON.findLastIndex((_, i) => c.state[i] === 'done' || App.firstDay(App.base(s) + i + 1) <= today);
+  // The savings goal against v, which is savings(c, s). have: the savings when the last month was over, now. left: the months still to save in.
+  // need: what each of them has to add, and pace what is predicted. then: the savings at the goal's month; after this budget year they go on as in the rest of it.
+  // gap: how much they are short, below zero when past the goal. reached: the month in which they get there.
+  function goal(c, v, s, today) {
+    const g = s.goal; if (!g) return null;
+    const start = App.base(s), [y, m] = g.by.split('-').map(Number), month = y * 12 + m - 1 - start, now = lastOver(c, s, today), more = now < 11 ? (v.savings - (now < 0 ? v.start : v.months[now].savings)) / (11 - now) : v.change / 12;
+    const at = i => i < 0 ? v.start : i < 12 ? v.months[i].savings : cents(v.savings + more * (i - 11)), have = at(now), left = Math.max(0, month - now), then = at(month);
+    const hit = have >= g.amount ? now : [...Array(left).keys()].map(k => now + 1 + k).find(i => at(i) >= g.amount);
+    return { ...g, now, month, have, left, then, need: left ? Math.max(0, cents((g.amount - have) / left)) : 0, pace: left ? cents((then - have) / left) : 0, gap: cents(g.amount - then), reached: hit == null ? null : App.monthKey(start + hit) };
+  }
+
+  // This year and the one before it (list, from budget_settings/lastyear), side by side: [{id, kind, name, was: {month: amount}, is: [12], lines: [rows of this year]}].
+  function beside(c, s, list) {
+    const find = Categories.finder(c.spend), home = new Map(list.flatMap(x => (x.with ?? []).map(id => [id, x.id]))), all = new Map(), v = savings(c, s, {});
+    const put = (kind, id, name) => { const k = kind + '|' + id; if (!all.has(k)) all.set(k, { id, kind, name, was: {}, is: Array(12).fill(0), lines: [] }); return all.get(k); };
+    const join = (r, a) => { r.is = r.is.map((n, i) => cents(n + (a[i] || 0))); };
+    for (const x of list) { const r = put(x.kind, x.kind === 'spend' && find(x.id) || x.id, x.name); for (const k in x.months) r.was[k] = cents((r.was[k] || 0) + x.months[k]); if (x.with) Object.assign(r, { with: x.with, name: x.name }); }
+    for (const l of c.spend) { const id = l.id || 'none', r = put('spend', home.get(id) ?? id, l.name); r.lines.push(l); join(r, l.expect); if (!r.with) r.name = l.name; }
+    join(put('income', '+income', 'Income'), c.tot.income.expect); join(put('saved', '+saved', 'Saved'), v.months.map((m, i) => m.savings - (i ? v.months[i - 1].savings : v.start)));
+    return [...all.values()];
+  }
+  // The first n months of this year against the same ones of the last, as far as last year has them: {months: [0 to 11], rows: [{name, was, is, lines}], spend, income, saved: {was, is: by month}}.
+  // null when it has none of them.
+  function compare(c, s, list = [], n = 12) {
+    const key = i => App.monthKey(App.base(s) - 12 + i), months = [...Array(n).keys()].filter(i => list.some(x => key(i) in x.months)); if (!months.length) return null;
+    const all = beside(c, s, list), by = kind => { const rows = all.filter(r => r.kind === kind); return { was: months.map(i => add(rows.map(r => r.was[key(i)]))), is: months.map(i => add(rows.map(r => r.is[i]))) }; };
+    const rows = all.filter(r => r.kind === 'spend').map(r => ({ id: r.id, name: r.name, lines: r.lines, was: add(months.map(i => r.was[key(i)])), is: add(months.map(i => r.is[i])) })).filter(r => r.was || r.is).sort((p, q) => Math.max(q.was, q.is) - Math.max(p.was, p.is));
+    return { months, rows, spend: by('spend'), income: by('income'), saved: by('saved') };
+  }
+  // What the year that begins `months` months after this one keeps of the 12 before it.
+  function keep(c, s, list, months) {
+    const start = App.base(s), from = App.monthKey(start + months - 12), old = list.map(x => ({ ...x, months: Object.fromEntries(Object.entries(x.months).filter(([k]) => k >= from && k < App.monthKey(start))) })).filter(x => Object.keys(x.months).length);
+    return beside(c, s, old).map(r => ({ id: r.id, kind: r.kind, name: r.name, ...(r.with ? { with: r.with } : {}), months: { ...r.was, ...(r.lines.length || r.kind !== 'spend' ? Object.fromEntries(r.is.slice(0, months).map((n, i) => [App.monthKey(start + i), n])) : {}) } })).filter(x => Object.values(x.months).some(Boolean));
+  }
+
+  return { of, lastOver, goal, compare, keep, payIndex, calc, taxYear, dateHint, dateHalf, isReserve, arr24, savings, H24 };
 })();
 </script>
 <script>
@@ -2906,6 +2979,10 @@ window.Budget = (() => {
   const partly = b => b.paidPart > 0 ? `, ${money(b.paidPart)} already paid` : '';
   const go = (name, text) => `<button type="button" class="b-link" data-go="${name}">${text}</button>`;
 
+  // A month of a chart that says what it is when it is pointed at (.b-tip, see wire). lines: what it says, without anything that was typed.
+  const column = (name, lines, bars) => `<span class="b-col" tabindex="0" role="img" aria-label="${name}: ${lines.join(', ')}" data-tip="${esc(`<strong>${name}</strong><br>${lines.join('<br>')}`)}"><span class="b-plot">${bars}</span><span>${name.slice(0, 3)}</span></span>`;
+  const columns = (cls, list) => `<div class="b-year ${cls}">${list.join('')}<div class="b-tip" hidden></div></div>`;
+
   // The year's spending, half by half.
   function chart(c) {
     const T = c.tot.spend, b = T.h.budget, e = T.h.expect, a = T.h.actual, max = Math.max(1, ...b, ...e) * 1.03, pc = v => Math.max(0, v) / max * 100;
@@ -3008,7 +3085,7 @@ window.Budget = (() => {
     const tip = e => {
       const g = e.target.closest?.('.b-col'), box = root.querySelector('.b-tip'); if (!box) return; if (!g) { box.hidden = true; return; }
       const i = +g.dataset.month, c = of(App.data), T = c.tot.spend.h;
-      box.innerHTML = `<strong>${MON[i]}</strong> ${STATE[c.state[i]]}<br>First half ${money(T.expect[2 * i])}, ideal ${money(T.budget[2 * i])}<br>Second half ${money(T.expect[2 * i + 1])}, ideal ${money(T.budget[2 * i + 1])}${c.state[i] === 'partial' ? `<br>Recorded ${money(c.tot.spend.actual[i])}` : ''}`;
+      box.innerHTML = g.dataset.tip ?? `<strong>${MON[i]}</strong> ${STATE[c.state[i]]}<br>First half ${money(T.expect[2 * i])}, ideal ${money(T.budget[2 * i])}<br>Second half ${money(T.expect[2 * i + 1])}, ideal ${money(T.budget[2 * i + 1])}${c.state[i] === 'partial' ? `<br>Recorded ${money(c.tot.spend.actual[i])}` : ''}`;
       box.hidden = false; const p = box.parentElement.getBoundingClientRect(), r = g.getBoundingClientRect();
       box.style.left = Math.max(0, Math.min(p.width - box.offsetWidth, r.left - p.left + r.width / 2 - box.offsetWidth / 2)) + 'px'; box.style.top = -box.offsetHeight + 24 + 'px';
     };
@@ -3041,7 +3118,7 @@ window.Budget = (() => {
   const MONTH = { spot: () => ui.view === 'year' ? [2] : [1, ui.month], get: () => ({ view: ui.view, chosen: ui.chosen, part: ui.part }), set: p => { ({ view: ui.view, chosen: ui.chosen = null, part: ui.part } = p); } };
   function register(name, label, how) { PAGES[name] = how; wire(document.getElementById('view-' + name)); App.view(name, label, () => show(name), how.enter ?? (part => { if (part) unfolded.add(`${name}-${part}`); }), { when: how.when, ...(how.place ?? MONTH) }); }
   return { ...BudgetSums, page: register, close, edit, editOnce, predict, openPage, reveal, focusOn, render, amountHelp, saveLine, saveSettings, toast, st, ui, calYear, STATE,
-    MONTH, draw: { gap, how, nice, card, folded, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, chart, pie, bars, catRows } };
+    MONTH, draw: { gap, how, nice, card, folded, span, seg, periods, HALF, halfName, halfOptions, picker, monthName, periodName, head, partly, go, column, columns, chart, pie, bars, catRows } };
 })();
 </script>
 <script>
@@ -3053,7 +3130,7 @@ window.Budget = (() => {
      chip   words beside the icon                               to     what a press opens: a page, or a key of guide.js, which has a |
      wide   it takes two places, "full" the whole row, "pair" half of it           over   it went past its limit */
 window.Boxes = (() => {
-  const {money, cent, total} = App, {MON} = App.year, ICONS = {"spending": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5z\"/><path d=\"M20 12h-4a1.5 1.5 0 0 0 0 3h4\"/>", "payments": "<path d=\"M5 3.5l2 1.3 2-1.3 2 1.3 2-1.3 2 1.3 2-1.3 2 1.3v15.7l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z\"/><path d=\"M8.5 9h7M8.5 12h7M8.5 15h4\"/>", "stipend": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.8.7-2.8 2 0 2.9 5.8 1.3 5.8 4.2 0 1.3-1.3 2-3 2-1.5 0-2.6-.5-3.1-1.5M12 6.3v11.4\"/>", "bank": "<path d=\"M4 9.5L12 4l8 5.5zM5 19.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7\"/>", "savings": "<path d=\"M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5\"/>", "april": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7\"/>", "health": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>", "added": "<path d=\"M4 9h16v4H4zM5.5 13h13v7h-13zM12 9v11M12 9S10.8 4 8.3 4.6 8.5 9 12 9zM12 9s1.2-5 3.7-4.4S15.5 9 12 9z\"/>", "matches": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.3l2.8 2.8L16 9.6\"/>", "overview": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "budget": "<path d=\"M4 5h16v15H4zM4 10h16M9 10v10\"/>", "cards": "<path d=\"M3 6h18v13H3zM3 10h18M6.5 15h4\"/>", "first": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M7.5 14h4\"/>", "second": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M12.5 16.5h4\"/>", "in": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5v8.5M8.5 12.7l3.5 3.5 3.5-3.5\"/>", "out": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 16.5V8M8.5 11.3L12 7.8l3.5 3.5\"/>", "refund": "<path d=\"M8.5 5.5L4.5 9.5l4 4M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-4\"/>", "interest": "<path d=\"M6.5 17.5l11-11\"/><circle cx=\"8\" cy=\"8\" r=\"2.6\"/><circle cx=\"16\" cy=\"16\" r=\"2.6\"/>", "reserved": "<path d=\"M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14.5v2\"/>", "predictions": "<path d=\"M4 19.5h16M6.5 16v-4M12 16V6M17.5 16V9\"/>", "years": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01\"/>", "start": "<path d=\"M6 21V4M6 5h11l-2.5 3.5L17 12H6\"/>", "categories": "<path d=\"M4 4.5h7.5l8 8-7 7-8.5-8zM8 8.5h.01\"/>", "mode": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "changes": "<path d=\"M4.5 12a7.5 7.5 0 1 1 2.3 5.4M4.5 18v-3.5H8M12 8v4.3l3 1.8\"/>", "copy": "<path d=\"M4 5h16v11H4zM9 20h6M12 16v4\"/>"};
+  const {money, cent, total} = App, {MON} = App.year, ICONS = {"spending": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5z\"/><path d=\"M20 12h-4a1.5 1.5 0 0 0 0 3h4\"/>", "payments": "<path d=\"M5 3.5l2 1.3 2-1.3 2 1.3 2-1.3 2 1.3 2-1.3 2 1.3v15.7l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z\"/><path d=\"M8.5 9h7M8.5 12h7M8.5 15h4\"/>", "stipend": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.8.7-2.8 2 0 2.9 5.8 1.3 5.8 4.2 0 1.3-1.3 2-3 2-1.5 0-2.6-.5-3.1-1.5M12 6.3v11.4\"/>", "bank": "<path d=\"M4 9.5L12 4l8 5.5zM5 19.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7\"/>", "savings": "<path d=\"M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5\"/>", "april": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7\"/>", "health": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>", "added": "<path d=\"M4 9h16v4H4zM5.5 13h13v7h-13zM12 9v11M12 9S10.8 4 8.3 4.6 8.5 9 12 9zM12 9s1.2-5 3.7-4.4S15.5 9 12 9z\"/>", "matches": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.3l2.8 2.8L16 9.6\"/>", "overview": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "budget": "<path d=\"M4 5h16v15H4zM4 10h16M9 10v10\"/>", "cards": "<path d=\"M3 6h18v13H3zM3 10h18M6.5 15h4\"/>", "first": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M7.5 14h4\"/>", "second": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M12.5 16.5h4\"/>", "in": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5v8.5M8.5 12.7l3.5 3.5 3.5-3.5\"/>", "out": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 16.5V8M8.5 11.3L12 7.8l3.5 3.5\"/>", "refund": "<path d=\"M8.5 5.5L4.5 9.5l4 4M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-4\"/>", "interest": "<path d=\"M6.5 17.5l11-11\"/><circle cx=\"8\" cy=\"8\" r=\"2.6\"/><circle cx=\"16\" cy=\"16\" r=\"2.6\"/>", "reserved": "<path d=\"M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14.5v2\"/>", "predictions": "<path d=\"M4 19.5h16M6.5 16v-4M12 16V6M17.5 16V9\"/>", "years": "<path d=\"M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01\"/>", "start": "<path d=\"M6 21V4M6 5h11l-2.5 3.5L17 12H6\"/>", "categories": "<path d=\"M4 4.5h7.5l8 8-7 7-8.5-8zM8 8.5h.01\"/>", "mode": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "changes": "<path d=\"M4.5 12a7.5 7.5 0 1 1 2.3 5.4M4.5 18v-3.5H8M12 8v4.3l3 1.8\"/>", "copy": "<path d=\"M4 5h16v11H4zM9 20h6M12 16v4\"/>", "reports": "<path d=\"M6 3.5h8.5L19 8v12.5H6zM14.5 3.5V8H19M9 12h7M9 15h7M9 18h4\"/>", "goal": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/>"};
   const icon = id => `<svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
   const fill = ([part, whole, next = 0]) => { const p = x => whole > 0 ? Math.min(100, Math.max(0, x / whole * 100)) : 0, done = p(part), rest = Math.min(100 - done, p(next)); return `<span class="b-fill"><i style="width:${done}%"></i>${rest ? `<i class="next" style="width:${rest}%"></i>` : ""}${done + rest < 100 ? "<s></s>" : ""}</span>`; };
   const opens = to => to.includes("|") ? Guide.act("open", to) : `data-go="${to}"`;
@@ -5377,15 +5454,16 @@ window.Fixes = (() => {
 <script>
 /* Settings: what stays the same from month to month. The other pages have what happens in a month.
    The page is a list of parts. On the computer the list is at the left with the open part beside it; on the iPhone each part opens
-   from the list. A part is added with Settings.part(id, name, {about, html, change, click, submit, el, draw, when}):
+   from the list. A part is added with Settings.part(id, name, {about, html, change, click, submit, el, draw, when, enter, place}):
      about()  a few words under its name     html(c)  the part as text; c is Budget.of(App.data)
      change(t, v), click(t), submit(form)    as in Budget.page, see budget.js
      el, draw()   instead of html: an element of its own that draws itself
      when()   whether this copy of the app has it     enter()  runs when it is opened from elsewhere
+     place    what is open in it, as in App.view
    Opened with App.go("settings", id). */
 window.Settings = (() => {
   const {$, esc, money, cent, cards, accounts, accountName} = App, {MON} = App.year;
-  const GROUPS = {Budget: ["categories", "dues"], Accounts: ["cards", "banks"], Year: ["years", "start"], App: ["mode", "changes", "copy"]}, PARTS = {};
+  const GROUPS = {Budget: ["categories", "dues"], Accounts: ["cards", "banks"], Year: ["reports", "years", "start"], App: ["mode", "changes", "copy"]}, PARTS = {};
   const ICON = {dues: "payments", banks: "bank"}; // where the icon has another name, see boxes.js
   let open = "", asked = ""; // open: the part on screen. asked: the one that was opened, "" for only the list
   const of = g => GROUPS[g].map(id => PARTS[id]).filter(p => p && (p.when?.() ?? true)), all = () => Object.keys(GROUPS).flatMap(of), wide = matchMedia("(min-width:900px)");
@@ -5403,7 +5481,7 @@ window.Settings = (() => {
     click(t) { const p = t.dataset.part; if (p === undefined) return PARTS[open].click?.(t); App.turn(() => { asked = p; Budget.render(); scrollTo(0, 0); }); },
     when: () => PARTS[asked]?.name ?? "",
     enter(id) { asked = id ?? ""; PARTS[asked]?.enter?.(); },
-    place: {spot: () => [asked || wide.matches ? all().findIndex(p => p.id === open) : -1], get: () => ({part: asked}), set: p => { asked = p?.part ?? ""; }}
+    place: {spot: () => [asked || wide.matches ? all().findIndex(p => p.id === open) : -1, ...(PARTS[open]?.place?.spot() ?? [])], get: () => ({part: asked, ...(PARTS[asked]?.place ? {in: PARTS[asked].place.get()} : {})}), set: p => { asked = p?.part ?? ""; if (p?.in) PARTS[asked].place.set(p.in); }}
   });
   $("gear").onclick = () => App.go("settings", null);
 
@@ -5468,6 +5546,150 @@ window.Settings = (() => {
     change(t) { Mode.choose(t.value); Budget.render(); }
   });
   return {part, box, typed, get open() { return App.section === "settings" ? open : ""; }};
+})();
+</script>
+<script>
+/* Writes a PDF: letter pages with text and filled boxes. The text is in Helvetica, which every PDF reader has, so nothing is loaded for it.
+     const doc = Pdf.start(title)            x and y are in points from the top left of the page, 72 to an inch
+     doc.page()                              begins the next page
+     doc.box(x, y, w, h, color)              color: "#rrggbb"
+     doc.text(x, y, text, {size, bold, color, max, end})   y is the line the letters stand on. end: x is where it ends. max: longer text is cut
+     doc.on(n, f)                            runs f while page n (from 0) is the one that is written on
+     doc.count                               how many pages there are
+     doc.bytes()                             the file, as a Uint8Array */
+window.Pdf = (() => {
+  const WIDTHS = {"about": "Widths of the letters from space to ~ in Helvetica and Helvetica Bold, in thousandths of the letter size, for orig/pdf.js. tests/reports.js measures them.", "plain": [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584], "bold": [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584]}, W = 612, H = 792;
+  /* One byte a letter, as in Windows-1252. What it does not have becomes "?". */
+  const own = new Map([...new TextDecoder("windows-1252").decode(Uint8Array.from({length: 128}, (_, i) => i + 128))].map((c, i) => [c, i + 128]));
+  const codes = text => [...String(text).normalize("NFC")].map(c => c >= " " && c <= "~" ? c.charCodeAt(0) : own.get(c) ?? 63);
+  const wide = code => { const c = code > 126 ? [...own].find(([, n]) => n === code)[0].normalize("NFD").charCodeAt(0) : code; return c >= 32 && c <= 126 ? c - 32 : 65; }; // é is as wide as e, and a sign of its own about as wide as an a
+  const width = (text, size, bold) => codes(text).reduce((t, c) => t + WIDTHS[bold ? "bold" : "plain"][wide(c)], 0) * size / 1000;
+  const cut = (text, max, size, bold) => { if (width(text, size, bold) <= max) return text; let l = [...text]; while (l.length && width(l.join("") + "...", size, bold) > max) l.pop(); return l.join("").trimEnd() + "..."; };
+  const hex = list => list.map(n => n.toString(16).padStart(2, "0")).join(""), num = n => String(Math.round(n * 100) / 100), ink = color => [1, 3, 5].map(i => num(parseInt(color.slice(i, i + 2), 16) / 255)).join(" ") + " rg";
+
+  function start(title) {
+    const pages = []; let now = null;
+    const box = (x, y, w, h, color) => { now.push(`${ink(color)} ${num(x)} ${num(H - y - h)} ${num(w)} ${num(h)} re f`); };
+    const text = (x, y, words, {size = 10, bold = false, color = "#000000", max = Infinity, end = false} = {}) => {
+      const t = cut(String(words), max, size, bold), at = end ? x - width(t, size, bold) : x;
+      now.push(`BT /${bold ? "B" : "F"} ${num(size)} Tf ${ink(color)} ${num(at)} ${num(H - y)} Td <${hex(codes(t))}> Tj ET`);
+    };
+    function bytes() {
+      const list = pages.map(p => p.join("\n")), name = hex([254, 255, ...[...title].flatMap(c => [...Array(c.length).keys()].flatMap(i => [c.charCodeAt(i) >> 8, c.charCodeAt(i) & 255]))]);
+      const font = bold => `<</Type/Font/Subtype/Type1/BaseFont/Helvetica${bold ? "-Bold" : ""}/Encoding/WinAnsiEncoding>>`;
+      const objects = ["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Count ${list.length}/Kids[${list.map((_, i) => `${6 + 2 * i} 0 R`).join(" ")}]>>`, font(false), font(true), `<</Title<${name}>>>`,
+        ...list.flatMap((t, i) => [`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F 3 0 R/B 4 0 R>>>>/Contents ${7 + 2 * i} 0 R>>`, `<</Length ${t.length}>>\nstream\n${t}\nendstream`])];
+      let out = "%PDF-1.4\n"; const at = objects.map((o, i) => { const n = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return n; }), table = out.length;
+      out += `xref\n0 ${at.length + 1}\n0000000000 65535 f \n${at.map(n => String(n).padStart(10, "0") + " 00000 n \n").join("")}trailer\n<</Size ${at.length + 1}/Root 1 0 R/Info 5 0 R>>\nstartxref\n${table}\n%%EOF\n`;
+      return new TextEncoder().encode(out); // only plain letters are in it, so each is one byte
+    }
+    return {page: () => { now = []; pages.push(now); }, on: (n, f) => { const was = now; now = pages[n]; f(); now = was; }, box, text, bytes, get count() { return pages.length; }};
+  }
+  return {start, width, W, H};
+})();
+</script>
+<script>
+/* Settings > Reports: a month or the year on a clean page to print or to share as a PDF, and this year beside the last one.
+     Reports.of(c, settings, i)   what the report of month i, or of the year (null), says: {title, kind, stats: [row], tables: [table]}
+                                  table: {title, head: [names of the columns], rows: [row], foot: row, bars, next: begins a new page}
+                                  row: {name, cells: [{text, all: wholly predicted, over}], bar: {part, mark, over}}, with part and mark as shares of the widest
+     Reports.pdf(report)          it as a PDF, a Uint8Array
+   The page and the PDF are drawn from the same report. Last year's amounts are budget_settings/lastyear, see budget-sums.js. */
+window.Reports = (() => {
+  const {MON} = App.year, {$, esc, money, short, cent, total} = App, {ui} = Budget, {seg, picker, how, catRows, span, column, columns} = Budget.draw;
+  const cell = (n, guess = "") => ({text: (guess && cent(n) ? "~" : "") + money(n), all: guess === "all" && !!cent(n)}), row = (name, ...cells) => ({name, cells});
+  const against = (ideal, spent) => { const d = cent(ideal - spent); return {text: d < 0 ? `${money(-d)} over` : `${money(d)} left`, over: d < 0}; };
+
+  function of(c, s, i) {
+    const year = i === null, a = year ? 0 : 2 * i, b = year ? 23 : a + 1, m = b >> 1, v = Budget.savings(c, s, {}), every = [...c.income, ...c.spend, ...c.deduct];
+    const over = (rows, from = a, to = b) => total(rows.flatMap(l => l.h.expect.slice(from, to + 1))), sum = (rows, sign = 1, from = a, to = b) => cell(sign * over(rows, from, to), how.rows(rows, from, to));
+    const pay = c.income.filter(l => !l.extra), extra = c.income.filter(l => l.extra), came = over(c.income), spent = over(c.spend), off = over(c.deduct), rest = cent(came - off - spent);
+    const end = k => k < 0 ? v.start : v.months[k].savings, from = year ? -1 : i - 1, saved = cent(end(m) - end(from)), all = how.rows(every, a, b);
+    const cats = catRows(c, year ? null : i).filter(x => cent(x.e) || cent(x.b)).sort((p, q) => q.e - p.e || q.b - p.b), top = Math.max(1, ...cats.map(x => Math.max(x.b, x.e))), share = n => Math.max(0, n) / top, ideal = total(cats.map(x => x.b)), t = c.tax;
+    return {title: year ? span() : `${MON[i]} ${App.year.of(i)}`, kind: year ? "Year report" : "Month report",
+      stats: [row("Income", sum(c.income)), row("Spending", sum(c.spend)), row(year ? "Saved this year" : "Saved this month", cell(saved, all)), row("Savings at the end", cell(end(m), how.upTo(c, b)))],
+      tables: [
+        {title: "Spending by category", head: ["Category", "Ideal", "Spent", "Against ideal"], bars: true, rows: cats.map(x => ({...row(x.name, cell(x.b), cell(x.e, x.how), against(x.b, x.e)), bar: {part: share(x.e), mark: share(x.b), over: cent(x.e - x.b) > 0}})), foot: row("Total", cell(ideal), sum(c.spend), against(ideal, spent))},
+        ...(year ? [{title: "Month by month", next: true, head: ["Month", "Income", "Spending", "Saved"], rows: MON.map((name, k) => row(name, sum(c.income, 1, 2 * k, 2 * k + 1), sum(c.spend, 1, 2 * k, 2 * k + 1), cell(end(k) - end(k - 1), how.rows(every, 2 * k, 2 * k + 1)))), foot: row("Total", sum(c.income), sum(c.spend), cell(saved, all))}] : []),
+        {title: "Income", rows: [row("Stipend", sum(pay)), row("Added Funding", sum(extra)), row("Deductions and tax withheld", sum(c.deduct, -1))], foot: row("After deductions", cell(came - off, how.rows([...c.income, ...c.deduct], a, b)))},
+        {title: "Savings", rows: [row(from < 0 ? `On ${MON[0]} 1` : `End of ${MON[from]}`, cell(end(from), from < 0 ? "" : how.upTo(c, 2 * from + 1))), row("Left after spending", cell(rest, all)), row("Moved to Reserved Funds", cell(saved - rest, all && "part"))], foot: row(`End of ${MON[m]}`, cell(end(m), how.upTo(c, b)))},
+        ...(t.amount ? [{title: "April taxes", rows: [row("April amount", cell(t.amount)), row("Withheld so far", cell(-cent(t.withheld + t.before)))], foot: row(t.due < 0 ? "More than needed" : "Due in April", cell(Math.abs(t.due)))}] : [])
+      ]};
+  }
+
+  /* ---- on the screen ---- */
+  let kind = "month", range = "sofar", rest = false; // rest: whether the smallest categories of the comparison show as well
+  const KINDS = [["month", "Month"], ["year", "Year"], ["compare", "Compare years"]], NOTE = () => `~ is partly or fully predicted. Made on ${App.day(App.today())}.`;
+  const show = x => `<span class="${x.over ? "b-over" : x.all ? "p-all" : ""}">${x.text}</span>`, line = (r, bars) => `<tr><th scope="row">${esc(r.name)}</th>${!bars ? "" : `<td class="b-barcell">${r.bar ? `<div class="b-bar${r.bar.over ? " over" : ""}"><i style="width:${r.bar.part * 100}%"></i><b style="left:${Math.min(99.5, r.bar.mark * 100)}%"></b></div>` : ""}</td>`}${r.cells.map(x => `<td>${show(x)}</td>`).join("")}</tr>`;
+  const table = t => `<section${t.next ? ' class="r-next"' : ""}><h3>${t.title}</h3><table class="b-table${t.bars ? " r-cats" : t.head ? " r-months" : ""}">${t.head ? `<thead><tr>${t.head.map((h, i) => `<th>${h}</th>${!i && t.bars ? '<th class="b-barcell"><span class="b-sr">Bar</span></th>' : ""}`).join("")}</tr></thead>` : ""}<tbody>${t.rows.map(r => line(r, t.bars)).join("")}</tbody><tfoot>${line(t.foot, t.bars)}</tfoot></table></section>`;
+  const paper = r => `<article class="b-card r-paper"><header><div><h2>${r.title}</h2><p class="b-dim">${r.kind}</p></div><span><img src="${document.querySelector(".brand img").src}" alt="" width="26" height="26">My budget</span></header>
+    <div class="r-stats">${r.stats.map(x => `<div><span>${x.name}</span><strong>${x.cells[0].text}</strong></div>`).join("")}</div>${r.tables.filter(t => t.head).map(table).join("")}<div class="r-small">${r.tables.filter(t => !t.head).map(table).join("")}</div><footer class="b-dim">${NOTE()}</footer></article>`;
+
+  /* This year (blue, and what is predicted lighter) beside the last one (gray). */
+  function beside(c) {
+    const s = App.setting("main"), over = Budget.lastOver(c, s) + 1, n = range === "year" ? 12 : Math.max(1, over), x = Budget.compare(c, s, App.setting("lastyear").list, n);
+    if (!x) return Budget.draw.card("Compare years", "<p>There are no amounts of the year before this one. Your next budget year keeps this one's, so you can compare them then.</p>");
+    const years = b => `${Math.floor(b / 12)}${b % 12 ? "-" + String(Math.floor(b / 12) + 1).slice(2) : ""}`, last = years(App.year.base - 12), now = years(App.year.base), at = x.months, ends = [at[0], at.at(-1)].map(i => MON[i].slice(0, 3)), whole = n === 12 && at.length === 12;
+    const guess = rows => how.all(at.map(i => how.rows(rows, 2 * i, 2 * i + 1)).filter((g, k) => g || cent(total(rows.map(l => l.expect[at[k]]))))), two = (was, is, top) => `<span class="r-pair">${[["was", was], ["", is]].map(([cls, n]) => `<i class="${n > 0 ? cls : "none"}" style="width:${Math.max(0, n) / (top || 1) * 100}%"></i>`).join("")}</span>`;
+    const more = d => !cent(d) ? "The same" : `${money(Math.abs(d))} ${d < 0 ? "less" : "more"}`, every = [...c.income, ...c.spend, ...c.deduct];
+    const box = (id, icon, name, a, rows, wide) => { const was = total(a.was), is = total(a.is), d = cent(is - was); return {id, icon, name, n: d ? Math.abs(d) : "The same", say: d ? d < 0 ? "less" : "more" : "", bar: two(was, is, Math.max(was, is)), a: `${App.about(is, guess(rows))} this year`, z: `${money(was)} last year`, wide}; };
+    const parts = at.map((i, k) => { const is = x.spend.is[k], sure = c.state[i] === "done" ? is : Math.min(is, total(c.spend.map(l => l.actual[i]))); return {i, was: x.spend.was[k], is, sure, guess: cent(is - sure) > 0}; }), few = parts.length < 7, top = Math.max(1, ...parts.flatMap(p => [p.was, p.is])) * (few ? 1.16 : 1.03), pc = n => Math.max(0, n) / top * 100;
+    const big = Math.max(1, ...x.rows.flatMap(r => [r.was, r.is])), SHOWN = 8, small = x.rows.length - SHOWN, cat = (name, was, is, g, bar, cls = "") => `<div class="${cls}"><b>${name}</b>${bar}<span data-l="${last}">${money(was)}</span><span data-l="${now}">${App.about(is, g)}</span><strong>${more(is - was)}</strong></div>`;
+    const sofar = `${MON[0].slice(0, 3)} to ${MON[Math.max(1, over) - 1].slice(0, 3)}`.replace(/^(\w+) to \1$/, "$1");
+    return `<div class="r-when">${over < 12 ? seg("Months to compare", "range", range, [["sofar", sofar], ["year", "Whole year"]]) : ""}<div class="b-legend"><span><i class="was"></i>${last}</span><span><i class="b-act"></i>${now}</span>${parts.some(p => p.guess) ? `<span><i class="b-est"></i>${now}, predicted</span>` : ""}</div></div>
+      ${at.length < n ? `<p class="b-dim">${last} has no amounts for some of these months, so only ${at.length === 1 ? ends[0] : ends.join(" to ")} ${at.length === 1 ? "is" : "are"} compared.</p>` : ""}
+      <div class="r-boxes">${Boxes.of(box("c-spend", "spending", "Spending", x.spend, c.spend, "full"), box("c-in", "stipend", "Income", x.income, c.income), box("c-saved", "savings", "Year Savings", x.saved, every))}</div>
+      ${Budget.draw.card("Spending by month", columns("r-year", parts.map(p => column(MON[p.i], [`${last} ${money(p.was)}`, `${now} ${p.guess ? "~" : ""}${money(p.is)}`], `<span class="b-half">${few ? `<em style="bottom:${pc(p.was)}%">${short(p.was)}</em>` : ""}<i class="was" style="height:${pc(p.was)}%"></i></span><span class="b-half">${few ? `<em style="bottom:${pc(p.is)}%">${p.guess ? "~" : ""}${short(p.is)}</em>` : ""}${p.guess ? `<i class="b-est" style="height:${pc(p.is)}%"></i>` : ""}${p.sure > 0 ? `<i class="b-act" style="height:${pc(p.sure)}%"></i>` : ""}</span>`))))}
+      ${Budget.draw.card("Spending by category", `<div class="r-list"><div class="r-head"><span>Category</span><i></i><span>${last}</span><span>${now}</span><span>Change</span></div>${x.rows.slice(0, rest ? undefined : SHOWN).map(r => cat(esc(r.name), r.was, r.is, guess(r.lines), two(r.was, r.is, big))).join("")}${small > 0 ? `<div class="r-more"><button type="button" class="b-link" id="r-rest" aria-expanded="${rest}">${rest ? "Hide" : "Show"} ${small} smaller</button></div>` : ""}${cat("Total", total(x.spend.was), total(x.spend.is), guess(c.spend), "<i></i>", "r-total")}</div>`)}`;
+  }
+
+  /* ---- the PDF ---- */
+  const INK = "#16202e", SOFT = "#56637a", LINE = "#d5dde9", TRACK = "#edf1f6", BLUE = "#2456c9", PRED = "#6d3fc0", OVER = "#a8480a", OVERBAR = "#e06c10"; // the colors of Light Mode, for white paper
+  function pdf(r) {
+    const doc = Pdf.start(`Budget, ${r.title}`), L = 36, R = Pdf.W - L, BOTTOM = Pdf.H - 54, ROW = 18; let y = 0;
+    const next = () => { doc.page(); y = 52; }, room = h => { if (y + h > BOTTOM) next(); }, rule = (x, w, color, h = .7) => doc.box(x, y, w, h, color);
+    /* A table in the width w from x on. cols: where each amount ends. bar: [x, width] of the bars. Returns where it ends. */
+    function put(t, x, w, cols, bar, size = 9.5) {
+      const names = Math.min(...cols) - 62 - x, width = bar ? bar[0] - x - 10 : t.head ? names : null;
+      const head = () => { if (!t.head) return; doc.text(x, y, t.head[0], {size: 8, color: SOFT}); t.head.slice(1).forEach((h, i) => doc.text(cols[i], y, h, {size: 8, color: SOFT, end: true})); y += 5; };
+      const write = (row, bold) => {
+        const over = y; y += ROW; if (t.bars && y > BOTTOM) { next(); head(); y += ROW; } else if (bold) doc.box(x, over, w, 1.2, INK); else if (over !== first || t.head) doc.box(x, over, w, .5, LINE);
+        const line = y - 5.5; doc.text(x, line, row.name, {size, bold, color: INK, max: width ?? cols[0] - x - Pdf.width(row.cells[0].text, size, bold) - 6});
+        if (row.bar) { const [bx, bw] = bar; doc.box(bx, line - 5.5, bw, 5, TRACK); if (row.bar.part) doc.box(bx, line - 5.5, bw * row.bar.part, 5, row.bar.over ? OVERBAR : BLUE); doc.box(bx + Math.min(bw - 1.2, bw * row.bar.mark), line - 7.5, 1.2, 9, INK); }
+        row.cells.forEach((v, i) => doc.text(cols[i], line, v.text, {size, bold: bold || v.over, color: v.over ? OVER : v.all ? PRED : INK, end: true}));
+      };
+      doc.text(x, y, t.title, {size: 11, bold: true, color: INK}); y += t.head ? 15 : 5; head(); const first = y; for (const row of t.rows) write(row); write(t.foot, true); return y;
+    }
+    next(); doc.text(L, y + 2, r.title, {size: 19, bold: true, color: INK}); doc.text(R, y, "My budget", {size: 11, bold: true, color: INK, end: true}); doc.text(L, y += 18, r.kind, {size: 10, color: SOFT}); y += 10; rule(L, R - L, INK, 1.4); y += 20;
+    r.stats.forEach((x, i) => { const at = L + i * (R - L) / 4; doc.text(at, y, x.name, {size: 8.5, color: SOFT}); doc.text(at, y + 17, x.cells[0].text, {size: 14, bold: true, color: INK, max: (R - L) / 4 - 8}); }); y += 44;
+    for (const t of r.tables.filter(t => t.head)) { if (t.next) next(); put(t, L, R - L, t.bars ? [R - 168, R - 90, R] : [R - 240, R - 120, R], t.bars && [L + 158, R - 168 - 74 - L - 158]); y += 24; }
+    const small = r.tables.filter(t => !t.head), w = (R - L - 24 * 2) / 3, h = 20 + ROW * Math.max(...small.map(t => t.rows.length + 1)); room(h); const from = y; let low = y;
+    small.forEach((t, i) => { const x = L + i * (w + 24); y = from; low = Math.max(low, put(t, x, w, [x + w], null, 8.5)); });
+    for (let i = 0; i < doc.count; i++) doc.on(i, () => { doc.box(L, Pdf.H - 44, R - L, .5, LINE); doc.text(L, Pdf.H - 30, NOTE(), {size: 8, color: SOFT}); if (doc.count > 1) doc.text(R, Pdf.H - 30, `Page ${i + 1} of ${doc.count}`, {size: 8, color: SOFT, end: true}); });
+    return doc.bytes();
+  }
+
+  /* On the computer the page is printed, where "Save as PDF" is one of the printers. On a phone the PDF is made here, because its browser does not print from an app on the Home Screen:
+     it goes to the share window, or is downloaded where there is none. */
+  const touch = matchMedia("(pointer:coarse)"), file = bytes => new File([bytes], `Budget, ${report().title}.pdf`, {type: "application/pdf"}), shares = f => !!navigator.canShare?.({files: [f]});
+  const report = () => of(Budget.of(App.data), App.setting("main"), kind === "year" ? null : ui.month);
+  async function out() {
+    if (!touch.matches) return window.print();
+    const f = file(pdf(report()));
+    if (shares(f)) try { return await navigator.share({files: [f]}); } catch (e) { if (e.name === "AbortError") return; } // closed without sharing
+    const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(f), download: f.name}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+
+  Settings.part("reports", "Reports", {
+    about: () => "Month, year, compare years",
+    html: c => `<div class="r-top">${seg("Report", "kind", kind, KINDS)}${kind === "compare" ? "" : `<button type="button" class="b-main" id="r-out">${!touch.matches ? "Print or save as PDF" : shares(file([])) ? "Share as PDF" : "Save as PDF"}</button>`}${kind === "month" ? picker() : ""}</div>${kind === "compare" ? beside(c) : paper(of(c, App.setting("main"), kind === "year" ? null : ui.month))}`,
+    click(t) {
+      const d = t.dataset, turn = f => App.turn(() => { f(); Budget.render(); });
+      if (d.kind) turn(() => { kind = d.kind; }); if (d.range) turn(() => { range = d.range; }); if (t.id === "r-rest") { rest = !rest; Budget.render(); } if (t.id === "r-out") out();
+    },
+    place: {spot: () => [KINDS.findIndex(([k]) => k === kind), kind === "month" ? ui.month : kind === "compare" && range === "year" ? 1 : 0], get: () => ({kind, range, chosen: ui.chosen}), set: p => { ({kind, range, chosen: ui.chosen} = p); }}
+  });
+  return {of, pdf};
 })();
 </script>
 <script>
@@ -5775,9 +5997,34 @@ window.Settings = (() => {
 }
 </script>
 <script>
-/* Savings: what the year is expected to leave, and trying other amounts. */
+/* Savings: the goal, what the year is expected to leave, and trying other amounts. */
 {
-  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { folded, head, how } = Budget.draw;
+  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { folded, head, how, column, columns } = Budget.draw;
+  const say = App.month; // a month such as "2027-08" in words
+
+  /* The goal's boxes, and its months: what is saved since the year began, and what the goal needs by then. g is Budget.goal(c, v, settings). */
+  function aim(c, v, g) {
+    const saved = about(g.have, how.upTo(c, 2 * g.now + 1)), month = i => MON[(i + 12) % 12].slice(0, 3), ups = v.months.map(m => cents(m.savings - v.start));
+    const want = MON.map((_, i) => i > g.now && i <= g.month ? cents(g.have + g.need * (i - g.now) - v.start) : null), high = Math.max(1, ...ups, ...want) * 1.04, low = Math.min(0, ...ups, ...want), pc = n => n / (high - low) * 100;
+    return Boxes.of({ id: 'goal', name: esc(g.name), n: saved, say: 'saved', chip: `By the end of ${say(g.by)}`, bar: [g.have, g.amount, cents(g.then - g.have)], a: g.left ? `~${money(g.then)} predicted by then` : '', z: `${money(g.amount)} goal`, wide: true },
+        g.left ? { id: 'need', icon: 'april', name: 'To save each month', n: g.need, bar: g.need ? [g.pace, g.need] : [1, 1], a: g.need ? `~${money(g.pace)} predicted` : 'You have it already', z: g.left > 1 ? `${month(g.now + 1)} to ${month(g.month)}` : month(g.month) } : null,
+        { id: 'pace', icon: 'savings', name: g.left ? 'At this pace' : 'Its month is over', n: Math.abs(g.gap), say: g.gap > 0 ? 'short' : 'past the goal', over: g.gap > 0, bar: [g.then, g.amount], a: g.gap > 0 ? g.left ? `${money(cents(g.need - g.pace))} more a month reaches it` : '' : g.reached && g.need ? `Reached in ${say(g.reached)}` : 'Reached', wide: g.left ? '' : 'pair' })
+      + (g.left ? folded('goal', 'Goal by month', `${columns('g-year', MON.map((m, i) => column(m, [`${money(ups[i])} ${i > g.now ? 'predicted' : 'saved'}`, ...(want[i] == null ? [] : [`${money(want[i])} needed`])], `<span class="b-half"><i class="${i > g.now ? 'b-est' : 'b-act'}" style="height:${pc(Math.abs(ups[i]))}%;bottom:${pc(Math.min(0, ups[i]) - low)}%"></i>${want[i] == null ? '' : `<i class="b-mark" style="bottom:${pc(want[i] - low)}%"></i>`}</span>`)))}
+        <div class="b-legend"><span><i class="b-act"></i>Saved</span><span><i class="b-est"></i>Predicted</span><span><i class="b-mark"></i>Needed for your goal</span></div><p class="b-dim b-small">Saved since ${MON[0]} 1.${g.month > 11 ? ` After ${MON[11]}, the same pace is expected.` : ''}</p>`) : '')
+      + '<h2 class="b-over-boxes">This budget year</h2>';
+  }
+  /* The window for the goal: its name, the amount and the month to reach it, with what that asks of each month. */
+  function askGoal() {
+    const s = st.settings, g = s.goal, c = Budget.of(App.data), v = Budget.savings(c, s), box = id => document.getElementById('g-' + id), first = Math.min(11, Budget.lastOver(c, s) + 1);
+    const keys = [...Array(48 - first).keys()].map(i => App.monthKey(App.year.base + first + i)), by = g && !keys.includes(g.by) ? [g.by, ...keys] : keys, now = g?.by ?? App.monthKey(App.year.base + 11);
+    const typed = () => { const amount = Budget.calc(box('amount').value); return amount > 0 ? { name: box('name').value.trim() || 'Savings goal', amount, by: box('by').value } : null; };
+    const hint = () => { const x = typed(), t = Budget.goal(c, v, { ...s, goal: x ?? { amount: 0, by: box('by').value } }); box('hint').textContent = `You have ${money(t.have)}.${!x || !t.left ? '' : t.need ? ` ${t.left > 1 ? `From ${MON[(t.now + 1) % 12]}, that is ${money(t.need)} a month.` : `That is ${money(t.need)} in one month.`}` : ' That is enough already.'}`; };
+    Categories.ask('Savings goal', `<label>Name<input id="g-name" maxlength="40" autocomplete="off" value="${esc(g?.name ?? '')}" placeholder="Savings goal"></label>
+      <div class="pair"><label>Amount ($)<input id="g-amount" inputmode="decimal" autocomplete="off" value="${g ? cents(g.amount).toFixed(2) : ''}" placeholder="0.00"></label><label>Reach it by the end of<select id="g-by">${by.map(k => `<option value="${k}"${k === now ? ' selected' : ''}>${say(k)}</option>`).join('')}</select></label></div><p class="hint" id="g-hint"></p>`, 'Save goal', 'Cancel',
+      () => { const x = typed(); if (!x) return 'Enter an amount, such as 5000.00.'; saveSettings({ goal: x }, 'Goal saved.'); return true; }, g ? '<button type="button" class="danger" id="g-off">Delete</button>' : '');
+    for (const id of ['amount', 'by']) box(id).addEventListener(id === 'by' ? 'change' : 'input', hint); hint(); box(g ? 'amount' : 'name').focus();
+    box('off')?.addEventListener('click', () => { document.getElementById('catDlg').close(); saveSettings({ goal: null }, 'Goal deleted.'); });
+  }
 
   function draw(c) {
     const s = st.settings, v = Budget.savings(c, s), base = Budget.savings(c, s, {}), tries = s.savTry || {}, tried = Object.values(tries).some(x => x != null), y = calYear(11);
@@ -5789,9 +6036,9 @@ window.Settings = (() => {
     };
     const table = (title, rows) => rows.length ? `<h3>${title}</h3><table class="b-table b-edit b-try"><thead><tr><th>Item</th><th>Predicted per month</th><th>Try instead</th><th>Savings by ${MON[11]}</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>` : '';
     const spend = c.spend.filter(l => l.id && l.id !== 'one-time' && !Budget.isReserve(l) && (avg(l) || add(l.budget) || tries[l.id] != null)).sort((p, q) => avg(q) - avg(p));
-    const top = Math.max(1, ...v.months.map(m => m.savings));
-    return head('Savings') + `<p class="b-lead">Money set aside for healthcare, car maintenance, investments and taxes is not counted.</p>`
-      + Boxes.of({ id: 'saved', icon: 'bank', name: 'Predicted savings', n: v.savings, chip: `End of ${MON[11]} ${y}`, bar: [v.start, Math.max(v.savings, v.start), v.change], a: `${money(v.start)} on ${MON[0]} 1`, z: `${money(Math.abs(v.change))} ${v.change < 0 ? 'less' : 'more'} by ${MON[11]}`, wide: true },
+    const top = Math.max(1, ...v.months.map(m => m.savings)), g = Budget.goal(c, v, s);
+    return head('Savings', `<button type="button" id="g-edit" data-act="goal">${g ? 'Change goal' : 'Set a goal'}</button>`) + `<p class="b-lead">Money set aside for healthcare, car maintenance, investments and taxes is not counted.</p>`
+      + (g ? aim(c, v, g) : '') + Boxes.of({ id: 'saved', icon: 'bank', name: 'Predicted savings', n: v.savings, chip: `End of ${MON[11]} ${y}`, bar: [v.start, Math.max(v.savings, v.start), v.change], a: `${money(v.start)} on ${MON[0]} 1`, z: `${money(Math.abs(v.change))} ${v.change < 0 ? 'less' : 'more'} by ${MON[11]}`, wide: true },
         { id: 'savings', name: 'Year Savings', n: v.change, bar: Boxes.columns(v.months.map(m => cents(m.savings - v.start))), a: MON[0].slice(0, 3), z: MON[11].slice(0, 3) }, { id: 'reserved', name: 'Reserved Funds', n: v.aside, bar: [v.aside, v.total], a: `${money(v.total)} with savings` },
         tried && { id: 'untried', icon: 'changes', name: 'Without your changes', n: base.savings, a: v.savings === base.savings ? 'The same as now' : `${money(Math.abs(v.savings - base.savings))} ${v.savings < base.savings ? 'more' : 'less'} than now`, wide: 'full' })
       + `<div class="b-cols">${folded('totals', 'Year Totals', `<table class="b-table"><tbody>
@@ -5814,7 +6061,10 @@ window.Settings = (() => {
         return saveSettings({ savTry: { ...st.settings.savTry, [k]: v } }, 'Prediction updated.');
       }
     },
-    click(t) { if (t.dataset.act === 'untry') saveSettings({ savTry: Object.fromEntries(Object.keys(st.settings.savTry || {}).map(k => [k, null])) }, 'Changes cleared.'); }
+    click(t) {
+      if (t.dataset.act === 'goal') askGoal();
+      if (t.dataset.act === 'untry') saveSettings({ savTry: Object.fromEntries(Object.keys(st.settings.savTry || {}).map(k => [k, null])) }, 'Changes cleared.');
+    }
   });
 }
 </script>
@@ -5893,7 +6143,7 @@ window.Settings = (() => {
 window.Names = (() => {
   const {money, day, accountName} = App;
   const FIELDS = {often: "How often", dueRows: "On Payments due", item: "Where", list: "Money in or out", amount: "Amount", date: "Date", category: "Category", cardId: "Card", paid: "Paid", note: "Note", label: "Note", name: "Name", closeDay: "Closes on day", dueDay: "Due on day",
-    notRepeat: "Not a repeat", budget24: "Ideal cost", plan24: "Prediction", paid24: "Paid without a card", oneTime: "One-time payment", pays: "Recorded payment", accounts: "Bank account", checks: "Bank check", ends: "Bank balance", held: "Account balance", counted: "Already in the budget", kind: "What it is", lineId: "Budget row", accountId: "Account", text: "Description", from: "First day", to: "Last day", order: "Position", closed: "Finished months", startYear: "First year", startMonth: "First month", healthBalance: "Healthcare savings", healthDate: "Healthcare savings date", savStart: "Savings at the start of the year", savReserved: "Already set aside", savTry: "Amounts tried on the Savings page", taxAmount: "April tax amount", taxBefore: "Tax withheld before the year"};
+    notRepeat: "Not a repeat", budget24: "Ideal cost", plan24: "Prediction", paid24: "Paid without a card", oneTime: "One-time payment", pays: "Recorded payment", accounts: "Bank account", checks: "Bank check", ends: "Bank balance", held: "Account balance", counted: "Already in the budget", kind: "What it is", lineId: "Budget row", accountId: "Account", text: "Description", from: "First day", to: "Last day", order: "Position", closed: "Finished months", startYear: "First year", startMonth: "First month", healthBalance: "Healthcare savings", healthDate: "Healthcare savings date", savStart: "Savings at the start of the year", savReserved: "Already set aside", savTry: "Amounts tried on the Savings page", taxAmount: "April tax amount", taxBefore: "Tax withheld before the year", goal: "Savings goal"};
   const row = id => App.data.budget_lines.find(l => l.id === id)?.name ?? id;
   const month = m => m < 0 ? "last year" : App.year.MON[m].slice(0, 3);
   const half = h => `${month(h >> 1)} ${h % 2 ? "2nd" : "1st"} half`;
@@ -5908,10 +6158,10 @@ window.Names = (() => {
     checks: v => Object.fromEntries(Object.entries(v ?? {}).map(([h, x]) => [h, [half(+h), x ? `${money(x.actual ?? 0)} in the bank, ${money(x.expected ?? 0)} expected` : "none"]])),
     often: v => Object.fromEntries(Object.entries(v ?? {}).map(([k, x]) => [k, [k === "budget" ? "ideal" : "prediction", x === "some" ? "certain months" : "every month"]])),
     dueRows: v => Object.fromEntries(Object.entries(v ?? {}).map(([id, x]) => [id, [row(id), x ? "yes" : "no"]])),
-    list: v => Object.fromEntries((v ?? []).map(x => x.word ? [x.id, [x.word, x.paycheck ?? x.like]] : x.rate !== undefined ? [x.id, [x.name, `${money((x.since ?? x).amount)} at ${x.rate}%${x.end ? `, until ${day(x.end)}` : ""}${x.payment ? `, ${money(x.payment)} a month` : ""}`]] : x.plan ? [x.pay + x.plan, ["Prediction already paid", x.same ? "yes, count it once" : "no, both count"]] : [x.id, [`${Entries.title(x)}, ${day(x.date)}`, `${money(x.amount)}, ${accountName(x.account)}`]]))
+    list: v => Object.fromEntries((v ?? []).map(x => x.months ? [x.id, [`${x.name}, last year`, money(App.total(Object.values(x.months)))]] : x.word ? [x.id, [x.word, x.paycheck ?? x.like]] : x.rate !== undefined ? [x.id, [x.name, `${money((x.since ?? x).amount)} at ${x.rate}%${x.end ? `, until ${day(x.end)}` : ""}${x.payment ? `, ${money(x.payment)} a month` : ""}`]] : x.plan ? [x.pay + x.plan, ["Prediction already paid", x.same ? "yes, count it once" : "no, both count"]] : [x.id, [`${Entries.title(x)}, ${day(x.date)}`, `${money(x.amount)}, ${accountName(x.account)}`]]))
   };
-  const text = (k, v) => v == null || v === "" ? "empty" : v === true ? "yes" : v === false ? "no" : k === "cardId" ? App.data.cards.find(c => c.id === v)?.name ?? "Unknown card" : /date/i.test(k) ? day(v) : typeof v === "number" && !/Day|order|Year/.test(k) ? money(v) : k === "category" ? Categories.name(v) : k === "lineId" ? row(v) : k === "accountId" ? accountName(v) : k === "from" || k === "to" ? day(v) : k === "savTry" ? Object.entries(v).filter(([, n]) => n != null).map(([id, n]) => `${row(id)} ${money(n)}`).join(", ") || "none" : typeof v === "object" ? JSON.stringify(v) : String(v);
-  const of = d => d.item ? `${d.item}, ${day(d.date)}` : d.text && d.date ? `${d.text}, ${day(d.date)}` : d.from ? "An imported bank file" : d.name ?? (d.accounts ? "Banks" : d.list ? (d.list.some(x => x.plan) ? "Payments and predictions" : d.list.some(x => x.word) ? "Words the app recognizes" : "Money in or out of your accounts") : d.date ? `Carried balance, ${day(d.date)}` : "Budget settings");
+  const text = (k, v) => v == null || v === "" ? "empty" : v === true ? "yes" : v === false ? "no" : k === "cardId" ? App.data.cards.find(c => c.id === v)?.name ?? "Unknown card" : /date/i.test(k) ? day(v) : typeof v === "number" && !/Day|order|Year/.test(k) ? money(v) : k === "category" ? Categories.name(v) : k === "lineId" ? row(v) : k === "accountId" ? accountName(v) : k === "from" || k === "to" ? day(v) : k === "savTry" ? Object.entries(v).filter(([, n]) => n != null).map(([id, n]) => `${row(id)} ${money(n)}`).join(", ") || "none" : k === "goal" ? `${v.name}, ${money(v.amount)} by ${App.month(v.by)}` : typeof v === "object" ? JSON.stringify(v) : String(v);
+  const of = d => d.item ? `${d.item}, ${day(d.date)}` : d.text && d.date ? `${d.text}, ${day(d.date)}` : d.from ? "An imported bank file" : d.name ?? (d.accounts ? "Banks" : d.list ? (d.list.some(x => x.plan) ? "Payments and predictions" : d.list.some(x => x.word) ? "Words the app recognizes" : d.list.some(x => x.months) ? "Last year's amounts" : "Money in or out of your accounts") : d.date ? `Carried balance, ${day(d.date)}` : "Budget settings");
   return {FIELDS, PARTS, text, of, half, month, row, when};
 })();
 </script>
@@ -6111,7 +6361,7 @@ window.Names = (() => {
         const each = at.at(-1)[0] === "#"; out.push(each && a == null ? [`added ${what2}, ${y}`] : each && b == null ? [`deleted ${what}, ${x}`] : x === y ? [`${what2 ?? what} changed`] : [what2 ?? what, `${x ?? "empty"} to ${y ?? "empty"}`]);
       }
       else if (k === "savTry") out.push(...list.map(([at, a, b]) => [`${at[1] ? row(at[1]) + ", " : ""}amount tried on the Savings page`, at[1] ? `${a == null ? "empty" : money(a)} to ${b == null ? "empty" : money(b)}` : ""]));
-      else out.push(isMap(now ?? was) || Array.isArray(now ?? was) ? [low(label)] : [low(label), to(was, now)]);
+      else out.push((isMap(now ?? was) && k !== "goal") || Array.isArray(now ?? was) ? [low(label)] : [low(label), to(was, now)]);
     }
     return out;
   }
@@ -6196,6 +6446,7 @@ window.Names = (() => {
                              figures: {savStart, savReserved, taxBefore, notPaid}, items: {path: what it looked like}}
      budget_settings/memory {stores: [{item, category, bank, date}], lines: [{text, amount, kind, ...}]}   for suggestions
      budget_settings/main taxHeld {"2027-01": tax withheld that month}
+     budget_settings/lastyear  the finished year's amounts by month, for Settings > Reports; see budget-sums.js
    How the totals stay the same: a new year's Total Bank Money is savStart + savReserved + everything unpaid before it. So
    savStart = bank money at the end - everything unpaid - reserved. Purchases whose bill is due in the new year, and whole
    statements with anything left to pay or paid after the year ended, go along with their recorded payments. */
@@ -6243,7 +6494,8 @@ window.Names = (() => {
     }
     const adj = c.adjust[0]; if (adj && notPaid) { const a = docs["budget_lines/" + adj.id].paid24; a[0] = cent((a[0] || 0) + notPaid); }
     docs["budget_settings/main"] = {startYear: Math.floor(base / 12), startMonth: base % 12 + 1, closed: Array(12).fill(false), taxAmount: pick.tax !== undefined ? pick.tax : main.taxAmount ?? null, taxBefore: figures.taxBefore,
-      savStart: figures.savStart, savReserved: figures.savReserved, taxHeld: Object.fromEntries(Object.entries(held).sort().slice(-24)), oneTime: (main.oneTime ?? []).filter(x => x.half > at && !c.matched.has("once|" + x.id)).map(x => ({...x, half: x.half - 2 * months}))};
+      savStart: figures.savStart, savReserved: figures.savReserved, taxHeld: Object.fromEntries(Object.entries(held).sort().slice(-24)), oneTime: (main.oneTime ?? []).filter(x => x.half > at && !c.matched.has("once|" + x.id)).map(x => ({...x, half: x.half - 2 * months})), ...(main.goal?.by >= App.monthKey(base) ? {goal: main.goal} : {})};
+    const before = Budget.keep(c, main, d.budget_settings.find(x => x.id === "lastyear")?.list ?? [], months); if (before.length) docs["budget_settings/lastyear"] = {list: before};
     const move = (o, by) => Object.fromEntries(Object.entries(o ?? {}).filter(([k, v]) => v && k - by >= 0).map(([k, v]) => [k - by, v]));
     if (banks) docs["budget_settings/banks"] = {accounts: (banks.accounts ?? []).map(a => ({...a, text: ""})), checks: move(banks.checks, 2 * months), ends: move(banks.ends, months), held: {...move(banks.held, months), "-1": Object.fromEntries(closing.each.filter(a => a.value != null && !Entries.imported(a.id, d)).map(a => [a.id, a.value.toFixed(2)]))}};
     /* loans and interest-bearing accounts that go on; an account without real balances starts with its expected interest */
@@ -6263,7 +6515,7 @@ window.Names = (() => {
     docs["budget_settings/memory"] = {
       stores: newest([...(mem.stores ?? []), ...d.purchases], p => (p.bank ?? "") + "|" + p.item.toLowerCase(), p => ({item: p.item, category: p.category, date: p.date, ...(p.bank ? {bank: p.bank} : {})}), 600),
       lines: newest([...(mem.lines ?? []), ...d.bank_tx.filter(t => t.date < from)], t => (t.amount > 0) + App.statementFile.key(t.text), ({text, amount, kind, cardId, lineId, date, addedAt}) => ({text, amount, kind, date, addedAt, ...(cardId ? {cardId} : {}), ...(lineId ? {lineId} : {})}), 300)};
-    const items = Object.fromEntries(Object.entries(docs).filter(([p]) => /^(purchases|carried)\/|^budget_settings\/terms$/.test(p)).map(([p, x]) => [p, sig(x)]));
+    const items = Object.fromEntries(Object.entries(docs).filter(([p]) => /^(purchases|carried)\/|^budget_settings\/(terms|lastyear)$/.test(p)).map(([p, x]) => [p, sig(x)]));
     docs["budget_settings/carry"] = {months, typed: real !== null ? typed : null, late: taken.map(x => x.id), figures, items};
 
     /* for the page */
@@ -6290,7 +6542,7 @@ window.Names = (() => {
       const s = await Transport.load("", prev.key); if (Bridge.year !== mine) return;
       const t = carry(read(s.docs), had.months, {typed: had.typed ?? undefined, late: had.late}), fresh = t.docs["budget_settings/carry"], ops = [], kept = [], lines = [];
       const data = read(Bridge.state.docs), at = p => { const [c, id] = p.split("/"), x = data[c].find(r => r.id === id); return x && strip(x); }, items = {...fresh.items};
-      const what = d => d.list ? "Loans and interest" : d.item ? `${d.item}, ${day(d.date)}, ${money(d.amount)}` : `Balance from ${day(d.date)}, ${money(d.amount)}`;
+      const what = d => d.list?.some(x => x.months) ? "Last year's amounts" : d.list ? "Loans and interest" : d.item ? `${d.item}, ${day(d.date)}, ${money(d.amount)}` : `Balance from ${day(d.date)}, ${money(d.amount)}`;
       for (const [p, want] of Object.entries(fresh.items)) {
         const cur = at(p), d = t.docs[p];
         if (had.items[p] === want) continue;
@@ -6431,7 +6683,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-02-1f2857";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-02-52cc2c";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
