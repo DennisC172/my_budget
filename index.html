@@ -5999,7 +5999,7 @@ window.Reports = (() => {
 <script>
 /* Savings: the goal, what the year is expected to leave, and trying other amounts. */
 {
-  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { folded, head, how, column, columns } = Budget.draw;
+  const { MON } = App.year, { esc, money, about, cent: cents, total: add } = App, { st, calYear, saveSettings, render, amountHelp } = Budget, { card, folded, head, how, column, columns } = Budget.draw;
   const say = App.month; // a month such as "2027-08" in words
 
   /* The goal's boxes, and its months: what is saved since the year began, and what the goal needs by then. g is Budget.goal(c, v, settings). */
@@ -6009,7 +6009,7 @@ window.Reports = (() => {
     return Boxes.of({ id: 'goal', name: esc(g.name), n: saved, say: 'saved', chip: `By the end of ${say(g.by)}`, bar: [g.have, g.amount, cents(g.then - g.have)], a: g.left ? `~${money(g.then)} predicted by then` : '', z: `${money(g.amount)} goal`, wide: true },
         g.left ? { id: 'need', icon: 'april', name: 'To save each month', n: g.need, bar: g.need ? [g.pace, g.need] : [1, 1], a: g.need ? `~${money(g.pace)} predicted` : 'You have it already', z: g.left > 1 ? `${month(g.now + 1)} to ${month(g.month)}` : month(g.month) } : null,
         { id: 'pace', icon: 'savings', name: g.left ? 'At this pace' : 'Its month is over', n: Math.abs(g.gap), say: g.gap > 0 ? 'short' : 'past the goal', over: g.gap > 0, bar: [g.then, g.amount], a: g.gap > 0 ? g.left ? `${money(cents(g.need - g.pace))} more a month reaches it` : '' : g.reached && g.need ? `Reached in ${say(g.reached)}` : 'Reached', wide: g.left ? '' : 'pair' })
-      + (g.left ? folded('goal', 'Goal by month', `${columns('g-year', MON.map((m, i) => column(m, [`${money(ups[i])} ${i > g.now ? 'predicted' : 'saved'}`, ...(want[i] == null ? [] : [`${money(want[i])} needed`])], `<span class="b-half"><i class="${i > g.now ? 'b-est' : 'b-act'}" style="height:${pc(Math.abs(ups[i]))}%;bottom:${pc(Math.min(0, ups[i]) - low)}%"></i>${want[i] == null ? '' : `<i class="b-mark" style="bottom:${pc(want[i] - low)}%"></i>`}</span>`)))}
+      + (g.left ? card('Goal by month', `${columns('g-year', MON.map((m, i) => column(m, [`${money(ups[i])} ${i > g.now ? 'predicted' : 'saved'}`, ...(want[i] == null ? [] : [`${money(want[i])} needed`])], `<span class="b-half"><i class="${i > g.now ? 'b-est' : 'b-act'}" style="height:${pc(Math.abs(ups[i]))}%;bottom:${pc(Math.min(0, ups[i]) - low)}%"></i>${want[i] == null ? '' : `<i class="b-mark" style="bottom:${pc(want[i] - low)}%"></i>`}</span>`)))}
         <div class="b-legend"><span><i class="b-act"></i>Saved</span><span><i class="b-est"></i>Predicted</span><span><i class="b-mark"></i>Needed for your goal</span></div><p class="b-dim b-small">Saved since ${MON[0]} 1.${g.month > 11 ? ` After ${MON[11]}, the same pace is expected.` : ''}</p>`) : '')
       + '<h2 class="b-over-boxes">This budget year</h2>';
   }
@@ -6683,7 +6683,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-02-52cc2c";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-02-a0ebc8";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
