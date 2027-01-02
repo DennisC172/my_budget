@@ -3069,12 +3069,16 @@ window.Boxes = (() => {
   const over = (list, f, a, b) => total(list.flatMap(l => l.h[f].slice(a, b + 1)));
 
   /* The boxes that more than one page has, for the halves a to b of c, which is Budget.of(App.data). more changes or adds to a box. */
-  const spending = (c, a, b, more) => { const s = Dues.toSpend(c, a, b), due = total(s.soon.map(x => x.n)); return limit(s.left, {id: "spending", name: "Spending", say: "left to spend", bar: [s.spent, s.ideal, due], a: `${money(s.spent)} spent${due ? `, ${money(due)} still due` : ""}`, z: `${money(s.ideal)} ideal`, to: `left|${a}|${b}`, ...more}); };
+  const spending = (c, a, b, more) => { const s = Dues.toSpend(c, a, b), due = total(s.soon.map(x => x.n)); return limit(s.left, {id: "spending", name: "Spending versus Ideal", say: "left to spend", bar: [s.spent, s.ideal, due], a: `${money(s.spent)} spent${due ? `, ${money(due)} still due` : ""}`, z: `${money(s.ideal)} ideal`, to: `left|${a}|${b}`, ...more}); };
   // A half against its paycheck.
   const paycheck = (c, h, more) => { const x = Dues.ofPay(c, h); return limit(x.left, {id: ["first", "second"][h % 2], name: ["First half", "Second half"][h % 2], say: "left of paycheck", past: "over paycheck", bar: [x.spent, x.net, cent(x.costs - x.spent)], a: `${money(x.costs)} costs`, z: `${App.about(x.net, Budget.draw.how.rows(x.pay, h))} paycheck`, to: "paycheck|" + h, wide: "pair", ...more}); };
   // Money that comes in: what is still to come, or what came once that is all.
   const income = (c, extra, a, b, more) => { const list = c.income.filter(l => !!l.extra === extra), all = over(list, "expect", a, b), got = over(list, "actual", a, b), soon = Math.max(0, cent(all - got)); return {id: extra ? "added" : "stipend", name: extra ? "Added Funding" : "Stipend", n: soon || got, say: soon ? "to come" : "received", bar: [got, all], a: soon ? `${money(got)} received` : "Nothing more to come", to: `income|${+extra}|${a}|${b}`, ...more}; };
-  const payments = (c, i, more) => { const x = Dues.month(c, i), left = cent(x.left + x.old); return {id: "payments", name: "Payments", n: left, say: "left to pay", bar: [x.paid, cent(x.paid + left)], a: `${money(x.paid)} paid`, to: "dues", ...more}; };
+  // What is left to pay in a month (i) with what is older, as on Payments due; for the year (i is null) with the predictions of every month.
+  const payments = (c, i, more) => {
+    const P = c.pending, x = i == null ? {left: P.total, old: 0, paid: cent(total(c.tot.spend.expect) - P.fresh + total(P.months.map(m => Math.min(0, total(m.others)))))} : Dues.month(c, i), left = cent(x.left + x.old);
+    return {id: "payments", name: "Payments", n: left, say: i == null ? "left to pay, with predictions" : "left to pay", bar: [x.paid, cent(x.paid + left)], a: `${money(x.paid)} paid`, to: "dues", ...more};
+  };
   const bank = (c, h, more) => { const x = c.bank.halves[h], m = h >> 1; return {id: "bank", name: "Available Bank Money", n: x.free, bar: [x.free, x.total], a: "After bills and reserves", z: `of ${money(x.total)} in the bank`, chip: `End of ${MON[m]}${c.state[m] === "done" ? "" : ", predicted"}`, to: "free|" + h, wide: true, ...more}; };
   const april = (c, more) => { const t = c.tax, held = cent(t.withheld + t.before); return {id: "april", name: "April taxes", n: Math.max(0, t.due), say: "due", bar: [held, t.amount], a: t.amount ? `${money(held)} withheld` : "No April amount yet", to: "income/taxes", ...more}; };
   const health = (c, a, b, more) => { const list = c.spend.filter(r => r.id === "healthcare"), spent = over(list, "actual", a, b), ideal = over(list, "budget", a, b); return limit(cent(ideal - spent), {id: "health", name: "Healthcare", say: "left", bar: [spent, ideal], a: `${money(spent)} spent`, to: "healthcare", ...more}); };
@@ -5483,7 +5487,6 @@ window.Settings = (() => {
   function draw(c) {
     const yr = ui.view === 'year', i = ui.month, a = yr ? 0 : 2 * i, last = yr ? 23 : 2 * i + 1, m = last >> 1;
     const rows = catRows(c, yr ? null : i).sort((p, q) => q.e - p.e || q.b - p.b), show = rows.filter(x => x.e > 0).slice(0, 8);
-    const P = c.pending, paid = cents(add(c.tot.spend.expect) - P.fresh + add(P.months.map(x => Math.min(0, add(x.others)))));
     const grown = c.bank.halves.filter((h, k) => k % 2 && k <= last).map(h => cents(h.free - c.bank.begin.free)), short = k => MON[k].slice(0, 3);
     return head(periodName(), yr ? '' : picker(), periods(), typeof App.addPurchase === 'function' ? '<button type="button" id="b-buy" data-act="buy">Add purchase</button>' : '') + Guide.card(c)
       + '<h2 class="b-over-boxes">Bank and savings</h2>'
@@ -5491,7 +5494,7 @@ window.Settings = (() => {
         st.settings.savStart == null ? { id: 'savings', name: 'Year Savings', n: 'Not known', a: `Type your ${MON[0]} 1 savings first`, to: 'savings/totals' } : { id: 'savings', name: 'Year Savings', n: grown.at(-1), bar: Boxes.columns(grown), a: short(0), z: m ? short(m) : '', to: 'grown|' + last },
         Boxes.april(c))
       + Dues.nextCard(c)
-      + Boxes.of(Boxes.spending(c, a, last, { wide: true }), Boxes.payments(c, i, yr && { n: P.total, say: 'left to pay, with predictions', bar: [paid, cents(paid + P.total)], a: `${money(paid)} paid` }), Boxes.income(c, false, a, last))
+      + Boxes.of(Boxes.income(c, false, a, last, { wide: 'full' }))
       + `<div class="b-cols"><div class="b-stack">${yr ? pendingYear(c) : ''}${folded('spending', 'Spending by category', (show.length ? bars(show) : '<p class="b-dim">Nothing to show for this month.</p>') + see(yr ? 'cats' : 'costs', rows.length > show.length ? 'See all categories' : 'Open the budget'))}</div>
       <div class="b-stack">${BankMonths.row(c)}${Boxes.of(Boxes.health(c, a, last), Boxes.income(c, true, a, last, { to: 'income' }))}</div></div>`;
   }
@@ -5541,7 +5544,7 @@ window.Settings = (() => {
     const estN = S.filter(s => s === 'estimate').length;
     return head('Budget', periods(fixes(c)))
       + `<p class="b-lead">${span()}. ${estN ? `${estN} of 12 months are still estimates` : 'Every month has recorded spending'}.</p>`
-      + Boxes.of(Boxes.limit(cents(B - E), { id: 'spending', name: 'Spending, with predictions', say: 'under ideal', bar: [real, B, E - real], a: `${money(real)} recorded, ${money(E - real)} predicted`, z: `${money(B)} ideal`, to: 'costs|0|23', wide: true }), Boxes.bank(c, 23))
+      + Boxes.of(Boxes.bank(c, 23, { wide: 'full' }), Boxes.payments(c, null, { wide: 'pair' }), Boxes.limit(cents(B - E), { id: 'spending', name: 'Spending versus Ideal', say: 'under ideal', bar: [real, B, E - real], a: `${money(real)} recorded, ${money(E - real)} predicted`, z: `${money(B)} ideal`, to: 'costs|0|23', wide: 'pair' }))
       + `<div class="b-two">${chart(c)}${pie(c)}</div>${folded('summary', 'Summary', `<ul class="b-sum">
       ${over.length ? `<li>Furthest over ideal: ${over.slice(0, 3).map(x => `${esc(x.name)} (${money(x.e - x.b)} over)`).join(', ')}.</li>` : ''}
       ${under.length ? `<li>Furthest under ideal: ${under.slice(0, 3).map(x => `${esc(x.name)} (${money(x.b - x.e)} under)`).join(', ')}.</li>` : ''}
@@ -5593,7 +5596,7 @@ window.Settings = (() => {
     const fold = none ? `<tr class="b-more"><th colspan="6"><button type="button" class="b-link" id="b-empty" data-empties aria-expanded="${empties}">${empties ? 'Hide' : 'Show'} ${none} empty ${none === 1 ? 'row' : 'rows'}</button></th></tr>` : '';
     return head('Budget', picker(), periods(fixes(c)))
       + `<div class="b-lead"><p>${fin ? '' : s === 'partial' ? `Partly recorded: ${money(real)} so far. The rest is predicted.` : 'Nothing is recorded for this month. These are predictions.'} Card purchases count in the half when their bill is due.</p><label class="tick"><input type="checkbox" id="b-closed" ${fin ? 'checked' : ''}> This month is finished</label>${fin ? '' : `<button type="button" class="b-link" id="b-check" ${Guide.act('open', 'month|' + i)}>See what is left to do</button>`}</div>`
-      + Boxes.of(Boxes.bank(c, 2 * i + 1, { wide: 'full' }), Boxes.payments(c, i, { wide: 'pair' }), Boxes.spending(c, 2 * i, 2 * i + 1, { name: 'Spending versus Ideal', wide: 'pair' }), ...[0, 1].map(k => Boxes.paycheck(c, 2 * i + k)))
+      + Boxes.of(Boxes.bank(c, 2 * i + 1, { wide: 'full' }), Boxes.payments(c, i, { wide: 'pair' }), Boxes.spending(c, 2 * i, 2 * i + 1, { wide: 'pair' }), ...[0, 1].map(k => Boxes.paycheck(c, 2 * i + k)))
       + pie(c, i)
       + seg('Part of the month', 'part', ui.part, [['both', 'Whole month'], ['0', 'Edit first half'], ['1', 'Edit second half']])
       + (both ? folded('costs', 'Costs', `<div class="b-scroll"><table class="b-table b-halves b-fold"><thead><tr><th>Attributes</th><th>First half</th><th>Second half</th><th>Month</th><th>Ideal</th><th>Against ideal</th></tr></thead><tbody>${(none && !empties ? filled : c.spend).map(row).join('')}${fold}</tbody>
@@ -6428,7 +6431,7 @@ window.Names = (() => {
 /* What only the iPhone app has: adding it to the Home Screen, connecting it to Google Drive, a line about changes that are not sent yet,
    a bubble when all is in Google Drive, and its part in Settings. Loads last. */
 {
-  const {esc} = App, {share} = Transport, VERSION = "2027-01-01-7f3005";
+  const {esc} = App, {share} = Transport, VERSION = "2027-01-02-1f2857";
   const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const time = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
   const changes = n => `${n} ${n === 1 ? "change" : "changes"}`;
